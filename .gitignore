@@ -37,3 +37,6 @@ tools/capturar-telas/node_modules/
 
 # Configuração local do Obsidian (vault na raiz do repo)
 .obsidian/
+
+# Scripts descartáveis da curadoria (editar/gerar dias à mão)
+tools/_*.py
