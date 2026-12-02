@@ -72,6 +72,9 @@ public class SubmitVoiceSummaryResponseUseCase
         _evaluationService = evaluationService;
     }
 
+    /// <summary>Teto da resposta digitada (alternativa ao audio). ~16 min falados cabem bem abaixo disso.</summary>
+    public const int MaxTypedChars = 8000;
+
     public async Task<SubmitActivityResponseResult> ExecuteAsync(
         Guid userId, Guid dailyId, Guid activityId, Stream audioStream, long audioLength, CancellationToken cancellationToken = default)
     {
@@ -84,6 +87,38 @@ public class SubmitVoiceSummaryResponseUseCase
                 $"O arquivo de audio excede o tamanho maximo permitido ({MaxAudioSizeBytes / (1024 * 1024)}MB).");
         }
 
+        return await RunAsync(userId, dailyId, activityId, async () =>
+        {
+            var spoken = await _transcriptionService.TranscribeAsync(audioStream, cancellationToken);
+            if (spoken.DurationSeconds > AiLimits.MaxAudioSeconds)
+            {
+                throw new ValidationException(
+                    "audio_muito_longo",
+                    $"O áudio tem mais de {(int)(AiLimits.MaxAudioSeconds / 60)} minutos. Grave de novo, mais curto.");
+            }
+            return spoken.Text;
+        }, cancellationToken);
+    }
+
+    /// <summary>
+    /// Mesma atividade, resposta digitada em vez de gravada: pula a transcricao e segue o mesmo fluxo
+    /// (avaliacao pela IA, Score do servidor, tentativas, orcamento, peso 2x do VoiceSummary).
+    /// </summary>
+    public async Task<SubmitActivityResponseResult> ExecuteTextAsync(
+        Guid userId, Guid dailyId, Guid activityId, string? text, CancellationToken cancellationToken = default)
+    {
+        var typed = text?.Trim();
+        if (string.IsNullOrEmpty(typed))
+            throw new ValidationException("texto_obrigatorio", "Escreva sua resposta antes de enviar.");
+        if (typed.Length > MaxTypedChars)
+            throw new ValidationException("texto_muito_longo", $"A resposta passa de {MaxTypedChars} caracteres. Escreva de forma mais curta.");
+
+        return await RunAsync(userId, dailyId, activityId, () => Task.FromResult(typed), cancellationToken);
+    }
+
+    private async Task<SubmitActivityResponseResult> RunAsync(
+        Guid userId, Guid dailyId, Guid activityId, Func<Task<string>> obtainAnswerText, CancellationToken cancellationToken)
+    {
         var weekly = await _weeklyRepository.GetByDailyIdAsync(dailyId, userId, cancellationToken)
             ?? throw new NotFoundException("daily_nao_encontrada", "Daily nao encontrada.");
 
@@ -124,14 +159,7 @@ public class SubmitVoiceSummaryResponseUseCase
         AiLimits.EnsureAttemptsLeft(daily.Responses, activityId, _clock.Today());
         await _aiUsage.EnsureBudgetAsync(userId, cancellationToken);
         using var aiUsage = _aiUsage.Begin(userId, dailyId);
-        var spoken = await _transcriptionService.TranscribeAsync(audioStream, cancellationToken);
-        if (spoken.DurationSeconds > AiLimits.MaxAudioSeconds)
-        {
-            throw new ValidationException(
-                "audio_muito_longo",
-                $"O áudio tem mais de {(int)(AiLimits.MaxAudioSeconds / 60)} minutos. Grave de novo, mais curto.");
-        }
-        var transcript = spoken.Text;
+        var transcript = await obtainAnswerText();
 
         // ContextText (a pergunta) so agrega informacao quando a referencia principal e outra
         // coisa (o BodyText da leitura) - se ja caiu no fallback do Prompt como referencia,

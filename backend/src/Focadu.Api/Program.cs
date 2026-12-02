@@ -1179,6 +1179,19 @@ api.MapPost("/dailies/{dailyId}/activities/{activityId}/responses/audio",
     .WithName("SubmitVoiceSummaryResponse")
     .DisableAntiforgery();
 
+// Mesma atividade de voz, resposta digitada (alternativa ao audio): sem transcricao, o resto do fluxo e igual.
+api.MapPost("/dailies/{dailyId}/activities/{activityId}/responses/voice-text",
+        async (ClaimsPrincipal principal, string dailyId, string activityId, SubmitVoiceSummaryTextRequest? request, SubmitVoiceSummaryResponseUseCase useCase, CancellationToken ct) =>
+        {
+            var dId = RouteParsing.RequireGuid(dailyId, "dailyId");
+            var aId = RouteParsing.RequireGuid(activityId, "activityId");
+
+            var result = await useCase.ExecuteTextAsync(CurrentUserId(principal), dId, aId, request?.Text, ct);
+            return Results.Created($"/api/dailies/{dailyId}/activities/{activityId}/responses/{result.Response.Id}", result);
+        })
+    .RequireAuthorization()
+    .WithName("SubmitVoiceSummaryTextResponse");
+
 // Fase 79: passo de codigo da ponte ("code comigo") - codigo do passo + saida do terminal,
 // conferidos pela IA contra a rubrica do passo. Nunca conta como erro da sessao.
 api.MapPost("/dailies/{dailyId}/activities/{activityId}/responses/code",
@@ -1379,6 +1392,20 @@ api.MapPost("/rooms/{roomId}/final/voice",
     .RequireAuthorization()
     .WithName("SubmitRoomFinalVoice")
     .DisableAntiforgery();
+
+// Mesmas duas entregas de voz, resposta digitada (alternativa ao audio).
+api.MapPost("/rooms/{roomId}/tasks/{taskId}/voice-text",
+        async (ClaimsPrincipal principal, string roomId, string taskId, SubmitVoiceSummaryTextRequest? request, Focadu.Application.Rooms.SubmitRoomVoiceUseCase useCase, CancellationToken ct) =>
+            Results.Ok(await useCase.ExecuteTextAsync(
+                CurrentUserId(principal), RouteParsing.RequireGuid(roomId, "roomId"), RouteParsing.RequireGuid(taskId, "taskId"), request?.Text, ct)))
+    .RequireAuthorization()
+    .WithName("SubmitRoomTaskVoiceText");
+
+api.MapPost("/rooms/{roomId}/final/voice-text",
+        async (ClaimsPrincipal principal, string roomId, SubmitVoiceSummaryTextRequest? request, Focadu.Application.Rooms.SubmitRoomVoiceUseCase useCase, CancellationToken ct) =>
+            Results.Ok(await useCase.ExecuteTextAsync(CurrentUserId(principal), RouteParsing.RequireGuid(roomId, "roomId"), null, request?.Text, ct)))
+    .RequireAuthorization()
+    .WithName("SubmitRoomFinalVoiceText");
 
 api.MapGet("/rooms/{roomId}/environment", async (ClaimsPrincipal principal, string roomId, Focadu.Application.Rooms.GetRoomEnvironmentUseCase useCase, CancellationToken ct) =>
     {

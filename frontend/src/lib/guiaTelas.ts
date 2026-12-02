@@ -175,7 +175,7 @@ export const GUIDE_SCREENS: Record<GuideScreenKey, GuideScreen> = {
       { title: 'Aquecimento', text: 'No começo do Dia, 2 perguntas de dias anteriores pra recuperar o que você já viu. Não conta erro nem nota, e dá pra pular. No primeiro Dia não tem.' },
       {
         title: 'Conversa por voz',
-        text: 'Cada bloco tem uma pergunta da Focada: você responde falando. A devolutiva vem em duas partes, a resposta certa e depois os pontos a melhorar. No fim, a pergunta final pede o Dia inteiro com suas palavras, com 3 tópicos pra organizar a fala.',
+        text: 'Cada bloco tem uma pergunta da Focada: você responde falando ou, se preferir, escrevendo (sem colar texto). A devolutiva vem em duas partes, a resposta certa e depois os pontos a melhorar. No fim, a pergunta final pede o Dia inteiro com suas palavras, com 3 tópicos pra organizar a fala.',
       },
       { title: 'Feedback do dia', text: 'Depois de fechar o Dia, você dá uma nota de clareza de 1 a 5 e diz onde travou. Só a nota é obrigatória, e dá pra pular. Isso ajuda a melhorar o curso.' },
       { title: 'Teclado', text: 'Teclas 1 a N escolhem, Enter confirma.' },
@@ -225,7 +225,7 @@ export const GUIDE_SCREENS: Record<GuideScreenKey, GuideScreen> = {
       { title: 'Como subir a máquina', text: 'Baixe a sala (.zip), descompacte e rode ./iniciar.sh no terminal (no Windows, o iniciar.ps1 pelo PowerShell: a tela mostra os comandos do seu sistema), com o Docker Desktop aberto. Quando o desktop do Kali abrir em 127.0.0.1:6901, marque "Já subi a máquina". A Focadu não vê a sua máquina: quem marca é você.' },
       { title: 'Desligar', text: 'Ctrl+C no terminal desliga tudo. No macOS e no Linux, fechar o terminal também; no Windows, use sempre o Ctrl+C. Se esquecer, a sala desliga sozinha em 2 horas. O progresso fica salvo na Focadu.' },
       { title: 'Tarefas e flags', text: 'Cada tarefa tem uma pergunta cuja resposta só aparece no alvo. Errar a flag não custa nada, e as dicas estão liberadas desde o começo, sem desconto.' },
-      { title: 'Sua voz em cada entrega', text: 'Com a flag certa, grave de 30 a 90 s contando o que fez, o que viu e por que funcionou. A próxima tarefa só abre depois desse áudio; nota baixa deixa seguir. A sala termina no áudio da última tarefa; as salas mais antigas ainda fecham com um áudio curto de como você corrigiria as falhas.' },
+      { title: 'Sua voz em cada entrega', text: 'Com a flag certa, grave de 30 a 90 s contando o que fez, o que viu e por que funcionou. Se preferir, escreva em "Prefiro escrever" (colar não vale). A próxima tarefa só abre depois desse áudio; nota baixa deixa seguir. A sala termina no áudio da última tarefa; as salas mais antigas ainda fecham com um áudio curto de como você corrigiria as falhas.' },
       { title: 'Sala-desafio', text: 'Sem passo a passo: cada elo da cadeia (reconhecimento, falha, acesso, escalada) tem a sua flag e o seu áudio. Abre depois das salas que ela usa.' },
       { title: 'Sala da sessão', text: 'Em curso em sessões, cada sessão tem a sua sala: ela abre quando você conclui a sessão, e a sessão seguinte espera a sala ficar pronta.' },
     ],
@@ -305,7 +305,7 @@ export const SESSION_STEP_ITEMS: Record<ActivityType, GuideItem> = {
   [ActivityType.Video]: { title: 'Vídeo', text: 'Assista até o fim. Não tem nota: concluir já conta.' },
   [ActivityType.VoiceSummary]: {
     title: 'Conversa por voz',
-    text: 'Responda em voz alta à pergunta da Focada, com o limite de gravação das Configurações. Dá pra reler suas anotações antes de gravar, não durante. Depois vêm a resposta certa e os pontos a melhorar. Aprova com 80.',
+    text: 'Responda em voz alta à pergunta da Focada, com o limite de gravação das Configurações, ou escreva sua resposta em "Prefiro escrever" (colar não vale). Dá pra reler suas anotações antes de gravar, não durante. Depois vêm a resposta certa e os pontos a melhorar. Aprova com 80.',
   },
   [ActivityType.Quiz]: { title: 'Quiz', text: 'Uma opção certa. Errou? Eu explico o porquê.' },
   [ActivityType.Cloze]: { title: 'Lacuna', text: 'Complete a frase. No texto livre vale a palavra exata, sem diferença de maiúscula.' },

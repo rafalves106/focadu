@@ -25,6 +25,8 @@ public record SubmitActivityResponseRequest(
 /// Fase 79: passo de codigo da ponte - o trecho que o passo pede e a saida que o aluno viu rodando
 /// na maquina dele. A IA confere os dois (ver SubmitCodeStepResponseUseCase).
 /// </summary>
+public record SubmitVoiceSummaryTextRequest(string? Text);
+
 public record SubmitCodeStepRequest(string? Code, string? Output, LabRunRequest? LabRun = null);
 
 /// <summary>
