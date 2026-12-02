@@ -66,6 +66,41 @@ public class CuratedEnrollmentSync
     }
 
     /// <summary>
+    /// Entrega as Dailies que faltam as matriculas para dias que ja existem no curriculo (importados sem mudanca).
+    /// Conserta o dia que o <see cref="SyncAsync"/> pulou (numero ocupado, 02/12/2026: o reforco da sessao 19 tomou o 23) e
+    /// nunca mais foi entregue, ja que o dia seguiu "sem mudanca". Idempotente; so toca Weekly que ja existe na matricula
+    /// (semana nova continua sendo criada pelo <see cref="SyncAsync"/>, so para dia novo).
+    /// </summary>
+    public async Task<(int DailiesAdded, List<string> Skipped)> SyncMissingAsync(
+        Guid courseId, IReadOnlyList<CreatedDay> existing, CancellationToken cancellationToken)
+    {
+        var today = _clock.Today();
+        var added = 0;
+        var skipped = new List<string>();
+
+        foreach (var enrollment in await _enrollmentRepository.GetByCourseIdAsync(courseId, cancellationToken))
+        {
+            var weeklies = (await _weeklyRepository.GetByEnrollmentIdAsync(enrollment.Id, cancellationToken)).ToList();
+            foreach (var day in existing.OrderBy(e => e.Day.DayNumber))
+            {
+                var weekly = weeklies.FirstOrDefault(w => w.WeeklyTemplateId == day.Week.Id);
+                if (weekly is null || weekly.Dailies.Any(d => d.DailyTemplateId == day.Day.Id)) continue;
+
+                try
+                {
+                    weekly.AddDaily(day.Day, today);
+                    added++;
+                }
+                catch (DomainException ex)
+                {
+                    skipped.Add($"Weekly {weekly.Id} (Dia {day.Day.DayNumber}): {ex.Message}");
+                }
+            }
+        }
+        return (added, skipped);
+    }
+
+    /// <summary>
     /// Cria o projeto das Weeklies de matricula que ficaram sem (semana criada por este sync antes de ele iniciar o
     /// projeto). Sem projeto, Weekly.RequiresProjectToUnlock e falso e o aluno passa direto da ultima Daily da semana
     /// pra primeira da seguinte. Idempotente: so toca Weekly sem projeto e que nao seja so de pratica.

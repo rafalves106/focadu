@@ -60,8 +60,15 @@ public class Weekly : Entity
     /// <summary>Cria a Daily-instância correspondente a um DailyTemplate curricular desta Weekly. Usado por EnrollUserInCourseUseCase, um por DailyTemplate.</summary>
     public Daily AddDaily(DailyTemplate dailyTemplate, DateOnly date)
     {
-        if (_dailies.Any(d => d.DayNumber == dailyTemplate.DayNumber))
-            throw new DomainException("Ja existe uma Daily com esse DayNumber nesta Weekly.");
+        var occupant = _dailies.FirstOrDefault(d => d.DayNumber == dailyTemplate.DayNumber);
+        if (occupant is not null)
+        {
+            // Dia curricular publicado depois de o aluno ja ter reforco (wstg, 02/12/2026: o reforco da sessao 19 tomou o
+            // numero 23 e a sessao 23 nunca chegou ao aluno). O numero do reforco e so uma posicao: ele sai da vaga.
+            if (!occupant.IsReinforcement)
+                throw new DomainException("Ja existe uma Daily com esse DayNumber nesta Weekly.");
+            occupant.MoveReinforcementTo(Math.Max(_dailies.Max(d => d.DayNumber), dailyTemplate.DayNumber) + 1);
+        }
 
         var daily = new Daily(Id, dailyTemplate, dailyTemplate.DayNumber, date);
         _dailies.Add(daily);

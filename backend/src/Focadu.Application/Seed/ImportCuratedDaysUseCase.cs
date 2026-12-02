@@ -68,6 +68,7 @@ public class ImportCuratedDaysUseCase
 
         var outcomes = new List<DayOutcome>();
         var created = new List<CreatedDay>();
+        var unchanged = new List<CreatedDay>();
         var replaced = new List<(WeeklyTemplate Week, DailyTemplate Day)>();
 
         foreach (var module in manifest.Modules.OrderBy(m => m.Number))
@@ -140,6 +141,8 @@ public class ImportCuratedDaysUseCase
                     {
                         case ImportDecision.Skip:
                             outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Unchanged, "sem mudanca (mesmo hash)"));
+                            if (weeklyTemplate is not null && template is not null)
+                                unchanged.Add(new CreatedDay(weeklyTemplate, template));
                             break;
                         case ImportDecision.NeedsConfirmation:
                             outcomes.Add(new DayOutcome(dayNumber, ImportStatus.NeedsConfirmation,
@@ -205,6 +208,16 @@ public class ImportCuratedDaysUseCase
                 (dailiesAdded, skipped) = await _enrollmentSync.SyncAsync(course.Id, created, cancellationToken);
                 await _unitOfWork.SaveChangesAsync(cancellationToken);
             }
+        }
+
+        // Dia que ja estava no curriculo mas nao chegou a alguma matricula (ex.: numero ocupado por um reforco): entrega agora.
+        if (!options.DryRun && !courseCreated && unchanged.Count > 0)
+        {
+            var (missingAdded, missingSkipped) = await _enrollmentSync.SyncMissingAsync(course.Id, unchanged, cancellationToken);
+            if (missingAdded > 0)
+                await _unitOfWork.SaveChangesAsync(cancellationToken);
+            dailiesAdded += missingAdded;
+            skipped.AddRange(missingSkipped);
         }
 
         if (!options.DryRun && !courseCreated && await _enrollmentSync.BackfillMissingProjectsAsync(course.Id, cancellationToken) > 0)
