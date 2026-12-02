@@ -97,7 +97,7 @@ public class SubmitVoiceSummaryResponseUseCase
                     $"O áudio tem mais de {(int)(AiLimits.MaxAudioSeconds / 60)} minutos. Grave de novo, mais curto.");
             }
             return spoken.Text;
-        }, cancellationToken);
+        }, typed: false, cancellationToken);
     }
 
     /// <summary>
@@ -113,11 +113,11 @@ public class SubmitVoiceSummaryResponseUseCase
         if (typed.Length > MaxTypedChars)
             throw new ValidationException("texto_muito_longo", $"A resposta passa de {MaxTypedChars} caracteres. Escreva de forma mais curta.");
 
-        return await RunAsync(userId, dailyId, activityId, () => Task.FromResult(typed), cancellationToken);
+        return await RunAsync(userId, dailyId, activityId, () => Task.FromResult(typed), typed: true, cancellationToken);
     }
 
     private async Task<SubmitActivityResponseResult> RunAsync(
-        Guid userId, Guid dailyId, Guid activityId, Func<Task<string>> obtainAnswerText, CancellationToken cancellationToken)
+        Guid userId, Guid dailyId, Guid activityId, Func<Task<string>> obtainAnswerText, bool typed, CancellationToken cancellationToken)
     {
         var weekly = await _weeklyRepository.GetByDailyIdAsync(dailyId, userId, cancellationToken)
             ?? throw new NotFoundException("daily_nao_encontrada", "Daily nao encontrada.");
@@ -175,7 +175,7 @@ public class SubmitVoiceSummaryResponseUseCase
         var evaluation = await _evaluationService.EvaluateAsync(
             new ContentEvaluationRequest(
                 referenceText!, transcript, contextText, user?.Interests, user?.AdditionalProfileNotes, courseName,
-                Debrief: debrief, VocabularyText: debrief ? VocabularyFor(weekly, daily, activity, referenceContent) : null),
+                Debrief: debrief, VocabularyText: debrief ? VocabularyFor(weekly, daily, activity, referenceContent) : null, Typed: typed),
             cancellationToken);
 
         return await ActivityResponseRecorder.RecordAsync(
