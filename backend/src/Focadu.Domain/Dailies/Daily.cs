@@ -86,6 +86,19 @@ public class Daily : Entity
     /// <summary>True quando a Daily já concluiu ao menos uma vez. A partir daí, novas submissões são repetição (replay).</summary>
     public bool HasEverCompleted => CompletedAt.HasValue;
 
+    /// <summary>
+    /// Troca o número de um reforço para liberar a vaga a um dia curricular novo (Weekly.AddDaily). O número do reforço
+    /// é só uma posição (ver Weekly.CreateDailyReinforcement); o dia curricular nunca muda de número.
+    /// </summary>
+    internal void MoveReinforcementTo(int dayNumber)
+    {
+        if (!IsReinforcement)
+            throw new DomainException("So um reforco pode trocar de numero.");
+        if (dayNumber < 1)
+            throw new DomainException("DayNumber deve ser maior que zero.");
+        DayNumber = dayNumber;
+    }
+
     /// <summary>"Dia fraco": Daily que atingiu o limiar de penalidade que dispara reforço diário.</summary>
     public bool IsWeakDay => PenaltyPoints >= EvaluationPolicy.DailyPenaltyThreshold;
 

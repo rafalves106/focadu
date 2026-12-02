@@ -158,6 +158,44 @@ public class DailyTests
     }
 
     [Fact]
+    public void AddDaily_NumberTakenByReinforcement_MovesTheReinforcementAndAddsTheDay()
+    {
+        // wstg, 02/12/2026: o reforco da sessao 19 tomou o numero 23; a sessao 23, publicada depois, nunca chegou ao aluno.
+        var weekly = DailyFixtures.NewWeekly();
+        var template = weekly.Template.AddDailyTemplate(1);
+        var daily = weekly.AddDaily(template, DailyFixtures.Today);
+        var q1 = template.AddActivity(ActivityType.Quiz, 0, AnswerMode.MultipleChoice);
+        var q2 = template.AddActivity(ActivityType.Quiz, 1, AnswerMode.MultipleChoice);
+        var q3 = template.AddActivity(ActivityType.Quiz, 2, AnswerMode.MultipleChoice);
+        daily.Start();
+        daily.SubmitActivityResponse(q1.Id, 0);
+        daily.SubmitActivityResponse(q2.Id, 0);
+        daily.SubmitActivityResponse(q3.Id, 0);
+        var reinforcement = weekly.CreateDailyReinforcement(daily.Id, DailyFixtures.Today.AddDays(1));
+        var taken = reinforcement.DayNumber;
+        Assert.True(taken > 1);
+
+        var laterTemplate = weekly.Template.AddDailyTemplate(taken);
+        var added = weekly.AddDaily(laterTemplate, DailyFixtures.Today.AddDays(1));
+
+        Assert.Equal(taken, added.DayNumber);
+        Assert.False(added.IsReinforcement);
+        Assert.True(reinforcement.IsReinforcement);
+        Assert.True(reinforcement.DayNumber > taken);
+        Assert.Equal(weekly.Dailies.Count, weekly.Dailies.Select(d => d.DayNumber).Distinct().Count());
+    }
+
+    [Fact]
+    public void AddDaily_NumberTakenByCurricularDay_StillThrows()
+    {
+        var weekly = DailyFixtures.NewWeekly();
+        var template = weekly.Template.AddDailyTemplate(1);
+        weekly.AddDaily(template, DailyFixtures.Today);
+
+        Assert.Throws<DomainException>(() => weekly.AddDaily(template, DailyFixtures.Today));
+    }
+
+    [Fact]
     public void CreateDailyReinforcement_PrependsOriginalReadingOrVideo_BeforeFailedVoiceSummary()
     {
         var weekly = DailyFixtures.NewWeekly();
