@@ -87,6 +87,9 @@ export function MachinePanel({
             Abrir o desktop do Kali
           </a>
           <p className="text-pequeno text-muted">127.0.0.1:6901 · abre em outra aba · usuário kasm_user, senha focadu</p>
+          <p className="text-pequeno text-muted">
+            O til ou um acento não sai no desktop do Kali (comum no Mac)? No menu lateral (três pontinhos), abra Configurar e ligue "IME Input Mode".
+          </p>
           <div className="flex flex-col gap-2">
             <p className="text-pequeno text-muted">Pra desligar: Ctrl+C no terminal. Ela também desliga sozinha em 2 h.</p>
             <button type="button" disabled={busy} onClick={() => onToggle(false)} className={`self-start ${linkStyle}`}>
