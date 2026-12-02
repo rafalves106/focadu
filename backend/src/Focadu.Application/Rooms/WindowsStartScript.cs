@@ -45,6 +45,7 @@ public static class WindowsStartScript
             Write-Host 'Pronto. Abra o desktop do Kali: https://127.0.0.1:6901'
             Write-Host "  usuário: kasm_user   senha: $senha"
             Write-Host '  (o navegador avisa do certificado: é esperado, pode continuar)'
+            Write-Host '  Se o til ou um acento não sair no desktop: menu lateral (três pontinhos) > Configurar > ligue "IME Input Mode".'
             Write-Host ''
             Write-Host 'Volte na Focadu e marque "Já subi a máquina".'
             Write-Host "A sala desliga sozinha em $limite minutos. Ctrl+C desliga agora."
