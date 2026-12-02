@@ -200,7 +200,7 @@ public class SubmitRoomVoiceUseCase
             if (spoken.DurationSeconds > AiLimits.MaxAudioSeconds)
                 throw new ValidationException("audio_muito_longo", $"O áudio tem mais de {(int)(AiLimits.MaxAudioSeconds / 60)} minutos. Grave de novo, mais curto.");
             return spoken.Text;
-        }, cancellationToken);
+        }, typed: false, cancellationToken);
     }
 
     /// <summary>Mesma entrega/fechamento, resposta digitada em vez de gravada: sem transcricao, avaliacao e travas iguais.</summary>
@@ -213,11 +213,11 @@ public class SubmitRoomVoiceUseCase
         if (typed.Length > Dailies.SubmitVoiceSummaryResponseUseCase.MaxTypedChars)
             throw new ValidationException("texto_muito_longo", $"A resposta passa de {Dailies.SubmitVoiceSummaryResponseUseCase.MaxTypedChars} caracteres. Escreva de forma mais curta.");
 
-        return await RunAsync(userId, roomId, taskId, () => Task.FromResult(typed), cancellationToken);
+        return await RunAsync(userId, roomId, taskId, () => Task.FromResult(typed), typed: true, cancellationToken);
     }
 
     private async Task<RoomStateDto> RunAsync(
-        Guid userId, Guid roomId, Guid? taskId, Func<Task<string>> obtainAnswerText, CancellationToken cancellationToken)
+        Guid userId, Guid roomId, Guid? taskId, Func<Task<string>> obtainAnswerText, bool typed, CancellationToken cancellationToken)
     {
         var context = await _access.LoadAsync(userId, roomId, cancellationToken);
         var progress = await _access.StartOrGetAsync(userId, context, cancellationToken);
@@ -247,7 +247,7 @@ public class SubmitRoomVoiceUseCase
 
         var courseName = (await _courses.GetByIdAsync(room.CourseId, cancellationToken))?.Name;
         var evaluation = await _evaluation.EvaluateAsync(
-            new ContentEvaluationRequest(reference, answerText, prompt, CourseName: courseName, Debrief: true, VocabularyText: vocabulary),
+            new ContentEvaluationRequest(reference, answerText, prompt, CourseName: courseName, Debrief: true, VocabularyText: vocabulary, Typed: typed),
             cancellationToken);
         var improvement = evaluation.ImprovementPoints ?? evaluation.Feedback;
 

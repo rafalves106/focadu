@@ -32,7 +32,12 @@ public record ContentEvaluationRequest(
     /// </summary>
     bool Debrief = false,
     /// <summary>Texto de apoio so para corrigir termos mal reconhecidos na transcricao (ex.: o texto do bloco). Nulo = usa o ExpectedAnswer.</summary>
-    string? VocabularyText = null);
+    string? VocabularyText = null,
+    /// <summary>
+    /// Resposta digitada, nao falada: nao passa pela correcao de transcricao (nao ha reconhecimento de fala) e a
+    /// comunicacao e medida como escrita - sem cobrar vicios de fala, hesitacao, pontuacao ou digitacao isolada.
+    /// </summary>
+    bool Typed = false);
 
 /// <summary>
 /// Resultado da avaliacao: Score de 0 a 100 e um feedback textual gerado pela IA. CorrectedTranscript

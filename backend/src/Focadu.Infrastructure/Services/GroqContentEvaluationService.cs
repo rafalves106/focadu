@@ -67,7 +67,7 @@ public class GroqContentEvaluationService : IContentEvaluationService
 
     private const string GradingSystemPromptTemplate =
         "Você é um avaliador pedagógico {plataforma}. Avalie " +
-        "se o resumo falado pelo aluno (já transcrito e revisado) demonstra compreensão correta " +
+        "se o resumo {resumo} demonstra compreensão correta " +
         "do conteúdo de referência, e a clareza com que foi comunicado. A referência é um gabarito de IDEIAS, não de " +
         "frases: a mesma ideia dita com outras palavras, com um exemplo ou com uma consequência equivalente conta como " +
         "acerto, e você nunca diz que 'faltou mencionar' algo que o aluno disse de outro jeito. Responda SEMPRE em JSON " +
@@ -81,8 +81,8 @@ public class GroqContentEvaluationService : IContentEvaluationService
     // "faltou mencionar" as duas; e a referencia tinha uma 2a frase (o remedio) que a pergunta nem pedia. Por isso:
     // gabarito de ideias, completude medida contra a PERGUNTA, e "faltou" so para ideia ausente de verdade.
     private const string DebriefSystemPromptTemplate =
-        "Você é um avaliador pedagógico {plataforma}. O aluno respondeu em voz a uma pergunta curta. " +
-        "Você recebe a pergunta, a resposta correta de referência e a resposta do aluno (já transcrita). " +
+        "Você é um avaliador pedagógico {plataforma}. O aluno respondeu {meio} a uma pergunta curta. " +
+        "Você recebe a pergunta, a resposta correta de referência e a resposta do aluno ({recebida}). " +
         "Dê duas notas de 0 a 100, separadas. " +
         "CONTEÚDO: o aluno respondeu certo ao que a PERGUNTA pede? Antes de avaliar, separe da referência só as ideias " +
         "que respondem à pergunta: se a pergunta pede o porquê, a solução ou o que fazer depois NÃO entra; se pede o que " +
@@ -90,18 +90,38 @@ public class GroqContentEvaluationService : IContentEvaluationService
         "gabarito de IDEIAS, não de frases: a mesma ideia com outras palavras, com um exemplo ou pelo efeito que ela " +
         "causa (por exemplo, 'as pessoas deixam de confiar' para 'a mensagem perde força') conta como acerto. Faixas: 90-100 o essencial está certo e completo; 80-89 certo, com uma " +
         "imprecisão pequena; 50-79 parte do essencial falta ou está confusa; 0-49 errado ou fora da pergunta. " +
-        "COMUNICAÇÃO: a fala foi clara e organizada? Olhe vícios de linguagem ('né', 'tipo', 'aí', 'então' repetidos), " +
-        "hesitações, repetições, frases cortadas e a ordem das ideias, na transcrição bruta. Faixas: 90-100 clara e " +
-        "direta; 70-89 alguns vícios ou repetições, sem atrapalhar; 40-69 vícios ou idas e voltas que atrapalham o " +
-        "entendimento; 0-39 não dá pra seguir a ideia. A comunicação nunca muda a nota de conteúdo, e o conteúdo nunca " +
+        "{comunicacao}A comunicação nunca muda a nota de conteúdo, e o conteúdo nunca " +
         "muda a de comunicação. " +
         "Nos textos, fale direto com o aluno, em frases curtas. 'improvementPoints' é só sobre o conteúdo: o que faltou " +
         "ou ficou impreciso EM RELAÇÃO À PERGUNTA; nunca diga que faltou algo que o aluno disse de outro jeito; se o " +
-        "conteúdo estiver certo e completo, diga isso em uma frase. 'communicationPoints' é só sobre a fala: cite o " +
-        "vício ou a hesitação que mais apareceu, com a palavra exata, e uma dica; se a fala estiver clara, diga isso em " +
-        "uma frase. Escreva tudo em português, sem palavras em inglês. Responda SEMPRE em JSON estrito, exatamente neste formato: {\"contentScore\": " +
+        "conteúdo estiver certo e completo, diga isso em uma frase. {pontosComunicacao}Escreva tudo em português, sem palavras em inglês. Responda SEMPRE em JSON estrito, exatamente neste formato: {\"contentScore\": " +
         "<inteiro de 0 a 100>, \"communicationScore\": <inteiro de 0 a 100>, \"improvementPoints\": \"<até 2 frases>\", " +
         "\"communicationPoints\": \"<1 frase>\"}. Não inclua nenhum texto fora desse JSON.";
+
+    // Partes do prompt da conversa por voz que mudam entre resposta falada e escrita. A nota de conteudo e as faixas
+    // de comunicacao sao as mesmas; so muda o que a comunicacao olha (fala: vicios e hesitacao; escrita: clareza do texto).
+    private const string DebriefCommunicationSpoken =
+        "COMUNICAÇÃO: a fala foi clara e organizada? Olhe vícios de linguagem ('né', 'tipo', 'aí', 'então' repetidos), " +
+        "hesitações, repetições, frases cortadas e a ordem das ideias, na transcrição bruta. Faixas: 90-100 clara e " +
+        "direta; 70-89 alguns vícios ou repetições, sem atrapalhar; 40-69 vícios ou idas e voltas que atrapalham o " +
+        "entendimento; 0-39 não dá pra seguir a ideia. ";
+
+    private const string DebriefCommunicationTyped =
+        "COMUNICAÇÃO: o texto escrito foi claro e organizado? Olhe a ordem das ideias, frases longas ou confusas demais " +
+        "e repetições que atrapalham. Isto é um TEXTO DIGITADO, não uma fala: não cobre vícios de fala nem hesitações " +
+        "('né', 'tipo', 'aí'), não cobre pontuação, acentuação nem erro de digitação isolado que não atrapalhe a leitura, " +
+        "e não trate resposta curta como falta de clareza (o tamanho só pesa no conteúdo). Faixas: 90-100 clara e " +
+        "direta; 70-89 frases longas ou ideias fora de ordem, sem atrapalhar; 40-69 confusão ou repetição que atrapalha " +
+        "o entendimento; 0-39 não dá pra seguir a ideia. ";
+
+    private const string DebriefPointsSpoken =
+        "'communicationPoints' é só sobre a fala: cite o vício ou a hesitação que mais apareceu, com a palavra exata, " +
+        "e uma dica; se a fala estiver clara, diga isso em uma frase. ";
+
+    private const string DebriefPointsTyped =
+        "'communicationPoints' é só sobre a escrita: cite o trecho que mais atrapalhou a clareza (frase longa, ideia " +
+        "fora de ordem, repetição), com uma dica; se a escrita estiver clara, diga isso em uma frase. Nunca fale em " +
+        "'fala' nem em vícios de fala. ";
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -126,7 +146,8 @@ public class GroqContentEvaluationService : IContentEvaluationService
 
         try
         {
-            var correctedTranscript = await CorrectTranscriptAsync(request, cancellationToken);
+            // Resposta digitada nao tem erro de reconhecimento de fala: nada a corrigir (e a revisao poderia mexer no texto).
+            var correctedTranscript = request.Typed ? request.UserAnswer : await CorrectTranscriptAsync(request, cancellationToken);
             var (score, feedback) = await GradeAsync(request, correctedTranscript, cancellationToken);
             return new ContentEvaluationResult(score, feedback, correctedTranscript, request.Debrief ? feedback : null);
         }
@@ -204,19 +225,19 @@ public class GroqContentEvaluationService : IContentEvaluationService
             response_format = new { type = "json_object" },
             messages = new object[]
             {
-                new { role = "system", content = request.Debrief ? DebriefSystemPrompt(request.CourseName) : GradingSystemPrompt(request.CourseName) },
+                new { role = "system", content = request.Debrief ? DebriefSystemPrompt(request.CourseName, request.Typed) : GradingSystemPrompt(request.CourseName, request.Typed) },
                 new { role = "user", content = request.Debrief ? BuildDebriefUserPrompt(request, correctedTranscript) : BuildGradingUserPrompt(request, correctedTranscript) },
             },
         };
 
         return await HttpRetry.RunAsync(
-            () => GradeOnceAsync(payload, request.Debrief, cancellationToken),
+            () => GradeOnceAsync(payload, request.Debrief, request.Typed, cancellationToken),
             ex => HttpRetry.IsTransientFailure(ex, cancellationToken)
                 || ex is ExternalServiceException { Code: "avaliacao_ia_formato_invalido" },
             cancellationToken);
     }
 
-    private async Task<(int Score, string Feedback)> GradeOnceAsync<TPayload>(TPayload payload, bool debrief, CancellationToken cancellationToken)
+    private async Task<(int Score, string Feedback)> GradeOnceAsync<TPayload>(TPayload payload, bool debrief, bool typed, CancellationToken cancellationToken)
     {
         var response = await _httpClient.PostAsJsonAsync("chat/completions", payload, cancellationToken);
         await HttpRetry.EnsureSuccessAsync(response, cancellationToken);
@@ -224,7 +245,7 @@ public class GroqContentEvaluationService : IContentEvaluationService
         var completion = await response.Content.ReadFromJsonAsync<GroqChatCompletionResponse>(JsonOptions, cancellationToken);
         var rawContent = completion?.Choices?.FirstOrDefault()?.Message?.Content;
 
-        return debrief ? ParseDebrief(rawContent) : ParseGrading(rawContent);
+        return debrief ? ParseDebrief(rawContent, typed) : ParseGrading(rawContent);
     }
 
     private static string BuildCorrectionUserPrompt(ContentEvaluationRequest request) =>
@@ -235,16 +256,30 @@ public class GroqContentEvaluationService : IContentEvaluationService
     internal static string CorrectionSystemPrompt(string? courseName) =>
         CorrectionSystemPromptTemplate.Replace("{plataforma}", CoursePromptText.Platform(courseName));
 
-    internal static string GradingSystemPrompt(string? courseName) =>
-        GradingSystemPromptTemplate.Replace("{plataforma}", CoursePromptText.Platform(courseName));
+    internal static string GradingSystemPrompt(string? courseName) => GradingSystemPrompt(courseName, typed: false);
 
-    internal static string DebriefSystemPrompt(string? courseName) =>
-        DebriefSystemPromptTemplate.Replace("{plataforma}", CoursePromptText.Platform(courseName));
+    internal static string GradingSystemPrompt(string? courseName, bool typed) =>
+        GradingSystemPromptTemplate
+            .Replace("{plataforma}", CoursePromptText.Platform(courseName))
+            .Replace("{resumo}", typed ? "escrito pelo aluno" : "falado pelo aluno (já transcrito e revisado)");
+
+    internal static string DebriefSystemPrompt(string? courseName) => DebriefSystemPrompt(courseName, typed: false);
+
+    internal static string DebriefSystemPrompt(string? courseName, bool typed) =>
+        DebriefSystemPromptTemplate
+            .Replace("{plataforma}", CoursePromptText.Platform(courseName))
+            .Replace("{meio}", typed ? "por escrito" : "em voz")
+            .Replace("{recebida}", typed ? "digitada" : "já transcrita")
+            .Replace("{comunicacao}", typed ? DebriefCommunicationTyped : DebriefCommunicationSpoken)
+            .Replace("{pontosComunicacao}", typed ? DebriefPointsTyped : DebriefPointsSpoken);
 
     internal static string BuildDebriefUserPrompt(ContentEvaluationRequest request, string correctedTranscript) =>
+        BuildDebriefUserPrompt(request, correctedTranscript, request.Typed);
+
+    internal static string BuildDebriefUserPrompt(ContentEvaluationRequest request, string correctedTranscript, bool typed) =>
         $"Pergunta feita ao aluno:\n{request.ContextText}\n\n" +
         $"Resposta correta de referência:\n\"\"\"\n{request.ExpectedAnswer}\n\"\"\"\n\n" +
-        $"Resposta do aluno (já transcrita e revisada):\n\"\"\"\n{correctedTranscript}\n\"\"\"" +
+        $"{(typed ? "Resposta escrita do aluno" : "Resposta do aluno (já transcrita e revisada)")}:\n\"\"\"\n{correctedTranscript}\n\"\"\"" +
         RawTranscriptNote(request.UserAnswer, correctedTranscript) +
         (string.Equals(request.UserAnswer.Trim(), correctedTranscript.Trim(), StringComparison.Ordinal)
             ? string.Empty
@@ -285,13 +320,15 @@ public class GroqContentEvaluationService : IContentEvaluationService
 
         return
             $"Conteúdo de referência que o aluno deveria ter estudado:\n\"\"\"\n{request.ExpectedAnswer}\n\"\"\"\n\n" +
-            $"Resumo falado pelo aluno (já transcrito e revisado):\n\"\"\"\n{correctedTranscript}\n\"\"\"" +
+            $"{(request.Typed ? "Resumo escrito pelo aluno" : "Resumo falado pelo aluno (já transcrito e revisado)")}:\n\"\"\"\n{correctedTranscript}\n\"\"\"" +
             RawTranscriptNote(request.UserAnswer, correctedTranscript) + "\n\n" +
             instruction +
             personalizationBlock +
             $"Avalie considerando: (1) se o conteúdo do resumo está correto e completo em relação " +
-            $"{completenessTarget}; (2) a clareza da explicação (organização, precisão de linguagem e, quando for fala, " +
-            "vícios de linguagem e hesitações que atrapalham o entendimento). " +
+            $"{completenessTarget}; (2) a clareza da explicação (organização, precisão de linguagem e, " +
+            (request.Typed
+                ? "por ser texto digitado, sem cobrar vícios de fala, pontuação nem erro de digitação isolado). "
+                : "quando for fala, vícios de linguagem e hesitações que atrapalham o entendimento). ") +
             "Combine os dois aspectos numa única nota de 0 a 100. No feedback (nunca na nota), " +
             "conecte sua explicação a um interesse do aluno quando isso ajudar a fixar o conceito.";
     }
@@ -362,7 +399,9 @@ public class GroqContentEvaluationService : IContentEvaluationService
     /// Conversa por voz: nunca inventa nota nem devolutiva se a IA sair do formato (mesmo criterio do ParseGrading).
     /// A nota final e calculada aqui (VoiceScore) a partir das duas notas da IA; a devolutiva junta conteudo e fala.
     /// </summary>
-    internal static (int Score, string ImprovementPoints) ParseDebrief(string? rawContent)
+    internal static (int Score, string ImprovementPoints) ParseDebrief(string? rawContent) => ParseDebrief(rawContent, typed: false);
+
+    internal static (int Score, string ImprovementPoints) ParseDebrief(string? rawContent, bool typed)
     {
         if (string.IsNullOrWhiteSpace(rawContent))
             throw new ExternalServiceException("avaliacao_ia_formato_invalido", "O servico de avaliacao nao retornou nenhum conteudo.");
@@ -385,7 +424,7 @@ public class GroqContentEvaluationService : IContentEvaluationService
                 "O servico de avaliacao retornou um formato inesperado (campos ausentes ou nota fora de 0-100).");
         }
 
-        var points = $"{parsed.ImprovementPoints.Trim()}\nNa fala: {parsed.CommunicationPoints.Trim()}";
+        var points = $"{parsed.ImprovementPoints.Trim()}\n{(typed ? "Na escrita" : "Na fala")}: {parsed.CommunicationPoints.Trim()}";
         return (VoiceScore(parsed.ContentScore.Value, parsed.CommunicationScore.Value), points);
     }
 

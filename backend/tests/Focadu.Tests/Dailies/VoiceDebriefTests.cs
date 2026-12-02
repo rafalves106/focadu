@@ -105,4 +105,44 @@ public class VoiceDebriefTests
         Assert.Contains("é, tipo, o P3", revised);
         Assert.Contains("Para a nota de comunicação, use a transcrição bruta", revised);
     }
+
+    [Fact]
+    public void TypedDebriefPrompts_TreatTheAnswerAsWriting_NotSpeech()
+    {
+        var system = GroqContentEvaluationService.DebriefSystemPrompt("Linux", typed: true);
+        Assert.Contains("por escrito", system);
+        Assert.Contains("TEXTO DIGITADO", system);
+        Assert.Contains("não cobre vícios de fala", system);
+        Assert.Contains("é só sobre a escrita", system);
+        Assert.Contains("gabarito de IDEIAS", system); // o rigor do conteudo e o mesmo
+        Assert.DoesNotContain("respondeu em voz", system);
+        Assert.DoesNotContain("na transcrição bruta", system);
+        Assert.DoesNotContain("{", system.Replace("{\"contentScore\"", string.Empty));
+
+        // a resposta falada nao muda
+        var spoken = GroqContentEvaluationService.DebriefSystemPrompt("Linux", typed: false);
+        Assert.Equal(GroqContentEvaluationService.DebriefSystemPrompt("Linux"), spoken);
+        Assert.Contains("respondeu em voz", spoken);
+        Assert.Contains("na transcrição bruta", spoken);
+
+        var user = GroqContentEvaluationService.BuildDebriefUserPrompt(
+            new ContentEvaluationRequest("CERTA", "TEXTO-DIGITADO", "PERGUNTA", Debrief: true, Typed: true), "TEXTO-DIGITADO");
+        Assert.Contains("Resposta escrita do aluno", user);
+        Assert.DoesNotContain("transcrita", user);
+    }
+
+    [Fact]
+    public void ParseDebrief_LabelsCommunicationLineBySource()
+    {
+        const string json = """{"contentScore": 90, "communicationScore": 80, "improvementPoints": "Ok.", "communicationPoints": "Frase longa."}""";
+        Assert.Equal("Ok.\nNa fala: Frase longa.", GroqContentEvaluationService.ParseDebrief(json).ImprovementPoints);
+        Assert.Equal("Ok.\nNa escrita: Frase longa.", GroqContentEvaluationService.ParseDebrief(json, typed: true).ImprovementPoints);
+    }
+
+    [Fact]
+    public void TypedGradingPrompts_DoNotAskForSpeechTraits()
+    {
+        Assert.Contains("resumo escrito pelo aluno", GroqContentEvaluationService.GradingSystemPrompt("Linux", typed: true));
+        Assert.Contains("resumo falado pelo aluno", GroqContentEvaluationService.GradingSystemPrompt("Linux"));
+    }
 }
