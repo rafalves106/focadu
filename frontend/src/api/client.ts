@@ -204,6 +204,13 @@ export const api = {
       { method: 'POST', body: formData, timeoutMs: VOICE_SUMMARY_TIMEOUT_MS },
     );
   },
+  // Resposta digitada na atividade de voz (alternativa ao audio): mesma avaliacao, sem transcricao.
+  submitVoiceSummaryText: (dailyId: string, activityId: string, text: string) =>
+    request<SubmitActivityResponseResult>(`/api/dailies/${dailyId}/activities/${activityId}/responses/voice-text`, {
+      method: 'POST',
+      body: JSON.stringify({ text }),
+      timeoutMs: VOICE_SUMMARY_TIMEOUT_MS,
+    }),
   // Passo de codigo da ponte (Fase 79): codigo do passo + saida do terminal, conferidos pela IA.
   // Fase 86: passo que roda no laboratorio manda `labRun` (saida do laboratorio) no lugar da saida colada.
   submitCodeStepResponse: (dailyId: string, activityId: string, code: string, output: string, labRun?: LabRunPayload) =>

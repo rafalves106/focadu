@@ -194,6 +194,31 @@ public class SubmitRoomVoiceUseCase
         if (audioLength > Dailies.SubmitVoiceSummaryResponseUseCase.MaxAudioSizeBytes)
             throw new ValidationException("audio_muito_grande", "O arquivo de audio excede o tamanho maximo permitido.");
 
+        return await RunAsync(userId, roomId, taskId, async () =>
+        {
+            var spoken = await _transcription.TranscribeAsync(audio, cancellationToken);
+            if (spoken.DurationSeconds > AiLimits.MaxAudioSeconds)
+                throw new ValidationException("audio_muito_longo", $"O áudio tem mais de {(int)(AiLimits.MaxAudioSeconds / 60)} minutos. Grave de novo, mais curto.");
+            return spoken.Text;
+        }, cancellationToken);
+    }
+
+    /// <summary>Mesma entrega/fechamento, resposta digitada em vez de gravada: sem transcricao, avaliacao e travas iguais.</summary>
+    public async Task<RoomStateDto> ExecuteTextAsync(
+        Guid userId, Guid roomId, Guid? taskId, string? text, CancellationToken cancellationToken = default)
+    {
+        var typed = text?.Trim();
+        if (string.IsNullOrEmpty(typed))
+            throw new ValidationException("texto_obrigatorio", "Escreva sua resposta antes de enviar.");
+        if (typed.Length > Dailies.SubmitVoiceSummaryResponseUseCase.MaxTypedChars)
+            throw new ValidationException("texto_muito_longo", $"A resposta passa de {Dailies.SubmitVoiceSummaryResponseUseCase.MaxTypedChars} caracteres. Escreva de forma mais curta.");
+
+        return await RunAsync(userId, roomId, taskId, () => Task.FromResult(typed), cancellationToken);
+    }
+
+    private async Task<RoomStateDto> RunAsync(
+        Guid userId, Guid roomId, Guid? taskId, Func<Task<string>> obtainAnswerText, CancellationToken cancellationToken)
+    {
         var context = await _access.LoadAsync(userId, roomId, cancellationToken);
         var progress = await _access.StartOrGetAsync(userId, context, cancellationToken);
         var room = context.Room;
@@ -218,21 +243,19 @@ public class SubmitRoomVoiceUseCase
         AiLimits.EnsureBelowLimit(AiLimits.AttemptsToday(attempts, _clock.Today()));
         await _aiUsage.EnsureBudgetAsync(userId, cancellationToken);
         using var aiUsage = _aiUsage.Begin(userId);
-        var spoken = await _transcription.TranscribeAsync(audio, cancellationToken);
-        if (spoken.DurationSeconds > AiLimits.MaxAudioSeconds)
-            throw new ValidationException("audio_muito_longo", $"O áudio tem mais de {(int)(AiLimits.MaxAudioSeconds / 60)} minutos. Grave de novo, mais curto.");
+        var answerText = await obtainAnswerText();
 
         var courseName = (await _courses.GetByIdAsync(room.CourseId, cancellationToken))?.Name;
         var evaluation = await _evaluation.EvaluateAsync(
-            new ContentEvaluationRequest(reference, spoken.Text, prompt, CourseName: courseName, Debrief: true, VocabularyText: vocabulary),
+            new ContentEvaluationRequest(reference, answerText, prompt, CourseName: courseName, Debrief: true, VocabularyText: vocabulary),
             cancellationToken);
         var improvement = evaluation.ImprovementPoints ?? evaluation.Feedback;
 
         var now = DateTime.UtcNow;
         if (taskId is { } doneId)
-            progress.RecordVoice(room, doneId, evaluation.Score, spoken.Text, evaluation.CorrectedTranscript, improvement, now);
+            progress.RecordVoice(room, doneId, evaluation.Score, answerText, evaluation.CorrectedTranscript, improvement, now);
         else
-            progress.RecordFinal(room, evaluation.Score, spoken.Text, evaluation.CorrectedTranscript, improvement, now);
+            progress.RecordFinal(room, evaluation.Score, answerText, evaluation.CorrectedTranscript, improvement, now);
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
         return context.ToState(progress);

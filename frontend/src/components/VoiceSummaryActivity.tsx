@@ -9,6 +9,7 @@ import { DailyNotesModal } from './notebook/DailyNotesModal';
 import { PixelMic } from './session/PixelMic';
 import { Button } from './ui/Button';
 import { Recorder } from './rooms/RoomParts';
+import { TypedAnswer } from './TypedAnswer';
 import { isInterleavedBridge } from '../lib/bridgeSteps';
 import { useIsDesktop } from '../lib/useIsDesktop';
 
@@ -136,6 +137,9 @@ export function VoiceSummaryActivity({
   const [error, setError] = useState<string | null>(null);
   const [lastResponse, setLastResponse] = useState(activity.responses.at(-1) ?? null);
   const [showNotes, setShowNotes] = useState(false);
+  // Alternativa ao audio: o aluno escreve a resposta (mesma avaliacao, mesmo peso).
+  const [typing, setTyping] = useState(false);
+  const [typedText, setTypedText] = useState('');
   const { spokenChars, supported: voiceSupported } = usePromptVoice(activity.prompt ?? '');
 
   // Defensivo (ver doc acima) - fecha sozinho se a gravacao comecar com o modal aberto.
@@ -209,6 +213,23 @@ export function VoiceSummaryActivity({
     }
   }
 
+  async function handleSubmitText() {
+    const text = typedText.trim();
+    if (!text) return;
+    setError(null);
+    setState('submitting');
+    try {
+      const result = await api.submitVoiceSummaryText(dailyId, activity.id, text);
+      const refreshedDaily = await api.getDaily(dailyId);
+      setLastResponse(result.response);
+      setState('answered');
+      onDailyRefetched(refreshedDaily);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Não foi possível enviar sua resposta. Tente de novo.');
+      setState('idle');
+    }
+  }
+
   // Timer num efeito proprio, disparado so na transicao pra 'recording' (nao a cada segundo).
   useEffect(() => {
     if (state !== 'recording') return;
@@ -264,7 +285,9 @@ export function VoiceSummaryActivity({
               </ol>
             </div>
           )}
-          {bridgeRecorder ? (
+          {typing ? (
+            <TypedAnswer value={typedText} onChange={setTypedText} busy={state === 'submitting'} />
+          ) : bridgeRecorder ? (
             <Recorder
               phase={state === 'submitting' ? 'enviando' : recording ? 'gravando' : 'pronto'}
               seconds={seconds}
@@ -276,7 +299,7 @@ export function VoiceSummaryActivity({
             />
           ) : (
             <>
-            <p className="text-pequeno text-muted">Só por voz, até {Math.round(maxRecordingSeconds / 60)} min. Vale 2× no score.</p>
+            <p className="text-pequeno text-muted">Por voz, até {Math.round(maxRecordingSeconds / 60)} min, ou escrevendo. Vale 2× no score.</p>
 
             <button
               type="button"
@@ -318,8 +341,9 @@ export function VoiceSummaryActivity({
             </>
           )}
 
+          {state === 'submitting' && typing && <p className="text-corpo text-secondary">Avaliando...</p>}
           {state === 'permission_denied' && (
-            <p className="text-pequeno text-alert">Não conseguimos acessar o microfone - verifique a permissão do navegador pra este site e tente de novo.</p>
+            <p className="text-pequeno text-alert">Não conseguimos acessar o microfone - verifique a permissão do navegador pra este site e tente de novo, ou escreva sua resposta.</p>
           )}
           {error && <p className="text-pequeno text-alert">{error}</p>}
 
@@ -329,7 +353,17 @@ export function VoiceSummaryActivity({
                 {daily.isReinforcement ? 'Reler anotações do dia base' : 'Reler minhas anotações'}
               </Button>
             )}
-            {state !== 'submitting' && !bridgeRecorder && (
+            {state !== 'submitting' && !recording && (
+              <Button kind="secundario" onClick={() => setTyping((v) => !v)}>
+                {typing ? 'Prefiro gravar' : 'Prefiro escrever'}
+              </Button>
+            )}
+            {typing && state !== 'submitting' && (
+              <Button onClick={() => void handleSubmitText()} disabled={typedText.trim().length === 0}>
+                Enviar
+              </Button>
+            )}
+            {!typing && state !== 'submitting' && !bridgeRecorder && (
               <Button onClick={recording ? handleStop : handleStart}>
                 {recording ? 'Parar e enviar' : 'Gravar'}
               </Button>

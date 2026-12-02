@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { roomsApi, type RoomState, type RoomTask } from '../api/rooms';
@@ -13,6 +13,7 @@ import { FocadaLine } from '../components/ui/FocadaLine';
 import { classifyApiError } from '../lib/apiError';
 import { doneTasks, lockedText, roomMinutes, roomSubtitle, scoresText, unit } from '../lib/roomText';
 import { useVoiceRecorder } from '../lib/useVoiceRecorder';
+import { TypedAnswer } from '../components/TypedAnswer';
 
 /**
  * Sala prática (Fase 110; Figma 72:194, 72:466, 72:743, 73:767, 73:905, 84:1078 e 74:978). Tarefas em sequência:
@@ -162,6 +163,36 @@ function lockedNote(room: RoomState, task: RoomTask, feedbackFor: string | null)
   return `Abre depois d${room.kind === 'Challenge' ? 'o Elo' : 'a Tarefa'} ${task.number - 1}`;
 }
 
+/** Gravador ou, a escolha do aluno, caixa de texto (sem colar) - a mesma devolutiva nos dois. */
+function VoiceOrTyped({ recorder, onSubmitText }: { recorder: ReactNode; onSubmitText: (text: string) => Promise<void> }) {
+  const [typing, setTyping] = useState(false);
+  const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const send = async () => {
+    setSending(true);
+    setError(null);
+    try {
+      await onSubmitText(text);
+    } catch (err) {
+      setError(classifyApiError(err).message);
+      setSending(false);
+    }
+  };
+
+  return (
+    <>
+      {typing ? <TypedAnswer value={text} onChange={setText} busy={sending} error={error} onSubmit={() => void send()} /> : recorder}
+      {!sending && (
+        <button type="button" className="self-start text-rotulo-sm text-accent hover:text-accent-hover" onClick={() => setTyping((v) => !v)}>
+          {typing ? 'Prefiro gravar' : 'Prefiro escrever'}
+        </button>
+      )}
+    </>
+  );
+}
+
 function TaskCard({ room, task, onRoom, onVoiced }: { room: RoomState; task: RoomTask; onRoom: (room: RoomState) => void; onVoiced: () => void }) {
   const challenge = room.kind === 'Challenge';
   const awaitingVoice = task.state === 'AwaitingVoice';
@@ -224,13 +255,21 @@ function TaskCard({ room, task, onRoom, onVoiced }: { room: RoomState; task: Roo
           <p className="text-pequeno text-muted">
             De 30 a 90 s.{next ? ` ${next.chainLabel ?? `A ${unit(room)} ${next.number}`} abre depois da devolutiva.` : ''}
           </p>
-          <Recorder
-            phase={recorder.phase}
-            seconds={recorder.seconds}
-            error={recorder.error}
-            onStart={() => void recorder.start()}
-            onStop={recorder.stop}
-            hint="Mínimo 30 s, máximo 1 min 30. O que fez, o que viu, por que funcionou."
+          <VoiceOrTyped
+            onSubmitText={async (text) => {
+              onRoom(await roomsApi.submitTaskVoiceText(room.id, task.id, text));
+              onVoiced();
+            }}
+            recorder={
+              <Recorder
+                phase={recorder.phase}
+                seconds={recorder.seconds}
+                error={recorder.error}
+                onStart={() => void recorder.start()}
+                onStop={recorder.stop}
+                hint="Mínimo 30 s, máximo 1 min 30. O que fez, o que viu, por que funcionou. Ou escreva."
+              />
+            }
           />
           <p className="text-pequeno text-muted">Nota abaixo de 80 não trava: você segue, e a Focada aponta o que faltou.</p>
         </>
@@ -322,13 +361,18 @@ function FinalCard({ room, onRoom }: { room: RoomState; onRoom: (room: RoomState
           </li>
         ))}
       </ul>
-      <Recorder
-        phase={recorder.phase}
-        seconds={recorder.seconds}
-        error={recorder.error}
-        onStart={() => void recorder.start()}
-        onStop={recorder.stop}
-        hint="Mínimo 30 s, máximo 1 min 30. O que você mudaria em cada falha, e por quê."
+      <VoiceOrTyped
+        onSubmitText={async (text) => onRoom(await roomsApi.submitFinalVoiceText(room.id, text))}
+        recorder={
+          <Recorder
+            phase={recorder.phase}
+            seconds={recorder.seconds}
+            error={recorder.error}
+            onStart={() => void recorder.start()}
+            onStop={recorder.stop}
+            hint="Mínimo 30 s, máximo 1 min 30. O que você mudaria em cada falha, e por quê. Ou escreva."
+          />
+        }
       />
       <p className="text-pequeno text-muted">Depois: o resumo da sala, com a nota de cada tarefa.</p>
     </section>

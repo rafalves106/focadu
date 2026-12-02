@@ -99,6 +99,10 @@ export const roomsApi = {
     }),
   submitTaskVoice: (roomId: string, taskId: string, audio: Blob) =>
     request<RoomState>(`/api/rooms/${roomId}/tasks/${taskId}/voice`, { method: 'POST', body: voiceForm(audio), timeoutMs: VOICE_TIMEOUT_MS }),
+  submitTaskVoiceText: (roomId: string, taskId: string, text: string) =>
+    request<RoomState>(`/api/rooms/${roomId}/tasks/${taskId}/voice-text`, { method: 'POST', body: JSON.stringify({ text }), timeoutMs: VOICE_TIMEOUT_MS }),
+  submitFinalVoiceText: (roomId: string, text: string) =>
+    request<RoomState>(`/api/rooms/${roomId}/final/voice-text`, { method: 'POST', body: JSON.stringify({ text }), timeoutMs: VOICE_TIMEOUT_MS }),
   submitFinalVoice: (roomId: string, audio: Blob) =>
     request<RoomState>(`/api/rooms/${roomId}/final/voice`, { method: 'POST', body: voiceForm(audio), timeoutMs: VOICE_TIMEOUT_MS }),
   /** Baixa o zip do ambiente (compose, Dockerfiles, iniciar.sh) pela sessão do cookie e salva no computador. */
