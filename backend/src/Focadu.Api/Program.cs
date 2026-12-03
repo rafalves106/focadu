@@ -333,14 +333,31 @@ if (args.Contains("importar-salas"))
     var roomsCourse = roomsIndex < args.Length && !args[roomsIndex].StartsWith("--") ? args[roomsIndex] : null;
     var onlyRoomIndex = Array.IndexOf(args, "--sala");
     var onlyRoom = onlyRoomIndex >= 0 && onlyRoomIndex + 1 < args.Length ? args[onlyRoomIndex + 1] : null;
-    if (roomsCourse is null || (onlyRoomIndex >= 0 && onlyRoom is null))
+    var removeIndex = Array.IndexOf(args, "--remover");
+    var removeSlug = removeIndex >= 0 && removeIndex + 1 < args.Length ? args[removeIndex + 1] : null;
+    if (roomsCourse is null || (onlyRoomIndex >= 0 && onlyRoom is null) || (removeIndex >= 0 && removeSlug is null))
     {
         Console.Error.WriteLine("uso: importar-salas <curso> [--sala <slug>] [--dry-run] [--confirmar]");
+        Console.Error.WriteLine("     importar-salas <curso> --remover <slug> [--dry-run] [--confirmar]   (tira a sala do ar)");
         Environment.ExitCode = 2;
         return;
     }
 
     using var roomsScope = app.Services.CreateScope();
+
+    // Tirar uma sala do ar: recusa se um dia ainda aponta para ela, e com progresso de aluno só com --confirmar.
+    if (removeSlug is not null)
+    {
+        var removal = await roomsScope.ServiceProvider.GetRequiredService<Focadu.Application.Rooms.RemoveRoomUseCase>()
+            .ExecuteAsync(roomsCourse, new Focadu.Application.Rooms.RemoveRoomOptions(removeSlug, args.Contains("--dry-run"), args.Contains("--confirmar")));
+        Console.WriteLine($"Remover sala de '{removal.CourseName}'{(removal.DryRun ? " (dry-run: nada foi gravado)" : "")}");
+        Console.WriteLine($"  Sala {removal.Slug}: {removal.Status} - {removal.Detail}");
+        if (removal.Status is Focadu.Application.Rooms.RoomRemovalStatus.NotFound or Focadu.Application.Rooms.RoomRemovalStatus.Blocked
+            or Focadu.Application.Rooms.RoomRemovalStatus.NeedsConfirmation)
+            Environment.ExitCode = 1;
+        return;
+    }
+
     var roomsReport = await roomsScope.ServiceProvider.GetRequiredService<Focadu.Application.Rooms.ImportRoomsUseCase>()
         .ExecuteAsync(roomsCourse, new Focadu.Application.Rooms.ImportRoomsOptions(onlyRoom, args.Contains("--dry-run"), args.Contains("--confirmar")));
 

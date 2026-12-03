@@ -21,6 +21,22 @@ public class RoomRepository : IRoomRepository
 
     public async Task AddAsync(Room room, CancellationToken cancellationToken = default) =>
         await _context.Rooms.AddAsync(room, cancellationToken);
+
+    public Task RemoveAsync(Room room, CancellationToken cancellationToken = default)
+    {
+        _context.Rooms.Remove(room);
+        return Task.CompletedTask;
+    }
+
+    public async Task<IReadOnlyList<int>> ListDayNumbersPointingToAsync(Guid courseId, string slug, CancellationToken cancellationToken = default)
+    {
+        var monthlyIds = _context.Monthlies.Where(m => m.CourseId == courseId).Select(m => m.Id);
+        var weekTemplateIds = _context.WeeklyTemplates.Where(w => monthlyIds.Contains(w.MonthlyId)).Select(w => w.Id);
+        return await _context.DailyTemplates
+            .Where(t => t.WeeklyTemplateId != null && weekTemplateIds.Contains(t.WeeklyTemplateId.Value) && t.SessionRoomSlug == slug)
+            .Select(t => t.DayNumber).Distinct().OrderBy(n => n)
+            .ToListAsync(cancellationToken);
+    }
 }
 
 public class RoomProgressRepository : IRoomProgressRepository

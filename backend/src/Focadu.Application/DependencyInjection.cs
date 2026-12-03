@@ -145,6 +145,7 @@ public static class DependencyInjection
         services.AddScoped<Focadu.Application.Rooms.SubmitRoomVoiceUseCase>();
         services.AddScoped<Focadu.Application.Rooms.GetRoomEnvironmentUseCase>();
         services.AddScoped<Focadu.Application.Rooms.ImportRoomsUseCase>();
+        services.AddScoped<Focadu.Application.Rooms.RemoveRoomUseCase>();
         // Suporte Rapido de IA (Fase 32) - botao flutuante durante a sessao.
         services.AddScoped<AskStudyAssistantUseCase>();
         return services;
