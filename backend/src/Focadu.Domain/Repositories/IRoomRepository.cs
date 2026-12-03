@@ -10,6 +10,15 @@ public interface IRoomRepository
     Task<Room?> GetByIdAsync(Guid roomId, CancellationToken cancellationToken = default);
 
     Task AddAsync(Room room, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Remove a sala. As tarefas e o progresso dos alunos saem em cascata no banco (a FK é Cascade); quem chama confere antes
+    /// que nenhum dia nem sala ainda aponte para ela.
+    /// </summary>
+    Task RemoveAsync(Room room, CancellationToken cancellationToken = default);
+
+    /// <summary>Números dos dias do curso cujo <c>salaDaSessao</c> aponta para a sala (o dia trava a sessão seguinte até a sala ser feita).</summary>
+    Task<IReadOnlyList<int>> ListDayNumbersPointingToAsync(Guid courseId, string slug, CancellationToken cancellationToken = default);
 }
 
 public interface IRoomProgressRepository
