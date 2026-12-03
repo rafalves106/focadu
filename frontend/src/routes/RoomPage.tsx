@@ -5,6 +5,7 @@ import { roomsApi, type RoomState, type RoomTask } from '../api/rooms';
 import { useApiResource } from '../api/useApiResource';
 import { Centered } from '../components/Layout';
 import { ApiErrorScreen } from '../components/errors/ApiErrorScreen';
+import { GuidedRoomView } from '../components/rooms/GuidedRoom';
 import { ChainMap, FlagField, MachinePanel, ProgressCard, Recorder, TaskRow, VoiceFeedback } from '../components/rooms/RoomParts';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Button, ButtonLink } from '../components/ui/Button';
@@ -71,6 +72,9 @@ export function RoomPage() {
       </div>
     );
   }
+
+  // Fase 117: sala por capítulo (sem voz, escada de dicas, abas Anexos e Cheat sheet) tem a própria tela.
+  if (room.guided) return <GuidedRoomView room={room} courseName={courseName} roomsLink={roomsLink} onRoom={setUpdated} />;
 
   const progressText = `${done} de ${total} ${room.kind === 'Challenge' ? 'elos' : 'tarefas'} · ${scoresText(room)}${room.startedAt ? ` · ${roomMinutes(room)} min nesta sala` : ''}`;
 

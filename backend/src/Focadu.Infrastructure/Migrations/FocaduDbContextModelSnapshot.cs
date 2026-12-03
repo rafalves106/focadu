@@ -1141,6 +1141,14 @@ namespace Focadu.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("AttachmentsJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CheatSheetJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("ContentFolder")
                         .IsRequired()
                         .HasMaxLength(80)
@@ -1277,6 +1285,13 @@ namespace Focadu.Infrastructure.Migrations
                         .HasMaxLength(60)
                         .HasColumnType("character varying(60)");
 
+                    b.Property<string>("Finding")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FindingNote")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
                     b.Property<string>("FlagHash")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -1300,6 +1315,14 @@ namespace Focadu.Infrastructure.Migrations
 
                     b.Property<Guid>("RoomId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("TestId")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<string>("TestUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
 
                     b.Property<string>("Theory")
                         .IsRequired()
@@ -1335,6 +1358,9 @@ namespace Focadu.Infrastructure.Migrations
 
                     b.Property<DateTime?>("FlagSolvedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("HintsUsed")
+                        .HasColumnType("integer");
 
                     b.Property<string>("ImprovementPoints")
                         .HasColumnType("text");

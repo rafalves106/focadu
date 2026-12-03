@@ -34,8 +34,9 @@ export function unit(room: Pick<RoomState, 'kind'>): string {
   return room.kind === 'Challenge' ? 'Elo' : 'Tarefa';
 }
 
-/** Minutos gastos numa tarefa: do áudio anterior (ou do começo da sala) até o áudio dela. */
+/** Minutos gastos numa tarefa: do áudio anterior (ou do começo da sala) até o áudio dela; na sala sem voz, até a flag certa. */
 export function taskMinutes(room: RoomState, task: RoomTask): number | null {
+  if (task.solvedMinutes != null) return task.solvedMinutes;
   if (!task.voice) return null;
   const previous = room.tasks.find((t) => t.number === task.number - 1)?.voice?.at ?? room.startedAt;
   if (!previous) return null;
@@ -44,7 +45,7 @@ export function taskMinutes(room: RoomState, task: RoomTask): number | null {
 
 export function roomMinutes(room: RoomState): number {
   if (!room.startedAt) return 0;
-  const last = room.final.voice?.at ?? room.tasks.map((t) => t.voice?.at).filter(Boolean).at(-1) ?? new Date().toISOString();
+  const last = room.final.voice?.at ?? room.tasks.map((t) => t.voice?.at ?? (t.hasVoice === false ? t.flagSolvedAt : null)).filter(Boolean).at(-1) ?? new Date().toISOString();
   return Math.max(1, Math.round((Date.parse(last!) - Date.parse(room.startedAt)) / 60000));
 }
 
@@ -53,7 +54,7 @@ export function doneTasks(room: RoomState): RoomTask[] {
 }
 
 export function scoresText(room: RoomState): string {
-  const scores = doneTasks(room).map((t) => t.voice!.score);
+  const scores = doneTasks(room).flatMap((t) => (t.voice ? [t.voice.score] : []));
   if (scores.length === 0) return 'nenhuma nota ainda';
   if (scores.length <= 3) return `notas ${scores.slice(0, -1).join(', ')}${scores.length > 1 ? ' e ' : ''}${scores.at(-1)}`;
   return `notas de ${Math.min(...scores)} a ${Math.max(...scores)}`;
@@ -89,4 +90,20 @@ export function startCommands(room: Pick<RoomState, 'environmentFolder'>, system
     ];
   }
   return [`unzip ${folder}.zip`, `cd ${folder}`, './iniciar.sh'];
+}
+
+/** Fase 117: dicas pedidas na sala inteira. */
+export function hintsUsedTotal(room: RoomState): number {
+  return room.tasks.reduce((sum, t) => sum + (t.hintsUsed ?? 0), 0);
+}
+
+/** "sem dica", "1 dica", "2 dicas". */
+export function hintsText(used: number): string {
+  return used === 0 ? 'sem dica' : used === 1 ? '1 dica' : `${used} dicas`;
+}
+
+/** Nome do degrau da escada de dicas: com 3 dicas, direção, ferramenta e sintaxe; senão, "Dica N". */
+export function hintStepLabel(index: number, count: number): string {
+  const names = ['Direção', 'Ferramenta', 'Sintaxe'];
+  return count === 3 ? `Dica ${index + 1} · ${names[index]}` : `Dica ${index + 1}`;
 }

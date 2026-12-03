@@ -142,6 +142,7 @@ public static class DependencyInjection
         services.AddScoped<Focadu.Application.Rooms.GetRoomStateUseCase>();
         services.AddScoped<Focadu.Application.Rooms.SetRoomMachineUseCase>();
         services.AddScoped<Focadu.Application.Rooms.SubmitRoomFlagUseCase>();
+        services.AddScoped<Focadu.Application.Rooms.RevealRoomHintUseCase>();
         services.AddScoped<Focadu.Application.Rooms.SubmitRoomVoiceUseCase>();
         services.AddScoped<Focadu.Application.Rooms.GetRoomEnvironmentUseCase>();
         services.AddScoped<Focadu.Application.Rooms.ImportRoomsUseCase>();

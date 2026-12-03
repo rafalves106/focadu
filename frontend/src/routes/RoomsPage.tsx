@@ -160,7 +160,7 @@ function RoomRow({ room, label, number, highlight }: { room: RoomSummary; label:
               {room.tasksDone} de {room.taskCount} tarefas
             </Chip>
           )}
-          {room.status === 'Completed' && <Chip tone="verde">Concluída · nota {room.averageScore}</Chip>}
+          {room.status === 'Completed' && <Chip tone="verde">{room.averageScore !== null ? `Concluída · nota ${room.averageScore}` : 'Concluída'}</Chip>}
         </div>
         {locked && <p className="text-pequeno text-project">{lockedText(room)}</p>}
       </div>

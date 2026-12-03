@@ -1386,6 +1386,13 @@ api.MapPost("/rooms/{roomId}/tasks/{taskId}/flag", async (ClaimsPrincipal princi
     .RequireAuthorization()
     .WithName("SubmitRoomFlag");
 
+// Fase 117: pede a próxima dica da escada (sala sem voz).
+api.MapPost("/rooms/{roomId}/tasks/{taskId}/hint", async (ClaimsPrincipal principal, string roomId, string taskId, Focadu.Application.Rooms.RevealRoomHintUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(
+            CurrentUserId(principal), RouteParsing.RequireGuid(roomId, "roomId"), RouteParsing.RequireGuid(taskId, "taskId"), ct)))
+    .RequireAuthorization()
+    .WithName("RevealRoomHint");
+
 // Áudio de uma entrega (com taskId) ou do fechamento "como eu corrigiria" (rota /final). Multipart, como o resumo falado.
 api.MapPost("/rooms/{roomId}/tasks/{taskId}/voice",
         async (ClaimsPrincipal principal, string roomId, string taskId, IFormFile? audio, Focadu.Application.Rooms.SubmitRoomVoiceUseCase useCase, CancellationToken ct) =>

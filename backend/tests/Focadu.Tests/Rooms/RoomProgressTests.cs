@@ -96,6 +96,72 @@ public class RoomProgressTests
         Assert.Equal("sala_sem_fechamento", Assert.Throws<DomainException>(() => progress.EnsureCanRecordFinal(room)).Code);
     }
 
+    // ---- Fase 117: sala por capítulo, sem voz ----
+
+    internal static RoomTaskSpec Silent(string key, string flag, int hints = 3) =>
+        new(key, $"Tarefa {key}", null, "contexto", "pergunta", "só o número", RoomFlag.Hash(flag),
+            Enumerable.Range(1, hints).Select(i => $"dica {i}").ToList(), "", "", "WSTG-INFO-04", null, "Achado.", "porta: 1");
+
+    internal static Room SilentRoom() =>
+        new(Guid.NewGuid(),
+            new RoomSpec("coleta", "Coleta", RoomKind.Challenge, null, "Intermediária", 110, "r", "c", "Kali + Vitrine", [], "", "", 1, "hash", "wstg", "[{\"nome\":\"escopo.md\"}]", "[]"),
+            [Silent("portas", "48080"), Silent("peca", "cache-vitrine/1.4")]);
+
+    [Fact]
+    public void RoomWithoutVoice_TheRightFlagClosesTheTaskAndOpensTheNext()
+    {
+        var room = SilentRoom();
+        var progress = new RoomProgress(Guid.NewGuid(), room.Id, Now);
+
+        Assert.False(room.HasVoice);
+        Assert.Equal(RoomTaskState.Locked, progress.StateOf(room, room.Tasks[1]));
+        Assert.True(progress.SubmitFlag(room, room.Tasks[0].Id, "48080", Now));
+        Assert.Equal(RoomTaskState.Done, progress.StateOf(room, room.Tasks[0]));
+        Assert.Equal(RoomTaskState.Current, progress.StateOf(room, room.Tasks[1]));
+        Assert.False(progress.Completed);
+
+        Assert.True(progress.SubmitFlag(room, room.Tasks[1].Id, "CACHE-vitrine/1.4", Now));
+        Assert.True(progress.Completed);
+        Assert.True(progress.AllTasksDone(room));
+    }
+
+    [Fact]
+    public void RoomWithoutVoice_RefusesVoice()
+    {
+        var room = SilentRoom();
+        var progress = new RoomProgress(Guid.NewGuid(), room.Id, Now);
+        progress.SubmitFlag(room, room.Tasks[0].Id, "48080", Now);
+
+        Assert.Equal("tarefa_sem_audio", Assert.Throws<DomainException>(() => progress.EnsureCanRecordVoice(room, room.Tasks[0].Id)).Code);
+    }
+
+    [Fact]
+    public void HintLadder_OpensOneHintAtATime_StopsAtTheLast_AndClosesWithTheFlag()
+    {
+        var room = SilentRoom();
+        var progress = new RoomProgress(Guid.NewGuid(), room.Id, Now);
+        var first = room.Tasks[0];
+
+        for (var i = 0; i < 5; i++) progress.RevealHint(room, first.Id);
+        Assert.Equal(3, progress.ResultFor(first.Id)!.HintsUsed);
+
+        Assert.Equal("tarefa_trancada", Assert.Throws<DomainException>(() => progress.RevealHint(room, room.Tasks[1].Id)).Code);
+        progress.SubmitFlag(room, first.Id, "48080", Now);
+        Assert.Equal("tarefa_resolvida", Assert.Throws<DomainException>(() => progress.RevealHint(room, first.Id)).Code);
+        Assert.Equal(3, progress.ResultFor(first.Id)!.HintsUsed);
+    }
+
+    [Fact]
+    public void RoomMixingVoiceAndSilence_IsRefused()
+    {
+        Assert.Throws<DomainException>(() => new Room(Guid.NewGuid(),
+            new RoomSpec("x", "X", RoomKind.Challenge, null, "Fácil", 30, "r", "c", "m", [], "", "", 1, "h", "wstg"),
+            [Task("a", "1"), Silent("b", "2")]));
+        Assert.Throws<DomainException>(() => new Room(Guid.NewGuid(),
+            new RoomSpec("x", "X", RoomKind.Challenge, null, "Fácil", 30, "r", "c", "m", [], "pergunta", "resposta", 1, "h", "wstg"),
+            [Silent("a", "1")]));
+    }
+
     [Fact]
     public void FinalIsAllOrNothing()
     {

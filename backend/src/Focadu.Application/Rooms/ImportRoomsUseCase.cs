@@ -138,7 +138,9 @@ public class ImportRoomsUseCase
 /// { "titulo", "tipo": "semana|ferramenta|desafio", "semana"?, "ordem", "dificuldade", "minutos", "resumo", "cenario",
 ///   "maquina", "prerequisitos": [slug], "fechamento"?: { "pergunta", "respostaCorreta" } (opcional desde a Fase 116),
 ///   "tarefas": [ { "chave", "titulo", "elo"?, "teoria", "pergunta", "formatoResposta", "flag", "dicas": [..],
-///                  "audio": { "pergunta", "respostaCorreta" } } ] }
+///                  "audio"?: { "pergunta", "respostaCorreta" } (opcional desde a Fase 117: sala sem voz, a flag fecha a tarefa),
+///                  "teste"?: { "id", "url"? } (etiqueta do teste do guia), "achado"?: { "texto", "resumo"? } (o que a flag registra) } ],
+///   "anexos"?: [ { "nome", "tipo"?, "blocos": [..] } ], "cheatsheet"?: [ { "nome", "resumo"?, "blocos": [..] } ] }
 /// </code>
 /// A flag entra em texto no arquivo e sai daqui só como hash. A pasta ambiente/ precisa ter compose.yml e iniciar.sh.
 /// </summary>
@@ -203,15 +205,21 @@ public static class RoomImporter
                 var hints = Strings(t, "dicas", where);
                 if (hints.Count > RoomTask.MaxHints) errors.Add($"{where}dicas: no máximo {RoomTask.MaxHints}");
                 if (hints.Any(h => h.Length == 0)) errors.Add($"{where}dicas: dica vazia");
+                // Áudio: opcional desde a Fase 117 (sala por capítulo, sem voz); a sala inteira usa ou não usa (o domínio confere).
                 var audio = t.TryGetProperty("audio", out var a) && a.ValueKind == JsonValueKind.Object ? a : default;
-                if (audio.ValueKind != JsonValueKind.Object) errors.Add($"{where}audio: obrigatório");
                 if (kind == RoomKind.Challenge && !t.TryGetProperty("elo", out _)) errors.Add($"{where}elo: obrigatório na sala-desafio");
+                var test = t.TryGetProperty("teste", out var te) && te.ValueKind == JsonValueKind.Object ? te : default;
+                var finding = t.TryGetProperty("achado", out var fi) && fi.ValueKind == JsonValueKind.Object ? fi : default;
                 tasks.Add(new RoomTaskSpec(
                     Text(t, "chave", where), Text(t, "titulo", where), Text(t, "elo", where, required: false),
                     Text(t, "teoria", where), Text(t, "pergunta", where), Text(t, "formatoResposta", where, required: false),
                     flag.Length > 0 ? RoomFlag.Hash(flag) : string.Empty, hints,
-                    audio.ValueKind == JsonValueKind.Object ? Text(audio, "pergunta", where + "audio.") : "",
-                    audio.ValueKind == JsonValueKind.Object ? Text(audio, "respostaCorreta", where + "audio.") : ""));
+                    audio.ValueKind == JsonValueKind.Object ? Text(audio, "pergunta", where + "audio.", required: false) : "",
+                    audio.ValueKind == JsonValueKind.Object ? Text(audio, "respostaCorreta", where + "audio.", required: false) : "",
+                    test.ValueKind == JsonValueKind.Object ? Text(test, "id", where + "teste.") : null,
+                    test.ValueKind == JsonValueKind.Object ? Text(test, "url", where + "teste.", required: false) : null,
+                    finding.ValueKind == JsonValueKind.Object ? Text(finding, "texto", where + "achado.") : null,
+                    finding.ValueKind == JsonValueKind.Object ? Text(finding, "resumo", where + "achado.", required: false) : null));
             }
             foreach (var dup in tasks.GroupBy(t => t.Key).Where(g => g.Key.Length > 0 && g.Count() > 1))
                 errors.Add($"tarefas: chave repetida '{dup.Key}'");
@@ -224,12 +232,15 @@ public static class RoomImporter
                 if (!File.Exists(Path.Combine(env, required))) errors.Add($"ambiente/{required}: arquivo obrigatório");
         }
 
+        var attachments = Documents(root, "anexos", errors);
+        var cheatSheet = Documents(root, "cheatsheet", errors);
+
         var spec = new RoomSpec(
             slug, Text(root, "titulo", ""), kind ?? RoomKind.Tool, week, Text(root, "dificuldade", ""), minutes, Text(root, "resumo", ""),
             Text(root, "cenario", ""), Text(root, "maquina", ""), Strings(root, "prerequisitos", ""),
             closing.ValueKind == JsonValueKind.Object ? Text(closing, "pergunta", "fechamento.") : "",
             closing.ValueKind == JsonValueKind.Object ? Text(closing, "respostaCorreta", "fechamento.") : "",
-            order, Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json))), courseFolder);
+            order, Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json))), courseFolder, attachments, cheatSheet);
 
         if (errors.Count > 0) return (null, errors);
         // Último filtro: as regras do próprio domínio (mesmas que o importador vai aplicar).
@@ -242,5 +253,48 @@ public static class RoomImporter
             return (null, [ex.Message]);
         }
         return (new Parsed(spec, tasks), []);
+    }
+
+    /// <summary>Tipos de bloco aceitos nos anexos e no cheat sheet (Fase 117).</summary>
+    private static readonly HashSet<string> BlockTypes = ["texto", "opcoes", "tabela", "codigo"];
+
+    /// <summary>
+    /// Anexos e cheat sheet (Fase 117): lista de documentos { nome, tipo?, resumo?, blocos: [{ tipo, ... }] }.
+    /// Blocos: <c>texto</c> { titulo?, texto }, <c>opcoes</c> { titulo?, itens: [{ chave, descricao }] },
+    /// <c>tabela</c> { titulo?, colunas: [..], linhas: [[..]] } e <c>codigo</c> { titulo?, codigo, nota? }. Devolve o JSON cru
+    /// (já validado) pra guardar na sala, ou nulo se a chave não existe.
+    /// </summary>
+    private static string? Documents(JsonElement root, string key, List<string> errors)
+    {
+        if (!root.TryGetProperty(key, out var list)) return null;
+        if (list.ValueKind != JsonValueKind.Array) { errors.Add($"{key}: precisa ser uma lista"); return null; }
+        var i = 0;
+        foreach (var doc in list.EnumerateArray())
+        {
+            i++;
+            var where = $"{key}[{i}].";
+            if (doc.ValueKind != JsonValueKind.Object) { errors.Add($"{where}: precisa ser um objeto"); continue; }
+            if (!doc.TryGetProperty("nome", out var name) || name.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(name.GetString()))
+                errors.Add($"{where}nome: obrigatório");
+            if (!doc.TryGetProperty("blocos", out var blocks) || blocks.ValueKind != JsonValueKind.Array || blocks.GetArrayLength() == 0)
+            {
+                errors.Add($"{where}blocos: pelo menos um");
+                continue;
+            }
+            var b = 0;
+            foreach (var block in blocks.EnumerateArray())
+            {
+                b++;
+                var at = $"{where}blocos[{b}].";
+                var type = block.ValueKind == JsonValueKind.Object && block.TryGetProperty("tipo", out var t) && t.ValueKind == JsonValueKind.String ? t.GetString() : null;
+                if (type is null || !BlockTypes.Contains(type)) { errors.Add($"{at}tipo: use texto, opcoes, tabela ou codigo"); continue; }
+                bool Has(string name, JsonValueKind kind) => block.TryGetProperty(name, out var v) && v.ValueKind == kind;
+                if (type == "texto" && !Has("texto", JsonValueKind.String)) errors.Add($"{at}texto: obrigatório");
+                if (type == "codigo" && !Has("codigo", JsonValueKind.String)) errors.Add($"{at}codigo: obrigatório");
+                if (type == "opcoes" && !Has("itens", JsonValueKind.Array)) errors.Add($"{at}itens: obrigatório");
+                if (type == "tabela" && (!Has("colunas", JsonValueKind.Array) || !Has("linhas", JsonValueKind.Array))) errors.Add($"{at}colunas e linhas: obrigatórios");
+            }
+        }
+        return list.GetRawText();
     }
 }

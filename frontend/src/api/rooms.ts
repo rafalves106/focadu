@@ -36,6 +36,21 @@ export interface RoomVoiceResult {
   at: string;
 }
 
+/** Fase 117: bloco de um anexo ou do cheat sheet (sala.json: tipo texto, opcoes, tabela ou codigo). */
+export type RoomBlock =
+  | { tipo: 'texto'; titulo?: string; texto: string }
+  | { tipo: 'opcoes'; titulo?: string; itens: { chave: string; descricao: string }[] }
+  | { tipo: 'tabela'; titulo?: string; colunas: string[]; linhas: string[][] }
+  | { tipo: 'codigo'; titulo?: string; codigo: string; nota?: string };
+
+/** Fase 117: documento da sala. Anexo: `tipo` ("Ordem de serviço"). Cheat sheet: `resumo` (uma frase sobre a ferramenta). */
+export interface RoomDoc {
+  nome: string;
+  tipo?: string;
+  resumo?: string;
+  blocos: RoomBlock[];
+}
+
 export interface RoomTask {
   id: string;
   number: number;
@@ -49,6 +64,18 @@ export interface RoomTask {
   voicePrompt: string | null;
   flagSolvedAt: string | null;
   voice: RoomVoiceResult | null;
+  /** Fase 117: etiqueta do teste do guia ("WSTG-INFO-04") com o link da página dele. */
+  testId?: string | null;
+  testUrl?: string | null;
+  /** Escada de dicas: `hints` traz só as já pedidas (`hintsUsed` de `hintCount`) na sala guiada. */
+  hintCount?: number;
+  hintsUsed?: number;
+  /** O que a flag certa registra, e a linha curta do caderno de achados. Só depois de acertar. */
+  finding?: string | null;
+  findingNote?: string | null;
+  solvedMinutes?: number | null;
+  /** Falso na sala sem voz: a flag certa fecha a tarefa. */
+  hasVoice?: boolean;
 }
 
 export interface RoomState {
@@ -76,6 +103,10 @@ export interface RoomState {
   tasks: RoomTask[];
   /** Fase 116: `enabled` falso = sala sem fechamento por áudio; `completed` diz que terminou. */
   final: { unlocked: boolean; prompt: string | null; voice: RoomVoiceResult | null; enabled: boolean; completed: boolean };
+  /** Fase 117: sala por capítulo (sem voz, dicas em escada, abas Anexos e Cheat sheet). */
+  guided?: boolean;
+  attachments?: RoomDoc[] | null;
+  cheatSheet?: RoomDoc[] | null;
 }
 
 /** Avaliação por IA do áudio: transcrição + nota (mesmo teto do resumo falado). */
@@ -97,6 +128,8 @@ export const roomsApi = {
       method: 'POST',
       body: JSON.stringify({ answer }),
     }),
+  /** Fase 117: pede a próxima dica da escada (direção, ferramenta, sintaxe). */
+  revealHint: (roomId: string, taskId: string) => request<RoomState>(`/api/rooms/${roomId}/tasks/${taskId}/hint`, { method: 'POST' }),
   submitTaskVoice: (roomId: string, taskId: string, audio: Blob) =>
     request<RoomState>(`/api/rooms/${roomId}/tasks/${taskId}/voice`, { method: 'POST', body: voiceForm(audio), timeoutMs: VOICE_TIMEOUT_MS }),
   submitTaskVoiceText: (roomId: string, taskId: string, text: string) =>

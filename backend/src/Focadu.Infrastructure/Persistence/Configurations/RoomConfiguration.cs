@@ -26,6 +26,9 @@ public class RoomConfiguration : IEntityTypeConfiguration<Room>
         builder.Property(r => r.FinalReferenceAnswer).IsRequired();
         builder.Property(r => r.ContentHash).IsRequired().HasMaxLength(64);
         builder.Property(r => r.ContentFolder).IsRequired().HasMaxLength(80);
+        builder.Property(r => r.AttachmentsJson).HasColumnType("text").IsRequired();
+        builder.Property(r => r.CheatSheetJson).HasColumnType("text").IsRequired();
+        builder.Ignore(r => r.HasVoice);
 
         builder.HasOne<Course>().WithMany().HasForeignKey(r => r.CourseId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(r => new { r.CourseId, r.Slug }).IsUnique();
@@ -52,6 +55,11 @@ public class RoomTaskConfiguration : IEntityTypeConfiguration<RoomTask>
         builder.Property(t => t.Hints).HasColumnType("text[]").IsRequired();
         builder.Property(t => t.VoicePrompt).IsRequired();
         builder.Property(t => t.VoiceReferenceAnswer).IsRequired();
+        builder.Property(t => t.TestId).HasMaxLength(40);
+        builder.Property(t => t.TestUrl).HasMaxLength(300);
+        builder.Property(t => t.Finding);
+        builder.Property(t => t.FindingNote).HasMaxLength(120);
+        builder.Ignore(t => t.HasVoice);
     }
 }
 

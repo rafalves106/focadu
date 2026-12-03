@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { RoomState, RoomTask, RoomVoiceResult } from '../../api/rooms';
-import { clock, detectStartSystem, startCommands, taskMinutes, unit, type StartSystem } from '../../lib/roomText';
+import { clock, detectStartSystem, hintStepLabel, hintsText, startCommands, taskMinutes, unit, type StartSystem } from '../../lib/roomText';
 import type { RecorderPhase } from '../../lib/useVoiceRecorder';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -275,7 +275,7 @@ export function TaskRow({ room, task, prefix, lockedNote }: { room: RoomState; t
       <span className={`min-w-0 flex-1 truncate text-corpo ${done ? 'text-primary' : 'text-muted'}`}>{task.title}</span>
       {done ? (
         <span className="shrink-0 text-rotulo-sm text-accent">
-          Nota {task.voice!.score}
+          {task.voice ? `Nota ${task.voice.score}` : hintsText(task.hintsUsed ?? 0)}
           {minutes ? ` · ${minutes} min` : ''}
         </span>
       ) : (
@@ -308,7 +308,7 @@ export function ChainMap({ room }: { room: RoomState }) {
                 <span className={`text-rotulo-sm ${done || current ? 'text-secondary' : 'text-muted'} ${current ? '!text-accent' : ''}`}>
                   {task.chainLabel ?? `${unit(room)} ${task.number}`}
                 </span>
-                <span className="text-pequeno text-muted">{done ? `Nota ${task.voice!.score}` : `flag do elo ${task.number}`}</span>
+                <span className="text-pequeno text-muted">{done ? (task.voice ? `Nota ${task.voice.score}` : 'Feito') : `flag do elo ${task.number}`}</span>
               </div>
               {index < room.tasks.length - 1 && (
                 <span aria-hidden="true" className={`mt-5 h-0.5 flex-1 ${done ? 'bg-accent' : 'bg-stroke-strong'}`} />
@@ -321,14 +321,114 @@ export function ChainMap({ room }: { room: RoomState }) {
   );
 }
 
-/** Cartão/Suave · Progresso da sala. */
-export function ProgressCard({ title = 'Progresso da sala', done, total, children }: { title?: string; done: number; total: number; children: ReactNode }) {
+/** Cartão/Suave · Progresso da sala. Sala por capítulo (Fase 117): `findings` é o caderno de achados da cadeia. */
+export function ProgressCard({
+  title = 'Progresso da sala',
+  done,
+  total,
+  findings,
+  children,
+}: {
+  title?: string;
+  done: number;
+  total: number;
+  findings?: string[];
+  children: ReactNode;
+}) {
   return (
     <Card kind="suave" eyebrow={title} pad="gap-3 p-6">
       <div className="h-1.5 w-full bg-stroke" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
         <div className="h-1.5 bg-accent" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
       </div>
       <p className="text-pequeno text-secondary">{children}</p>
+      {findings && findings.length > 0 && (
+        <ul aria-label="Achados" className="flex flex-col gap-1">
+          {findings.map((finding) => (
+            <li key={finding} className="text-pequeno text-accent">
+              {finding}
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
+  );
+}
+
+/**
+ * Sala/Abas (Figma 123:1877): Missão, Anexos e Cheat sheet no topo da coluna da sala por capítulo. A aba ativa leva a
+ * faixa verde de 4 px embaixo; a linha de 2 px corre a coluna toda.
+ */
+export type RoomTab = 'missao' | 'anexos' | 'cheat';
+
+const TABS: { id: RoomTab; label: string }[] = [
+  { id: 'missao', label: 'Missão' },
+  { id: 'anexos', label: 'Anexos' },
+  { id: 'cheat', label: 'Cheat sheet' },
+];
+
+export function RoomTabs({ active, onChange }: { active: RoomTab; onChange: (tab: RoomTab) => void }) {
+  return (
+    <div role="tablist" aria-label="Partes da sala" className="flex items-end border-b-2 border-stroke">
+      {TABS.map((tab) => {
+        const on = tab.id === active;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={on}
+            onClick={() => onChange(tab.id)}
+            className={`h-11 border-b-4 px-4 text-rotulo ${on ? 'border-accent text-accent' : 'border-transparent text-secondary hover:text-primary'}`}
+          >
+            {tab.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Sala/Dica (Figma 123:1887): a escada de dicas da sala sem voz. As dicas já pedidas aparecem abertas; a próxima fica
+ * "a pedir" (tracejada) e as outras trancadas até pedir a anterior. O servidor só entrega a dica depois do pedido.
+ */
+export function HintLadder({ task, busy, onReveal }: { task: RoomTask; busy: boolean; onReveal: () => void }) {
+  const count = task.hintCount ?? task.hints.length;
+  const used = task.hintsUsed ?? task.hints.length;
+  if (count === 0) return null;
+  const next = used < count ? used : null;
+  const waiting = Array.from({ length: count - used }, (_, i) => used + i);
+  return (
+    <div className="flex flex-col gap-2">
+      {task.hints.map((hint, i) => (
+        <div key={i} className="flex flex-col gap-1 border-2 border-stroke bg-base px-4 py-2">
+          <p className="text-rotulo-sm text-accent">{hintStepLabel(i, count)}</p>
+          <p className="text-pequeno text-secondary">{hint}</p>
+        </div>
+      ))}
+      {waiting.length > 0 && (
+        <div className="flex gap-2">
+          {waiting.map((i) =>
+            i === next ? (
+              <button
+                key={i}
+                type="button"
+                disabled={busy}
+                onClick={onReveal}
+                className="flex min-w-0 flex-1 items-center justify-between gap-2 border-2 border-dashed border-stroke-strong bg-surface px-4 py-3 text-left hover:border-accent"
+              >
+                <span className="text-rotulo-sm text-secondary">{hintStepLabel(i, count)}</span>
+                <span className="text-rotulo-sm text-accent">{busy ? 'Aguarde' : 'Pedir'}</span>
+              </button>
+            ) : (
+              <div key={i} className="flex min-w-0 flex-1 items-center justify-between gap-2 border-2 border-stroke px-4 py-3">
+                <span className="text-rotulo-sm text-muted">{hintStepLabel(i, count)}</span>
+                <span className="text-pequeno text-muted">abre depois da {i}</span>
+              </div>
+            ),
+          )}
+        </div>
+      )}
+    </div>
   );
 }

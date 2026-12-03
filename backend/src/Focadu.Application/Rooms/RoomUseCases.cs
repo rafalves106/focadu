@@ -158,6 +158,28 @@ public class SubmitRoomFlagUseCase
     }
 }
 
+/// <summary>Fase 117: pede a próxima dica da escada de uma tarefa (direção, ferramenta, sintaxe). A dica só chega depois do pedido.</summary>
+public class RevealRoomHintUseCase
+{
+    private readonly RoomAccess _access;
+    private readonly IUnitOfWork _unitOfWork;
+
+    public RevealRoomHintUseCase(RoomAccess access, IUnitOfWork unitOfWork)
+    {
+        _access = access;
+        _unitOfWork = unitOfWork;
+    }
+
+    public async Task<RoomStateDto> ExecuteAsync(Guid userId, Guid roomId, Guid taskId, CancellationToken cancellationToken = default)
+    {
+        var context = await _access.LoadAsync(userId, roomId, cancellationToken);
+        var progress = await _access.StartOrGetAsync(userId, context, cancellationToken);
+        progress.RevealHint(context.Room, taskId);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return context.ToState(progress);
+    }
+}
+
 /// <summary>
 /// Áudio de uma entrega (com <c>taskId</c>) ou do fechamento "como eu corrigiria" (sem). Mesmo caminho da conversa por voz do
 /// molde v1: transcreve, a IA mede contra a resposta correta curada e devolve nota e pontos a melhorar. Score nunca vem do

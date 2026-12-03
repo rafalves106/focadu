@@ -7,7 +7,7 @@ namespace Focadu.Domain.Rooms;
 public record RoomSpec(
     string Slug, string Title, RoomKind Kind, int? WeekNumber, string Difficulty, int EstimatedMinutes, string Summary,
     string Scenario, string MachineLabel, IReadOnlyList<string> Prerequisites, string FinalPrompt, string FinalReferenceAnswer,
-    int OrderIndex, string ContentHash, string ContentFolder);
+    int OrderIndex, string ContentHash, string ContentFolder, string? AttachmentsJson = null, string? CheatSheetJson = null);
 
 /// <summary>
 /// Sala prática (Fase 110, rascunho secret/produto/rascunhos/salas-praticas.md): currículo compartilhado de um curso, fora da
@@ -38,6 +38,15 @@ public class Room : Entity
     public string FinalReferenceAnswer { get; private set; }
     /// <summary>Sala com fechamento por áudio (Fase 116: opcional). Sem ele, a sala termina no áudio da última tarefa.</summary>
     public bool HasFinal => FinalPrompt.Length > 0;
+    /// <summary>
+    /// Sala com áudio (as da Fase 110). A sala por capítulo (Fase 117) não tem: a flag certa fecha a tarefa, as dicas vêm em
+    /// escada e a tela ganha as abas Anexos e Cheat sheet. Todas as tarefas têm áudio ou nenhuma.
+    /// </summary>
+    public bool HasVoice => _tasks.Any(t => t.HasVoice);
+    /// <summary>Anexos da introdução (JSON: lista de { nome, tipo, blocos }), documentos que o ataque usa, fora do Kali.</summary>
+    public string AttachmentsJson { get; private set; }
+    /// <summary>Cheat sheet (JSON: lista de { nome, resumo, blocos }): como ler cada ferramenta, sem ligar opção a tarefa.</summary>
+    public string CheatSheetJson { get; private set; }
     public int OrderIndex { get; private set; }
     public string ContentHash { get; private set; }
     /// <summary>Pasta do curso em secret/conteudo/ (ex.: "web-security"): o ambiente sai de &lt;pasta&gt;/salas/&lt;slug&gt;/ambiente/.</summary>
@@ -49,6 +58,7 @@ public class Room : Entity
     private Room()
     {
         Slug = Title = Difficulty = Summary = Scenario = MachineLabel = FinalPrompt = FinalReferenceAnswer = ContentHash = ContentFolder = string.Empty;
+        AttachmentsJson = CheatSheetJson = "[]";
     }
 
     public Room(Guid courseId, RoomSpec spec, IReadOnlyList<RoomTaskSpec> tasks) : this()
@@ -75,6 +85,11 @@ public class Room : Entity
             throw new DomainException("Sala da semana precisa do número da semana.");
         if (spec.EstimatedMinutes < 1)
             throw new DomainException("Tempo estimado precisa ser positivo.");
+        var withVoice = tasks.Count(t => !string.IsNullOrWhiteSpace(t.VoicePrompt));
+        if (withVoice != 0 && withVoice != tasks.Count)
+            throw new DomainException("Sala: todas as tarefas têm áudio ou nenhuma tem.");
+        if (withVoice == 0 && !string.IsNullOrWhiteSpace(spec.FinalPrompt))
+            throw new DomainException("Sala sem áudio nas tarefas não tem fechamento por áudio.");
 
         Title = Required(spec.Title, "titulo");
         Kind = spec.Kind;
@@ -95,6 +110,8 @@ public class Room : Entity
         OrderIndex = spec.OrderIndex;
         ContentHash = Required(spec.ContentHash, "hash");
         ContentFolder = Required(spec.ContentFolder, "pasta do curso");
+        AttachmentsJson = string.IsNullOrWhiteSpace(spec.AttachmentsJson) ? "[]" : spec.AttachmentsJson;
+        CheatSheetJson = string.IsNullOrWhiteSpace(spec.CheatSheetJson) ? "[]" : spec.CheatSheetJson;
 
         var byKey = _tasks.ToDictionary(t => t.Key);
         var keep = new HashSet<string>();

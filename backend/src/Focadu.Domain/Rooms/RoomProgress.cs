@@ -6,13 +6,13 @@ namespace Focadu.Domain.Rooms;
 /// <summary>Estado de uma tarefa pra quem está na sala.</summary>
 public enum RoomTaskState
 {
-    /// <summary>Uma tarefa anterior ainda não tem o áudio da entrega.</summary>
+    /// <summary>Uma tarefa anterior ainda não está feita (flag certa e, nas salas com voz, o áudio da entrega).</summary>
     Locked = 0,
     /// <summary>Aberta, esperando a flag.</summary>
     Current = 1,
     /// <summary>Flag certa; falta o áudio (ele trava a próxima tarefa).</summary>
     AwaitingVoice = 2,
-    /// <summary>Flag certa e áudio avaliado (qualquer nota: nota baixa deixa seguir).</summary>
+    /// <summary>Flag certa e, nas salas com voz, áudio avaliado (qualquer nota: nota baixa deixa seguir). Sem voz (Fase 117), basta a flag.</summary>
     Done = 3
 }
 
@@ -52,16 +52,22 @@ public class RoomProgress : Entity
 
     public RoomTaskResult? ResultFor(Guid taskId) => _results.FirstOrDefault(r => r.TaskId == taskId);
 
-    public RoomTaskState StateOf(Room room, RoomTask task)
+    /// <summary>Tarefa feita: com voz, o áudio avaliado; sem voz (Fase 117), a flag certa.</summary>
+    public bool IsTaskDone(RoomTask task)
     {
-        var previousDone = room.Tasks.Where(t => t.OrderIndex < task.OrderIndex).All(t => ResultFor(t.Id)?.VoiceAt is not null);
-        if (!previousDone) return RoomTaskState.Locked;
         var result = ResultFor(task.Id);
-        if (result?.VoiceAt is not null) return RoomTaskState.Done;
-        return result?.FlagSolvedAt is not null ? RoomTaskState.AwaitingVoice : RoomTaskState.Current;
+        return task.HasVoice ? result?.VoiceAt is not null : result?.FlagSolvedAt is not null;
     }
 
-    public bool AllTasksDone(Room room) => room.Tasks.All(t => ResultFor(t.Id)?.VoiceAt is not null);
+    public RoomTaskState StateOf(Room room, RoomTask task)
+    {
+        var previousDone = room.Tasks.Where(t => t.OrderIndex < task.OrderIndex).All(IsTaskDone);
+        if (!previousDone) return RoomTaskState.Locked;
+        if (IsTaskDone(task)) return RoomTaskState.Done;
+        return ResultFor(task.Id)?.FlagSolvedAt is not null ? RoomTaskState.AwaitingVoice : RoomTaskState.Current;
+    }
+
+    public bool AllTasksDone(Room room) => room.Tasks.All(IsTaskDone);
 
     public void SetMachine(bool on) => MachineOn = on;
 
@@ -77,13 +83,33 @@ public class RoomProgress : Entity
             return ResultFor(taskId)?.FlagSolvedAt is not null;
 
         GetOrAddResult(taskId).SolveFlag(nowUtc);
+        CompleteIfNoFinal(room, nowUtc);
         return true;
+    }
+
+    /// <summary>
+    /// Pede a próxima dica da escada (Fase 117): 1 direção, 2 ferramenta, 3 sintaxe. Vale na tarefa aberta (ainda sem a flag
+    /// certa); depois da flag a escada fecha. O servidor só entrega a dica N depois deste pedido.
+    /// </summary>
+    public void RevealHint(Room room, Guid taskId)
+    {
+        var task = room.GetTask(taskId);
+        if (StateOf(room, task) == RoomTaskState.Locked)
+            throw new DomainException("Essa tarefa ainda está trancada.", "tarefa_trancada");
+        if (ResultFor(taskId)?.FlagSolvedAt is not null)
+            throw new DomainException("A tarefa já foi resolvida.", "tarefa_resolvida");
+        if (task.Hints.Count == 0)
+            throw new DomainException("Esta tarefa não tem dicas.", "tarefa_sem_dicas");
+        GetOrAddResult(taskId).RevealHint(task.Hints.Count);
     }
 
     /// <summary>Lança se ainda não dá pra gravar o áudio desta tarefa (chamado antes de gastar com a transcrição).</summary>
     public void EnsureCanRecordVoice(Room room, Guid taskId)
     {
-        var state = StateOf(room, room.GetTask(taskId));
+        var task = room.GetTask(taskId);
+        if (!task.HasVoice)
+            throw new DomainException("Esta tarefa não tem áudio.", "tarefa_sem_audio");
+        var state = StateOf(room, task);
         if (state is RoomTaskState.Locked or RoomTaskState.Current)
             throw new DomainException("Acerte a flag antes de gravar o áudio.", "flag_pendente");
     }
@@ -96,9 +122,9 @@ public class RoomProgress : Entity
     }
 
     /// <summary>
-    /// Sala sem fechamento (Fase 116) termina no áudio da última tarefa: <c>FinalAt</c> marca a conclusão (sem nota de
-    /// fechamento) e <see cref="Completed"/> segue valendo pro resto do sistema. Chamado também na reimportação, pra quem
-    /// já tinha todos os áudios quando o fechamento saiu da sala.
+    /// Sala sem fechamento (Fase 116) termina no áudio da última tarefa (Fase 117: na flag da última, se a sala não tem voz):
+    /// <c>FinalAt</c> marca a conclusão (sem nota de fechamento) e <see cref="Completed"/> segue valendo pro resto do sistema.
+    /// Chamado também na reimportação, pra quem já tinha tudo feito quando o fechamento saiu da sala.
     /// </summary>
     public void CompleteIfNoFinal(Room room, DateTime nowUtc)
     {

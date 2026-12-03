@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Focadu.Domain.Rooms;
 
 namespace Focadu.Application.Rooms;
@@ -13,12 +14,15 @@ public record RoomSummaryDto(
 public record RoomVoiceResultDto(int Score, string Transcript, string? ImprovementPoints, string CorrectAnswer, DateTime At);
 
 /// <summary>
-/// Tarefa na tela da sala. Trancada não traz teoria, pergunta, dicas nem pergunta do áudio. As dicas vêm todas (liberadas
-/// desde o início, sem desconto); a tela mostra uma de cada vez.
+/// Tarefa na tela da sala. Trancada não traz teoria, pergunta, dicas nem pergunta do áudio. Salas com voz: as dicas vêm todas
+/// (liberadas desde o início, sem desconto). Sala guiada (Fase 117, sem voz): escada, só vêm as dicas que o aluno já pediu
+/// (<c>HintsUsed</c> de <c>HintCount</c>), e o achado (<c>Finding</c>) só aparece depois da flag certa.
 /// </summary>
 public record RoomTaskDto(
     Guid Id, int Number, string Title, string? ChainLabel, string State, string? Theory, string? Question, string AnswerFormat,
-    IReadOnlyList<string> Hints, string? VoicePrompt, DateTime? FlagSolvedAt, RoomVoiceResultDto? Voice);
+    IReadOnlyList<string> Hints, string? VoicePrompt, DateTime? FlagSolvedAt, RoomVoiceResultDto? Voice,
+    string? TestId = null, string? TestUrl = null, int HintCount = 0, int HintsUsed = 0, string? Finding = null,
+    string? FindingNote = null, int? SolvedMinutes = null, bool HasVoice = true);
 
 /// <summary><c>Enabled</c> = a sala tem fechamento por áudio; sem ele (Fase 116), <c>Completed</c> diz que a sala terminou.</summary>
 public record RoomFinalDto(bool Unlocked, string? Prompt, RoomVoiceResultDto? Voice, bool Enabled = true, bool Completed = false);
@@ -27,7 +31,8 @@ public record RoomStateDto(
     Guid Id, Guid CourseId, string Slug, string Title, string Kind, int? WeekNumber, string Difficulty, int EstimatedMinutes,
     string Summary, string Scenario, string MachineLabel, string EnvironmentFolder, bool Locked, IReadOnlyList<string> MissingPrerequisites,
     int? OpensWithWeek, bool MachineOn, DateTime? StartedAt, IReadOnlyList<RoomTaskDto> Tasks, RoomFinalDto Final,
-    int? OpensWithSession = null, int? SessionNumber = null);
+    int? OpensWithSession = null, int? SessionNumber = null, bool Guided = false, JsonElement? Attachments = null,
+    JsonElement? CheatSheet = null);
 
 public record SubmitRoomFlagResult(bool Correct, RoomStateDto Room);
 
@@ -64,18 +69,25 @@ internal static class RoomMapper
     internal static RoomStateDto ToState(Room room, RoomProgress? progress, RoomLock roomLock)
     {
         var locked = roomLock.Locked;
+        var guided = !room.HasVoice;
         var tasks = room.Tasks.Select((task, index) =>
         {
             var state = locked ? RoomTaskState.Locked : progress?.StateOf(room, task) ?? (index == 0 ? RoomTaskState.Current : RoomTaskState.Locked);
             var result = progress?.ResultFor(task.Id);
             var open = state != RoomTaskState.Locked;
+            var hintsUsed = result?.HintsUsed ?? 0;
+            var solved = result?.FlagSolvedAt is not null;
+            var previousAt = index == 0 ? progress?.StartedAt : progress?.ResultFor(room.Tasks[index - 1].Id)?.FlagSolvedAt;
+            int? minutes = solved && previousAt is { } from ? Math.Max(1, (int)Math.Round((result!.FlagSolvedAt!.Value - from).TotalMinutes)) : null;
             return new RoomTaskDto(
                 task.Id, index + 1, task.Title, task.ChainLabel, state.ToString(),
                 open ? task.Theory : null, open ? task.Question : null, task.AnswerFormat,
-                open ? task.Hints : [], open ? task.VoicePrompt : null, result?.FlagSolvedAt,
+                !open ? [] : guided ? task.Hints.Take(hintsUsed).ToList() : task.Hints, open ? task.VoicePrompt : null, result?.FlagSolvedAt,
                 result is { VoiceAt: { } at, VoiceScore: { } score }
                     ? new RoomVoiceResultDto(score, result.Transcript ?? string.Empty, result.ImprovementPoints, task.VoiceReferenceAnswer, at)
-                    : null);
+                    : null,
+                task.TestId, task.TestUrl, task.Hints.Count, hintsUsed, solved ? task.Finding : null, solved ? task.FindingNote : null,
+                minutes, task.HasVoice);
         }).ToList();
 
         var finalUnlocked = room.HasFinal && !locked && progress is not null && progress.AllTasksDone(room);
@@ -89,12 +101,19 @@ internal static class RoomMapper
         return new RoomStateDto(
             room.Id, room.CourseId, room.Slug, room.Title, room.Kind.ToString(), room.WeekNumber, room.Difficulty, room.EstimatedMinutes,
             room.Summary, room.Scenario, room.MachineLabel, EnvironmentFolder(room), locked, roomLock.MissingPrerequisites,
-            roomLock.OpensWithWeek, progress?.MachineOn ?? false, progress?.StartedAt, tasks, final, roomLock.OpensWithSession, roomLock.SessionNumber);
+            roomLock.OpensWithWeek, progress?.MachineOn ?? false, progress?.StartedAt, tasks, final, roomLock.OpensWithSession, roomLock.SessionNumber,
+            guided, ParseJson(room.AttachmentsJson), ParseJson(room.CheatSheetJson));
+    }
+
+    private static JsonElement? ParseJson(string json)
+    {
+        try { return JsonDocument.Parse(json).RootElement.Clone(); }
+        catch (JsonException) { return null; }
     }
 
     internal static RoomSummaryDto ToSummary(Room room, RoomProgress? progress, RoomLock roomLock)
     {
-        var done = progress is null ? 0 : room.Tasks.Count(t => progress.ResultFor(t.Id)?.VoiceAt is not null);
+        var done = progress is null ? 0 : room.Tasks.Count(progress.IsTaskDone);
         var status = StatusOf(progress, roomLock);
         var scores = progress?.Results.Where(r => r.VoiceScore is not null).Select(r => r.VoiceScore!.Value).ToList() ?? [];
         return new RoomSummaryDto(
