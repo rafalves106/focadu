@@ -1455,6 +1455,39 @@ api.MapPost("/study-assistant/ask", async (ClaimsPrincipal principal, AskStudyAs
     .RequireAuthorization()
     .WithName("AskStudyAssistant");
 
+// --- Tutor de leitura por voz (Fase 119) --------------------------------------------------
+// Perfil por curso (curso.json "tutor"); so o aluno matriculado fala com ele. Sem historico no banco: o front manda o
+// transcript local, o caso de uso clampa. POST entra no grupo "ai" do limite de taxa (RateLimiting.AiPath).
+
+api.MapGet("/courses/{courseId}/tutor", async (ClaimsPrincipal principal, string courseId, Focadu.Application.Tutor.GetTutorProfileUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), ct)))
+    .RequireAuthorization()
+    .WithName("GetTutorProfile");
+
+api.MapPost("/courses/{courseId}/tutor/chat", async (ClaimsPrincipal principal, string courseId, TutorChatRequest? request, Focadu.Application.Tutor.ChatWithTutorUseCase useCase, CancellationToken ct) =>
+    {
+        var history = request?.History?.Select(h => new StudyAssistantChatTurn(h.FromUser, h.Content)).ToList();
+        var reply = await useCase.ExecuteAsync(
+            CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), request?.Message ?? string.Empty, request?.Context, history, ct);
+        return Results.Ok(new TutorChatResponse(reply));
+    })
+    .RequireAuthorization()
+    .WithName("ChatWithTutor");
+
+// Fala do aluno pro tutor -> texto (mesmo Whisper das Salas). Multipart, por isso fora do JSON acima.
+api.MapPost("/courses/{courseId}/tutor/transcribe", async (ClaimsPrincipal principal, string courseId, IFormFile? audio, Focadu.Application.Tutor.TranscribeTutorAudioUseCase useCase, CancellationToken ct) =>
+    {
+        if (audio is null)
+            throw new ValidationException("audio_obrigatorio", "O arquivo de audio e obrigatorio.");
+
+        await using var stream = audio.OpenReadStream();
+        var text = await useCase.ExecuteAsync(CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), stream, audio.Length, ct);
+        return Results.Ok(new TutorTranscribeResponse(text));
+    })
+    .RequireAuthorization()
+    .WithName("TranscribeTutorAudio")
+    .DisableAntiforgery();
+
 // --- Painel de gestao (Fase 94) --------------------------------------------------------------
 // Tudo em /api/admin passa pelo AdminAccessGuard, que confere o papel no banco a cada chamada (nao no JWT): quem nao e
 // admin recebe 403 acesso_negado. Nao existe rota pra virar admin - so o comando `admin promover` na VM.

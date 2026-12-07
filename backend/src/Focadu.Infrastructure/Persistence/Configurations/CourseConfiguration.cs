@@ -25,6 +25,14 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
         // Fase 111: formato de estudo (curso.json). Default no banco = o de sempre: Daily, 1 por dia.
         builder.Property(c => c.StudyFormat).HasConversion<string>().HasMaxLength(20).IsRequired().HasDefaultValue(Focadu.Domain.Courses.StudyFormat.Daily);
         builder.Property(c => c.SessionsPerDay).IsRequired().HasDefaultValue(1);
+        // Fase 119: perfil do tutor (curso.json "tutor"). Tudo nulo = curso sem tutor.
+        builder.Property(c => c.TutorName).HasMaxLength(Focadu.Domain.Courses.TutorProfile.MaxNameLength);
+        builder.Property(c => c.TutorPersona).HasMaxLength(Focadu.Domain.Courses.TutorProfile.MaxPersonaLength);
+        builder.Property(c => c.TutorLanguage).HasMaxLength(10);
+        builder.Property(c => c.TutorVoiceLanguage).HasMaxLength(10);
+        builder.Property(c => c.TutorAccentColor).HasMaxLength(7);
+        builder.Property(c => c.TutorGreeting).HasMaxLength(Focadu.Domain.Courses.TutorProfile.MaxGreetingLength);
+        builder.Ignore(c => c.Tutor);
         builder.Ignore(c => c.CanAutoPublish);
         builder.Ignore(c => c.CatalogEditedByAdmin);
 

@@ -108,6 +108,10 @@ export function SessionLayout({
   notesLocked = false,
   hideBack = false,
   centered = false,
+  titleAction,
+  dock,
+  dockOpen = false,
+  onDockClose,
 }: {
   children: ReactNode;
   footer?: ReactNode;
@@ -132,6 +136,13 @@ export function SessionLayout({
   hideBack?: boolean;
   /** Conteudo centralizado na vertical (avisos). */
   centered?: boolean;
+  /** Fase 119: acao secundaria na linha do titulo (Leitura: "Chamar tutor"). So no molde padrao. */
+  titleAction?: ReactNode;
+  /** Fase 119: painel encaixado ao lado da coluna (desktop/notebook) ou folha de baixo (celular), sem veu - Leitura: o tutor. */
+  dock?: ReactNode;
+  /** O dock esta aberto: fecha a gaveta de ferramenta aberta e e fechado quando outra gaveta abre (so uma por vez). */
+  dockOpen?: boolean;
+  onDockClose?: () => void;
 }) {
   const { daily, weekly, courseName, activityId, onBack, goToActivity } = useSession();
 
@@ -165,6 +176,16 @@ export function SessionLayout({
   const [notesDraft, setNotesDraft] = useState(false);
   const [unreadReply, setUnreadReply] = useState(false);
   const closeTool = useCallback(() => setTool(null), []);
+  // Fase 119: tutor e gavetas Notas/Duvida nunca abertos juntos (decisao do desenho `153:2`). Abrir o dock fecha a gaveta;
+  // abrir uma gaveta com o dock aberto fecha o dock.
+  useEffect(() => {
+    if (dockOpen) setTool(null);
+  }, [dockOpen]);
+  useEffect(() => {
+    if (tool && dockOpen) onDockClose?.();
+    // So reage a abrir uma gaveta: o dock abrindo e tratado no efeito de cima.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tool]);
   const onReply = useCallback(() => {
     if (toolRef.current !== 'duvida') setUnreadReply(true);
   }, []);
@@ -486,7 +507,7 @@ export function SessionLayout({
       <Rail side="left" tools={leftTools} open={tool} onToggle={toggleTool} />
       <Rail side="right" tools={rightTools} open={tool} onToggle={toggleTool} />
 
-      <div className="flex min-h-0 flex-1 justify-center px-4 md:px-28">
+      <div className="flex min-h-0 flex-1 justify-center px-4 md:gap-6 md:px-28">
         <div className="flex min-h-0 w-full max-w-[720px] flex-col gap-4 pt-4 pb-4 md:gap-6 md:pt-8 md:pb-8 lg:short:gap-4 lg:short:pt-6 lg:short:pb-6">
           <header className="hidden shrink-0 items-center justify-between gap-4 md:flex">
             <Breadcrumb parts={[courseName, weekly && `Semana ${weekly.number}`, dayCrumb, lastCrumb]} />
@@ -500,6 +521,7 @@ export function SessionLayout({
               </h1>
               {meta && <p className="hidden text-pequeno text-muted md:block">{meta}</p>}
             </div>
+            {titleAction && <div className="shrink-0">{titleAction}</div>}
             <div className="md:hidden">{gauge}</div>
           </div>
 
@@ -542,6 +564,7 @@ export function SessionLayout({
             </div>
           </section>
         </div>
+        {dock}
       </div>
 
       {/* Barra de ferramentas do celular (Figma `17:1697`): os mesmos quatro itens dos trilhos. */}

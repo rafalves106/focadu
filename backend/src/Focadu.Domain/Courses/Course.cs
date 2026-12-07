@@ -99,6 +99,32 @@ public class Course : Entity
         return true;
     }
 
+    // Fase 119: perfil do tutor de conversa (curso.json "tutor"). Colunas soltas (nao owned type): todas nulas = curso sem tutor.
+    public string? TutorName { get; private set; }
+    public string? TutorPersona { get; private set; }
+    public string? TutorLanguage { get; private set; }
+    public string? TutorVoiceLanguage { get; private set; }
+    public string? TutorAccentColor { get; private set; }
+    public string? TutorGreeting { get; private set; }
+
+    /// <summary>Fase 119: o perfil do tutor, ou nulo quando o curso nao tem tutor.</summary>
+    public TutorProfile? Tutor => TutorName is null || TutorPersona is null || TutorLanguage is null
+        ? null
+        : new TutorProfile(TutorName, TutorPersona, TutorLanguage, TutorVoiceLanguage, TutorAccentColor, TutorGreeting);
+
+    /// <summary>Fase 119: troca o perfil inteiro (nulo remove o tutor). Devolve true se mudou algo - usado pelo seed e pelo importador a cada passada.</summary>
+    public bool SetTutor(TutorProfile? profile)
+    {
+        if (Tutor == profile) return false;
+        TutorName = profile?.Name;
+        TutorPersona = profile?.Persona;
+        TutorLanguage = profile?.Language;
+        TutorVoiceLanguage = profile?.VoiceLanguage;
+        TutorAccentColor = profile?.AccentColor;
+        TutorGreeting = profile?.Greeting;
+        return true;
+    }
+
     private readonly List<Monthly> _monthlies = new();
     public IReadOnlyCollection<Monthly> Monthlies => _monthlies.AsReadOnly();
 

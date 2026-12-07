@@ -62,6 +62,9 @@ public class ImportCuratedDaysUseCase
             : !courseCreated && (course.StudyFormat != CuratedCourseImporter.ParseStudyFormat(manifest.Formato)
                 || (course.StudyFormat == StudyFormat.Sessions && course.SessionsPerDay != manifest.SessoesPorDia));
 
+        // Fase 119: perfil do tutor do curso.json, reaplicado a cada importacao (nao mexe em dia nem em resposta de aluno).
+        var tutorChanged = !courseCreated && !options.DryRun && CuratedCourseImporter.ApplyTutor(course, manifest);
+
         var responsesByTemplate = courseCreated
             ? new Dictionary<Guid, int>()
             : await CountResponsesByTemplateAsync(course.Id, cancellationToken);
@@ -218,7 +221,7 @@ public class ImportCuratedDaysUseCase
         var dailiesAdded = 0;
         var dailiesReset = 0;
         var skipped = new List<string>();
-        if (!options.DryRun && (created.Count > 0 || replaced.Count > 0 || courseCreated || projectChanged || studyFormatChanged))
+        if (!options.DryRun && (created.Count > 0 || replaced.Count > 0 || courseCreated || projectChanged || studyFormatChanged || tutorChanged))
         {
             if (manifest.Published && course.CanAutoPublish && outcomes.Any(o => o.Status is ImportStatus.Created or ImportStatus.Updated))
                 course.Activate();

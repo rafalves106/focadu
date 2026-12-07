@@ -28,6 +28,7 @@ public static class CuratedCourseImporter
         var course = new Course(manifest.Name);
         course.SetCatalogInfo(manifest.Description);
         ApplyStudyFormat(course, manifest);
+        ApplyTutor(course, manifest);
         return course;
     }
 
@@ -37,6 +38,17 @@ public static class CuratedCourseImporter
     /// </summary>
     public static bool ApplyStudyFormat(Course course, CourseManifest manifest) =>
         course.SetStudyFormat(ParseStudyFormat(manifest.Formato), manifest.SessoesPorDia);
+
+    /// <summary>
+    /// Fase 119: perfil do tutor de conversa do curso.json ("tutor"). Sem o bloco = curso sem tutor. Reaplicado a cada
+    /// passada, como o formato de estudo. Bloco invalido derruba a importacao com o motivo (nunca grava meio perfil).
+    /// Devolve true se mudou algo.
+    /// </summary>
+    public static bool ApplyTutor(Course course, CourseManifest manifest) => course.SetTutor(ParseTutor(manifest.Tutor));
+
+    public static TutorProfile? ParseTutor(TutorManifest? tutor) => tutor is null
+        ? null
+        : TutorProfile.Create(tutor.Nome, tutor.Persona, tutor.Idioma, tutor.IdiomaDaVoz, tutor.Cor, tutor.Saudacao);
 
     public static StudyFormat ParseStudyFormat(string? formato) => formato?.Trim().ToLowerInvariant() switch
     {
@@ -85,6 +97,7 @@ public static class CuratedCourseImporter
         if (manifest.Published && course.CanAutoPublish)
             course.Activate();
         ApplyStudyFormat(course, manifest);
+        ApplyTutor(course, manifest);
 
         return created;
     }
@@ -98,10 +111,21 @@ public record CreatedDay(WeeklyTemplate Week, DailyTemplate Day);
 /// <param name="PracticeLanguage">Linguagem dos passos de codigo das pontes ("Bash", "Python").</param>
 /// <param name="Formato">Fase 111: "sessoes" (molde D: sessoes com a sala entre elas) ou ausente (Daily, 1 por dia).</param>
 /// <param name="SessoesPorDia">Fase 111: so com "formato": "sessoes" (wstg = 3).</param>
+/// <param name="Tutor">Fase 119: perfil do tutor de conversa (ausente = curso sem tutor).</param>
 public record CourseManifest(
     string Name, string Description, string PracticeLanguage, bool Published, List<ModuleManifest> Modules,
     [property: JsonPropertyName("formato")] string? Formato = null,
-    [property: JsonPropertyName("sessoesPorDia")] int? SessoesPorDia = null);
+    [property: JsonPropertyName("sessoesPorDia")] int? SessoesPorDia = null,
+    [property: JsonPropertyName("tutor")] TutorManifest? Tutor = null);
+
+/// <summary>Fase 119: curso.json "tutor" - o robo de conversa do curso. So nome, persona e idioma sao obrigatorios.</summary>
+public record TutorManifest(
+    [property: JsonPropertyName("nome")] string? Nome,
+    [property: JsonPropertyName("persona")] string? Persona,
+    [property: JsonPropertyName("idioma")] string? Idioma,
+    [property: JsonPropertyName("idiomaDaVoz")] string? IdiomaDaVoz = null,
+    [property: JsonPropertyName("cor")] string? Cor = null,
+    [property: JsonPropertyName("saudacao")] string? Saudacao = null);
 
 public record ModuleManifest(int Number, string Title, List<WeekManifest> Weeks);
 

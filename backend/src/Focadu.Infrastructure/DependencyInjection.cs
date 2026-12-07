@@ -145,6 +145,11 @@ public static class DependencyInjection
             client => ConfigureGroqClient(client, GroqDefaultTimeout))
             .AddHttpMessageHandler(sp => sp.GetRequiredService<AiModelDowngradeHandler>())
             .AddHttpMessageHandler(sp => MeasuredBy(sp, AiCallType.StudyAssistant));
+        // Tutor 3D de conversa por voz (Fase 119) - mesmo cliente/chave do Groq, timeout padrao, medido como AiCallType.Tutor.
+        services.AddHttpClient<ITutorService, GroqTutorService>(
+            client => ConfigureGroqClient(client, GroqDefaultTimeout))
+            .AddHttpMessageHandler(sp => sp.GetRequiredService<AiModelDowngradeHandler>())
+            .AddHttpMessageHandler(sp => MeasuredBy(sp, AiCallType.Tutor));
         // Revisao por IA das notas de um dia (Fase 78, Caderninho) - mesmo cliente/chave do Groq.
         services.AddHttpClient<INotesReviewService, GroqNotesReviewService>(
             client => ConfigureGroqClient(client, GroqDefaultTimeout))
