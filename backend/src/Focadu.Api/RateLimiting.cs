@@ -80,7 +80,7 @@ public static partial class RateLimiting
     private static partial Regex AccountPath();
 
     [GeneratedRegex(
-        @"^/api/(dailies/[^/]+/activities/[^/]+/(responses/audio|responses/code|code-hint)|weeklies/[^/]+/project/(submit|evaluate)|weeklies/[^/]+/publication/draft|dailies/[^/]+/notes/review|study-assistant/ask)$",
+        @"^/api/(dailies/[^/]+/activities/[^/]+/(responses/audio|responses/code|code-hint)|weeklies/[^/]+/project/(submit|evaluate)|weeklies/[^/]+/publication/draft|dailies/[^/]+/notes/review|study-assistant/ask|courses/[^/]+/tutor/(chat|transcribe))$",
         RegexOptions.IgnoreCase)]
     private static partial Regex AiPath();
 }

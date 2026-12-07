@@ -32,4 +32,7 @@ public enum AiCallType
 
     /// <summary>Rascunho do post do LinkedIn.</summary>
     LinkedInDraft,
+
+    /// <summary>Fase 119: conversa por voz com o tutor 3D do curso.</summary>
+    Tutor,
 }
