@@ -66,6 +66,10 @@ public class CompleteDailyUseCase
         // true, nao daria mais pra distinguir "1a conclusao" de replay.
         var isFirstCompletion = !daily.HasEverCompleted;
 
+        // Fase 118: sessao so de sala - conclui quando as tarefas da etapa estao feitas (replay nao rechecka).
+        if (isFirstCompletion && daily.Template.IsRoomStage && !await _study.IsRoomStageDoneAsync(userId, weekly, daily, cancellationToken))
+            throw new Domain.Exceptions.DomainException("Faltam tarefas desta etapa da sala.", "sala_etapa_pendente");
+
         daily.Complete();
 
         var gemsEarned = 0;
@@ -105,7 +109,7 @@ public class CompleteDailyUseCase
         // isNextInSequence nao importa aqui: "daily" acabou de virar Completed, e esse branch de
         // EvaluateDailyAccess resolve antes de chegar no parametro (ver Weekly.EvaluateDailyAccess).
         var accessMode = weekly.EvaluateDailyAccess(dailyId, today, isNextInSequence: false);
-        var dailyDto = DailyStateMapper.ToDto(daily, accessMode);
+        var dailyDto = DailyStateMapper.ToDto(daily, accessMode) with { RoomStage = await _study.RoomStageAsync(userId, weekly, daily, cancellationToken) };
 
         var weeklyReinforcement = weekly.Reinforcements.FirstOrDefault(r => r.WeakDailyIds.Contains(daily.Id));
         var streakAfterCompletion = streak?.CurrentStreakAsOf(today, streakPauses) ?? 0;

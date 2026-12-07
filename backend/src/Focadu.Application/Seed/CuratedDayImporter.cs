@@ -71,6 +71,23 @@ public static class CuratedDayImporter
     /// <summary>Fase 111: "salaDaSessao" do dia-N.json (molde D), ou nulo.</summary>
     public static string? PeekSessionRoom(string json) => Parse(json).SalaDaSessao;
 
+    /// <summary>
+    /// Fase 118: "salaEtapa" do dia-N.json (sessao so de sala), ou nulo. Recusa a combinacao invalida: sessao de etapa nao tem
+    /// atividades, nem conteudos, nem <c>salaDaSessao</c> (a sala nunca trava a sessao seguinte).
+    /// </summary>
+    public static (string Room, int Stage)? PeekRoomStage(string json)
+    {
+        var day = Parse(json);
+        if (day.SalaEtapa is null) return null;
+        if (string.IsNullOrWhiteSpace(day.SalaEtapa.Sala) || day.SalaEtapa.Etapa is < 1 or > 4)
+            throw new InvalidOperationException("salaEtapa: precisa de \"sala\" e de \"etapa\" de 1 a 4.");
+        if (day.Activities.Count > 0 || day.CuratedContents.Count > 0)
+            throw new InvalidOperationException("salaEtapa: a sessao de etapa nao tem atividades nem conteudos (o dia e so a sala).");
+        if (day.SalaDaSessao is not null)
+            throw new InvalidOperationException("salaEtapa: nao use salaDaSessao junto (a sala nunca trava a sessao seguinte).");
+        return (day.SalaEtapa.Sala.Trim().ToLowerInvariant(), day.SalaEtapa.Etapa);
+    }
+
     public static (int DayNumber, string? MoldeVersion) Peek(string json)
     {
         var day = Parse(json);
@@ -117,6 +134,7 @@ public static class CuratedDayImporter
         dailyTemplate.SetBridgeMark(day.Ponte);
         dailyTemplate.SetBridgeFormat(day.FormatoPonte);
         dailyTemplate.SetSessionRoom(day.SalaDaSessao);
+        dailyTemplate.SetRoomStage(day.SalaEtapa?.Sala, day.SalaEtapa?.Etapa);
 
         var declaredTargets = day.Targets?.Select(x => x.Id).ToHashSet();
         for (var i = 0; i < day.Activities.Count; i++)
@@ -366,7 +384,11 @@ public static class CuratedDayImporter
         int DayNumber, List<CuratedContentJson> CuratedContents, List<ActivityJson> Activities, LabJson? Lab = null,
         string? MoldeVersion = null, List<TargetJson>? Targets = null, bool Ponte = false, string? SalaDaSessao = null,
         /// <summary>Fase 113: "intercalada" = ponte intercalada com editor fixo (secret/processo/molde/ponte.md).</summary>
-        string? FormatoPonte = null);
+        string? FormatoPonte = null,
+        /// <summary>Fase 118: sessao so de sala (dia pratico). Sem atividades; conclui com as tarefas da etapa.</summary>
+        RoomStageJson? SalaEtapa = null);
+
+    private record RoomStageJson(string Sala, int Etapa);
 
     private record TargetJson(string Id, string Text);
 

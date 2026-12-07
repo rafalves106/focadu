@@ -32,7 +32,10 @@ public record RoomStateDto(
     string Summary, string Scenario, string MachineLabel, string EnvironmentFolder, bool Locked, IReadOnlyList<string> MissingPrerequisites,
     int? OpensWithWeek, bool MachineOn, DateTime? StartedAt, IReadOnlyList<RoomTaskDto> Tasks, RoomFinalDto Final,
     int? OpensWithSession = null, int? SessionNumber = null, bool Guided = false, JsonElement? Attachments = null,
-    JsonElement? CheatSheet = null);
+    JsonElement? CheatSheet = null, IReadOnlyList<RoomStageDto>? Stages = null);
+
+/// <summary>Etapa da sala (Fase 118, dia prático): <c>TaskNumbers</c> são os números das tarefas dela; <c>Done</c> = todas feitas.</summary>
+public record RoomStageDto(int Number, string Title, IReadOnlyList<int> TaskNumbers, int TasksDone, bool Done);
 
 public record SubmitRoomFlagResult(bool Correct, RoomStateDto Room);
 
@@ -102,7 +105,25 @@ internal static class RoomMapper
             room.Id, room.CourseId, room.Slug, room.Title, room.Kind.ToString(), room.WeekNumber, room.Difficulty, room.EstimatedMinutes,
             room.Summary, room.Scenario, room.MachineLabel, EnvironmentFolder(room), locked, roomLock.MissingPrerequisites,
             roomLock.OpensWithWeek, progress?.MachineOn ?? false, progress?.StartedAt, tasks, final, roomLock.OpensWithSession, roomLock.SessionNumber,
-            guided, ParseJson(room.AttachmentsJson), ParseJson(room.CheatSheetJson));
+            guided, ParseJson(room.AttachmentsJson), ParseJson(room.CheatSheetJson), StagesOf(room, progress, locked));
+    }
+
+    /// <summary>Etapas (Fase 118) lidas do StagesJson; vazio/nulo se a sala não tem etapas. Sala trancada mostra 0 feitas.</summary>
+    internal static IReadOnlyList<RoomStageDto>? StagesOf(Room room, RoomProgress? progress, bool locked)
+    {
+        if (ParseJson(room.StagesJson) is not { ValueKind: JsonValueKind.Array } list || list.GetArrayLength() == 0) return null;
+        var tasks = room.Tasks;
+        var stages = new List<RoomStageDto>();
+        var number = 0;
+        foreach (var stage in list.EnumerateArray())
+        {
+            number++;
+            var keys = stage.GetProperty("tarefas").EnumerateArray().Select(k => k.GetString() ?? "").ToList();
+            var numbers = keys.Select(k => tasks.ToList().FindIndex(t => t.Key == k) + 1).Where(n => n > 0).ToList();
+            var done = locked || progress is null ? 0 : numbers.Count(n => progress.IsTaskDone(tasks[n - 1]));
+            stages.Add(new RoomStageDto(number, stage.GetProperty("titulo").GetString() ?? "", numbers, done, numbers.Count > 0 && done == numbers.Count));
+        }
+        return stages;
     }
 
     private static JsonElement? ParseJson(string json)

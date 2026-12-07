@@ -140,13 +140,18 @@ public class ImportRoomsUseCase
 ///   "tarefas": [ { "chave", "titulo", "elo"?, "teoria", "pergunta", "formatoResposta", "flag", "dicas": [..],
 ///                  "audio"?: { "pergunta", "respostaCorreta" } (opcional desde a Fase 117: sala sem voz, a flag fecha a tarefa),
 ///                  "teste"?: { "id", "url"? } (etiqueta do teste do guia), "achado"?: { "texto", "resumo"? } (o que a flag registra) } ],
-///   "anexos"?: [ { "nome", "tipo"?, "blocos": [..] } ], "cheatsheet"?: [ { "nome", "resumo"?, "blocos": [..] } ] }
+///   "anexos"?: [ { "nome", "tipo"?, "blocos": [..] } ], "cheatsheet"?: [ { "nome", "resumo"?, "blocos": [..] } ],
+///   "etapas"?: [ { "titulo", "tarefas": [chave] } ] (Fase 118, dia prático: cada etapa é uma sessão; juntas cobrem todas as tarefas, em ordem) }
 /// </code>
 /// A flag entra em texto no arquivo e sai daqui só como hash. A pasta ambiente/ precisa ter compose.yml e iniciar.sh.
 /// </summary>
 public static class RoomImporter
 {
     public record Parsed(RoomSpec Spec, IReadOnlyList<RoomTaskSpec> Tasks);
+
+    /// <summary>Fase 118: quantas etapas a sala declara (0 = sem etapas).</summary>
+    public static int StageCount(Parsed room) =>
+        string.IsNullOrWhiteSpace(room.Spec.StagesJson) ? 0 : JsonDocument.Parse(room.Spec.StagesJson).RootElement.GetArrayLength();
 
     public static (Parsed? Room, IReadOnlyList<string> Errors) TryParse(string json, string slug, string courseFolder, string? roomFolder)
     {
@@ -234,13 +239,14 @@ public static class RoomImporter
 
         var attachments = Documents(root, "anexos", errors);
         var cheatSheet = Documents(root, "cheatsheet", errors);
+        var stages = Stages(root, tasks, errors);
 
         var spec = new RoomSpec(
             slug, Text(root, "titulo", ""), kind ?? RoomKind.Tool, week, Text(root, "dificuldade", ""), minutes, Text(root, "resumo", ""),
             Text(root, "cenario", ""), Text(root, "maquina", ""), Strings(root, "prerequisitos", ""),
             closing.ValueKind == JsonValueKind.Object ? Text(closing, "pergunta", "fechamento.") : "",
             closing.ValueKind == JsonValueKind.Object ? Text(closing, "respostaCorreta", "fechamento.") : "",
-            order, Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json))), courseFolder, attachments, cheatSheet);
+            order, Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json))), courseFolder, attachments, cheatSheet, stages);
 
         if (errors.Count > 0) return (null, errors);
         // Último filtro: as regras do próprio domínio (mesmas que o importador vai aplicar).
@@ -253,6 +259,47 @@ public static class RoomImporter
             return (null, [ex.Message]);
         }
         return (new Parsed(spec, tasks), []);
+    }
+
+    /// <summary>
+    /// Etapas (Fase 118): lista de { titulo, tarefas: [chave] }. Cada etapa tem título e pelo menos uma tarefa; juntas usam cada
+    /// tarefa uma vez e na ordem da sala (a etapa 1 tem as primeiras, e assim por diante); de 2 a 4 etapas. Devolve o JSON cru
+    /// (já validado), ou nulo se a chave não existe.
+    /// </summary>
+    private static string? Stages(JsonElement root, IReadOnlyList<RoomTaskSpec> tasks, List<string> errors)
+    {
+        if (!root.TryGetProperty("etapas", out var list)) return null;
+        if (list.ValueKind != JsonValueKind.Array) { errors.Add("etapas: precisa ser uma lista"); return null; }
+        var count = list.GetArrayLength();
+        if (count is < 2 or > 4) { errors.Add("etapas: de 2 a 4"); return null; }
+        var used = new List<string>();
+        var i = 0;
+        foreach (var stage in list.EnumerateArray())
+        {
+            i++;
+            var where = $"etapas[{i}].";
+            if (stage.ValueKind != JsonValueKind.Object) { errors.Add($"{where}: precisa ser um objeto"); continue; }
+            if (!stage.TryGetProperty("titulo", out var title) || title.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(title.GetString()))
+                errors.Add($"{where}titulo: obrigatório");
+            if (!stage.TryGetProperty("tarefas", out var keys) || keys.ValueKind != JsonValueKind.Array || keys.GetArrayLength() == 0)
+            {
+                errors.Add($"{where}tarefas: pelo menos uma");
+                continue;
+            }
+            foreach (var k in keys.EnumerateArray())
+            {
+                var key = k.ValueKind == JsonValueKind.String ? k.GetString()?.Trim() ?? "" : "";
+                if (!tasks.Any(t => t.Key == key)) errors.Add($"{where}tarefas: a tarefa '{key}' não existe na sala");
+                else used.Add(key);
+            }
+        }
+        if (errors.Count == 0 || used.Count > 0)
+        {
+            var expected = tasks.Select(t => t.Key).ToList();
+            if (used.Count > 0 && !used.SequenceEqual(expected))
+                errors.Add("etapas: as etapas precisam cobrir todas as tarefas da sala, cada uma uma vez e na ordem");
+        }
+        return list.GetRawText();
     }
 
     /// <summary>Tipos de bloco aceitos nos anexos e no cheat sheet (Fase 117).</summary>

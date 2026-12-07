@@ -148,6 +148,7 @@ public class GetTodayUseCase
         {
             PendingReinforcementDailyId = pendingReinforcementId,
             Session = SessionStudy.ToInfo(study, allWeeklies, today),
+            RoomStage = await _study.RoomStageAsync(userId, weekly, target, cancellationToken),
         };
 
         // Fase 69: sem a linguagem escolhida, a Daily ainda aponta pra variante padrao da ponte -

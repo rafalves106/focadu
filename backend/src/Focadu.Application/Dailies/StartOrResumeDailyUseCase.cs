@@ -73,6 +73,10 @@ public class StartOrResumeDailyUseCase
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         var accessMode = weekly.EvaluateDailyAccess(dailyId, today, isNext, otherWeekliesDailies, study);
-        return DailyStateMapper.ToDto(daily, accessMode) with { Session = SessionStudy.ToInfo(study, siblingWeeklies, today) };
+        return DailyStateMapper.ToDto(daily, accessMode) with
+        {
+            Session = SessionStudy.ToInfo(study, siblingWeeklies, today),
+            RoomStage = await _study.RoomStageAsync(userId, weekly, daily, cancellationToken),
+        };
     }
 }

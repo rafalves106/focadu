@@ -110,7 +110,8 @@ public class GetCourseDetailUseCase
                         // CompletedAt e UTC; "today" e hora local (IClock) - mesma conversao de Weekly.EvaluateDailyAccess.
                         d.CompletedAt.HasValue && DateOnly.FromDateTime(d.CompletedAt.Value.ToLocalTime()) == today,
                         d.Template.IsBridge,
-                        d.IsReinforcement ? null : sessionRoomOf(d)))
+                        d.IsReinforcement ? null : sessionRoomOf(d),
+                        d.Template.IsRoomStage ? new Dailies.DailyRoomStageDto(d.Template.RoomStageSlug!, d.Template.RoomStageNumber!.Value) : null))
                     .ToList();
 
                 weeklyDtos.Add(new WeeklyOverviewDto(

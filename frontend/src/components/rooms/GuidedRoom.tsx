@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { roomsApi, type RoomState, type RoomTask } from '../../api/rooms';
+import { roomsApi, type RoomStage, type RoomState, type RoomTask } from '../../api/rooms';
 import { classifyApiError } from '../../lib/apiError';
 import { doneTasks, hintsUsedTotal, roomMinutes, roomSubtitle, taskMinutes } from '../../lib/roomText';
 import { Breadcrumb } from '../ui/Breadcrumb';
@@ -29,16 +29,24 @@ function introSeenBefore(room: RoomState): boolean {
   }
 }
 
+/** Fase 118: a sala aberta a partir de uma sessão de etapa (`?etapa=N&sessao=<daily>`): número da etapa e a sessão a que volta. */
+export interface RoomStageContext {
+  number: number;
+  dailyId: string | null;
+}
+
 export function GuidedRoomView({
   room,
   courseName,
   roomsLink,
   onRoom,
+  stage,
 }: {
   room: RoomState;
   courseName?: string;
   roomsLink: string;
   onRoom: (room: RoomState) => void;
+  stage?: RoomStageContext | null;
 }) {
   const [tab, setTab] = useState<RoomTab>('missao');
   const [docIndex, setDocIndex] = useState(0);
@@ -46,6 +54,7 @@ export function GuidedRoomView({
   const [solved, setSolved] = useState<{ taskId: string; answer: string } | null>(null);
   const [machineBusy, setMachineBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [keepGoing, setKeepGoing] = useState(false);
 
   const attachments = room.attachments ?? [];
   const cheatSheet = room.cheatSheet ?? [];
@@ -55,9 +64,13 @@ export function GuidedRoomView({
   const current = room.tasks.find((t) => t.state === 'Current');
   const findings = room.tasks.flatMap((t) => (t.findingNote ? t.findingNote.split('\n') : []));
   const finished = room.final.completed && !solved;
-  const view = tab !== 'missao' ? tab : finished ? 'resumo' : !introSeen && done === 0 ? 'intro' : 'tarefas';
+  // Fase 118: etapa do dia prático. Com as tarefas dela feitas (e sem a tela do achado aberta), a sala mostra a etapa concluída.
+  const stages = room.stages ?? [];
+  const stageData = stage ? stages.find((s) => s.number === stage.number) : undefined;
+  const stageFinished = !!stageData?.done && !solved && !finished && !keepGoing;
+  const view = tab !== 'missao' ? tab : finished ? 'resumo' : stageFinished ? 'etapa' : !introSeen && done === 0 ? 'intro' : 'tarefas';
   const where =
-    view === 'anexos' ? 'Anexos' : view === 'cheat' ? 'Cheat sheet' : view === 'resumo' ? 'Concluída' : view === 'intro' ? 'Introdução' : current ? `Tarefa ${current.number} de ${total}` : null;
+    view === 'etapa' ? `Etapa ${stage?.number} concluída` : view === 'anexos' ? 'Anexos' : view === 'cheat' ? 'Cheat sheet' : view === 'resumo' ? 'Concluída' : view === 'intro' ? 'Introdução' : current ? `Tarefa ${current.number} de ${total}` : null;
   const progressText = `${done} de ${total} tarefas · ${plural(hints, 'dica', 'dicas')}${room.startedAt ? ` · ${roomMinutes(room)} min nesta sala` : ''}`;
 
   const toggleMachine = async (on: boolean) => {
@@ -112,6 +125,7 @@ export function GuidedRoomView({
           </p>
         </div>
         {notice && <p className="text-pequeno text-alert">{notice}</p>}
+        {stage && stageData && <StageBar stage={stageData} total={stages.length} roomTasks={total} />}
 
         <div className="flex flex-col gap-4 md:hidden">
           <div className="flex flex-col gap-4 border-2 border-dashed border-stroke-strong p-6">
@@ -130,6 +144,13 @@ export function GuidedRoomView({
           {view === 'cheat' && <CheatSheetPane docs={cheatSheet} />}
           {view === 'intro' && <Intro room={room} onRead={readAttachment} onStart={startInvestigation} />}
           {view === 'resumo' && <Summary room={room} roomsLink={roomsLink} />}
+          {view === 'etapa' && stage && stageData && (
+            <StageDone room={room} stage={stageData} stages={stages} dailyId={stage.dailyId} roomsLink={roomsLink} onKeepGoing={() => {
+                setKeepGoing(true);
+                setTab('missao');
+              }}
+            />
+          )}
           {view === 'tarefas' && (
             <TaskList
               room={room}
@@ -159,6 +180,87 @@ export function GuidedRoomView({
           </>
         )}
       </aside>
+    </div>
+  );
+}
+
+function stageTasksText(taskNumbers: number[]): string {
+  if (taskNumbers.length === 0) return '';
+  const first = Math.min(...taskNumbers);
+  const last = Math.max(...taskNumbers);
+  return first === last ? `tarefa ${first}` : `tarefas ${first} a ${last}`;
+}
+
+/** Faixa da etapa no topo da sala (Fase 118, Figma 137:2398): "Etapa 1 de 3 · tarefas 1 a 3 · 2 de 3 feitas". */
+function StageBar({ stage, total, roomTasks }: { stage: RoomStage; total: number; roomTasks: number }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3 border-2 border-stroke bg-surface px-4 py-2">
+      <Chip tone={stage.done ? 'verde' : 'ambar'}>{stage.done ? 'Etapa feita' : 'Etapa de hoje'}</Chip>
+      <span className="text-rotulo-sm text-primary">
+        Etapa {stage.number} de {total} · {stage.title}
+      </span>
+      <span className="text-pequeno text-muted">
+        {stageTasksText(stage.taskNumbers)} de {roomTasks} · {stage.tasksDone} de {stage.taskNumbers.length} feitas
+      </span>
+    </div>
+  );
+}
+
+/** Etapa concluída (Figma 137:2442): os achados da etapa, as etapas da sala e o caminho de volta para a sessão. */
+function StageDone({
+  room,
+  stage,
+  stages,
+  dailyId,
+  roomsLink,
+  onKeepGoing,
+}: {
+  room: RoomState;
+  stage: RoomStage;
+  stages: RoomStage[];
+  dailyId: string | null;
+  roomsLink: string;
+  onKeepGoing: () => void;
+}) {
+  const findings = room.tasks.filter((t) => stage.taskNumbers.includes(t.number)).flatMap((t) => (t.findingNote ? t.findingNote.split('\n') : []));
+  const last = stage.number >= stages.length;
+  return (
+    <div className="flex flex-col gap-4">
+      <Card eyebrow={`O que você achou nesta etapa · ${plural(findings.length, 'achado', 'achados')}`} pad="gap-3 p-6">
+        {findings.length > 0 ? (
+          <ul className="flex flex-col gap-2">
+            {findings.map((f) => (
+              <li key={f} className="text-corpo text-primary">
+                {f}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-corpo text-primary">As tarefas desta etapa estão feitas e salvas na sala.</p>
+        )}
+      </Card>
+      <Card kind="suave" eyebrow="As etapas desta sala · uma sala só" pad="gap-3 p-6">
+        <ul className="flex flex-col gap-3">
+          {stages.map((s) => (
+            <li key={s.number} className="flex items-center justify-between gap-4">
+              <span className={s.number === stage.number ? 'text-rotulo text-accent' : 'text-rotulo text-primary'}>
+                {s.number} · {s.title}
+              </span>
+              <Chip tone={s.done ? 'verde' : 'neutro'}>{s.done ? 'Feita' : stageTasksText(s.taskNumbers)}</Chip>
+            </li>
+          ))}
+        </ul>
+        <p className="text-pequeno text-muted">Pode desligar a máquina: os achados ficam salvos e ela sobe de novo na próxima etapa.</p>
+      </Card>
+      <div className="flex flex-wrap items-center gap-4">
+        <ButtonLink to={dailyId ? `/hoje?daily=${dailyId}` : roomsLink}>{dailyId ? 'Voltar para a sessão' : 'Voltar pras salas'}</ButtonLink>
+        {!last && (
+          <Button kind="secundario" onClick={onKeepGoing}>
+            Seguir na sala
+          </Button>
+        )}
+        <p className="text-pequeno text-muted">Feche a sessão lá para liberar {last ? 'a conclusão do dia prático' : 'a próxima etapa'}.</p>
+      </div>
     </div>
   );
 }

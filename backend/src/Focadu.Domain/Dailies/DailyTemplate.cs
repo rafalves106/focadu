@@ -53,6 +53,27 @@ public class DailyTemplate : Entity
 
     public void SetSessionRoom(string? slug) => SessionRoomSlug = string.IsNullOrWhiteSpace(slug) ? null : slug.Trim();
 
+    /// <summary>
+    /// Fase 118: sessao so de sala (dia pratico, 1 sala em 3 etapas). Slug da sala e numero da etapa (1 a 4) que esta sessao
+    /// cumpre (dia-N.json "salaEtapa"). A sessao nao tem atividades: conclui quando as tarefas da etapa estao feitas
+    /// (CompleteDailyUseCase). Nulo = sessao comum. Nunca vem junto com <see cref="SessionRoomSlug"/>: a sala nao trava a seguinte.
+    /// </summary>
+    public string? RoomStageSlug { get; private set; }
+
+    public int? RoomStageNumber { get; private set; }
+
+    public bool IsRoomStage => RoomStageSlug is not null;
+
+    public void SetRoomStage(string? slug, int? number)
+    {
+        if (string.IsNullOrWhiteSpace(slug) != (number is null))
+            throw new DomainException("salaEtapa precisa de sala e de etapa, ou de nenhuma das duas.", "sala_etapa_invalida");
+        if (number is < 1 or > 4)
+            throw new DomainException("A etapa da sala vai de 1 a 4.", "sala_etapa_invalida");
+        RoomStageSlug = string.IsNullOrWhiteSpace(slug) ? null : slug.Trim().ToLowerInvariant();
+        RoomStageNumber = number;
+    }
+
     private readonly List<DailyActivity> _activities = new();
     public IReadOnlyCollection<DailyActivity> Activities => _activities.AsReadOnly();
 

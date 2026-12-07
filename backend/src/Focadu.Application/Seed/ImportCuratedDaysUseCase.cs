@@ -111,13 +111,39 @@ public class ImportCuratedDaysUseCase
                         continue;
                     }
 
-                    if (molde != "v1" && !options.AllowLegacy)
+                    // Fase 118: sessao so de sala (dia pratico). A sala precisa existir e ter essa etapa; o dia nao tem atividades,
+                    // entao nao passa pelo molde v1 nem pelo linter de dia (a sala tem o proprio conferidor, importar-salas).
+                    (string Room, int Stage)? roomStage;
+                    try { roomStage = CuratedDayImporter.PeekRoomStage(json); }
+                    catch (InvalidOperationException ex)
+                    {
+                        outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Rejected, ex.Message));
+                        continue;
+                    }
+                    if (roomStage is { } stage)
+                    {
+                        var roomFile = CuratedContentLocator.Resolve(courseSlug, $"salas/{stage.Room}", "sala.json", required: false);
+                        if (roomFile is null)
+                        {
+                            outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Rejected, $"salaEtapa: a sala \"{stage.Room}\" nao existe em conteudo/{courseSlug}/salas/"));
+                            continue;
+                        }
+                        var (parsedRoom, roomErrors) = Rooms.RoomImporter.TryParse(await File.ReadAllTextAsync(roomFile, cancellationToken), stage.Room, courseSlug, roomFolder: null);
+                        if (parsedRoom is null || Rooms.RoomImporter.StageCount(parsedRoom) < stage.Stage)
+                        {
+                            outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Rejected,
+                                parsedRoom is null ? $"salaEtapa: sala.json de \"{stage.Room}\" com erro ({roomErrors.Count})" : $"salaEtapa: a sala \"{stage.Room}\" nao tem a etapa {stage.Stage}"));
+                            continue;
+                        }
+                    }
+
+                    if (roomStage is null && molde != "v1" && !options.AllowLegacy)
                     {
                         outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Rejected, "dia fora do molde v1 (use --legado para importar dia antigo)"));
                         continue;
                     }
 
-                    if (!options.SkipLinter)
+                    if (roomStage is null && !options.SkipLinter)
                     {
                         var lint = await _linter.LintAsync(path, courseSlug, cancellationToken);
                         if (!lint.Available)

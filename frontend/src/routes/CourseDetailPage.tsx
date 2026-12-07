@@ -5,6 +5,7 @@ import { useApiResource } from '../api/useApiResource';
 import { DailyStatus, WeeklyProjectStatus, type CourseDetailDto, type WeeklyOverviewDto } from '../api/types';
 import { Centered } from '../components/Layout';
 import { ApiErrorScreen } from '../components/errors/ApiErrorScreen';
+import { SessionsTrail } from '../components/trail/SessionsTrail';
 import { RoomMarkBox, WeekPath, WeekSegments } from '../components/trail/WeekPath';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { ButtonLink } from '../components/ui/Button';
@@ -13,6 +14,7 @@ import { FocadaLine } from '../components/ui/FocadaLine';
 import { PixelIcon } from '../components/ui/PixelIcon';
 import { buildFocadaMapLine, currentStop, isWeekClosurePending, pendingReinforcementOf, primaryDays, type CourseStop } from '../lib/focadaMapLines';
 import { isSessionsCourse } from '../lib/sessionCount';
+import { pendingReinforcements, studyDayCounts } from '../lib/sessionsTrail';
 import { hasFinishedADay } from '../lib/startScreen';
 import {
   completedTodayCount,
@@ -74,7 +76,7 @@ function Trail({ course }: { course: CourseDetailDto }) {
           </div>
         </div>
 
-        {course.monthlies.length > 1 && (
+        {!sessions && course.monthlies.length > 1 && (
           <div role="tablist" aria-label="Módulos" className="flex shrink-0 gap-2 overflow-x-auto border-b-2 border-stroke">
             {course.monthlies.map((m) => {
               const on = m.id === module?.id;
@@ -99,13 +101,19 @@ function Trail({ course }: { course: CourseDetailDto }) {
           </div>
         )}
 
-        <ol id="trilha-modulo" role={course.monthlies.length > 1 ? 'tabpanel' : undefined} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto md:gap-6 lg:short:gap-4">
-          {weeks.map((week) => (
-            <WeekRow key={week.id} course={course} week={week} stop={stop} doneToday={doneToday} action={stop?.week.id === week.id ? action : null} />
-          ))}
-        </ol>
+        {sessions ? (
+          <SessionsTrail course={course} action={action} />
+        ) : (
+          <>
+            <ol id="trilha-modulo" role={course.monthlies.length > 1 ? 'tabpanel' : undefined} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto md:gap-6 lg:short:gap-4">
+              {weeks.map((week) => (
+                <WeekRow key={week.id} course={course} week={week} stop={stop} doneToday={doneToday} action={stop?.week.id === week.id ? action : null} />
+              ))}
+            </ol>
 
-        <Legend practiceOnly={practiceOnly} sessions={sessions} />
+            <Legend practiceOnly={practiceOnly} sessions={sessions} />
+          </>
+        )}
         {action?.primary && (
           <div className="flex shrink-0 flex-col gap-2 lg:hidden">
             <ButtonLink to={action.primary.to} className="w-full md:w-auto">
@@ -138,6 +146,12 @@ interface StopAction {
 function stopAction(course: CourseDetailDto, stop: CourseStop, doneToday: boolean): StopAction {
   const { week, day } = stop;
   if (day && isSessionsCourse(course)) {
+    // Mesma ordem do servidor (SessionRules.EnsureCanStart): o reforço aberto vem antes da sala da sessão anterior, e a sala antes da cota.
+    // Sem isto o Primário levava à próxima sessão e o servidor recusava com `reforco_pendente`.
+    const reinforcement = day.status === DailyStatus.InProgress ? null : pendingReinforcements(course).find((r) => r.open);
+    if (reinforcement) {
+      return { primary: { label: `Fazer o reforço · S${reinforcement.origin.dayNumber}`, to: `/hoje?daily=${reinforcement.reinforcement.id}` }, after: `Depois: Sessão ${day.dayNumber}`, note: null, link: null };
+    }
     // Fase 112: a sala da sessão anterior vem antes da cota (é o que dá pra fazer agora, mesma ordem do servidor).
     const pending = day.status === DailyStatus.InProgress ? null : pendingSessionRoom(course);
     if (pending) return { primary: { label: 'Ir para a sala', to: `/salas/${pending.room.id}` }, after: `Depois: Sessão ${day.dayNumber}`, note: null, link: null };
@@ -318,7 +332,8 @@ function CourseSummary({ course, stop, practiceOnly }: { course: CourseDetailDto
   const reinforcements = weeks.reduce((sum, w) => sum + primaryDays(w).filter((d) => pendingReinforcementOf(w, d)).length, 0);
   const remaining = stop ? primaryDays(stop.week).filter((d) => d.status !== DailyStatus.Completed).length : 0;
   const sessions = isSessionsCourse(course);
-  const rooms = sessions ? courseDays(course).flatMap(({ day }) => (day.sessionRoom ? [day.sessionRoom] : [])) : [];
+  const perDay = course.sessionsPerDay ?? 1;
+  const studyDays = sessions ? studyDayCounts(course, perDay) : null;
   const next = sessions && stop && remaining > 0
     ? `Faltam ${remaining} ${remaining === 1 ? 'sessão' : 'sessões'} pro castelo da Semana ${stop.week.number}.`
     : !stop
@@ -335,15 +350,15 @@ function CourseSummary({ course, stop, practiceOnly }: { course: CourseDetailDto
         <Stat value={`${done}/${total}`} label={sessions ? 'Sessões' : 'Dias'} tone="text-primary" />
         {sessions ? (
           <>
-            <Stat value={`${completedTodayCount(course)}/${course.sessionsPerDay ?? 1}`} label="Hoje" tone="text-primary" />
-            <Stat value={`${rooms.filter((r) => r.status === 'Completed').length}/${rooms.length}`} label="Salas" tone="text-project" />
+            <Stat value={`${studyDays?.done ?? 0}/${studyDays?.total ?? 0}`} label="Dias" tone="text-primary" />
+            <Stat value={`${completedTodayCount(course)}/${perDay}`} label="Hoje" tone="text-primary" />
           </>
         ) : practiceOnly ? (
           <Stat value={`${closedWeeks}/${weeks.length}`} label="Semanas" tone="text-project" />
         ) : (
           <Stat value={`${projectsDone}/${projects.length}`} label="Projetos" tone="text-project" />
         )}
-        {!sessions && (
+        {(!sessions || reinforcements > 0) && (
           <Stat value={`${reinforcements}`} label={reinforcements === 1 ? 'Reforço' : 'Reforços'} tone={reinforcements > 0 ? 'text-project' : 'text-primary'} />
         )}
       </dl>
@@ -404,6 +419,8 @@ function CourseShortcuts({ course, practiceOnly }: { course: CourseDetailDto; pr
  * ou, sem nenhum dos dois, a fala de sempre da trilha.
  */
 function sessionsFocadaLine(course: CourseDetailDto, doneToday: boolean): { text: string } | null {
+  const reinforcement = pendingReinforcements(course).find((r) => r.open);
+  if (reinforcement) return { text: `O reforço da S${reinforcement.origin.dayNumber} está aberto. Ele vem antes da sessão nova: é curtinho e é ele que fixa o que escapou.` };
   const pending = pendingSessionRoom(course);
   if (pending) {
     return { text: `Cada sessão termina numa sala. A sala da S${pending.day.dayNumber} está aberta: feita ela, a S${pending.next.dayNumber} abre.` };

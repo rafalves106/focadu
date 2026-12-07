@@ -7,7 +7,7 @@ namespace Focadu.Domain.Rooms;
 public record RoomSpec(
     string Slug, string Title, RoomKind Kind, int? WeekNumber, string Difficulty, int EstimatedMinutes, string Summary,
     string Scenario, string MachineLabel, IReadOnlyList<string> Prerequisites, string FinalPrompt, string FinalReferenceAnswer,
-    int OrderIndex, string ContentHash, string ContentFolder, string? AttachmentsJson = null, string? CheatSheetJson = null);
+    int OrderIndex, string ContentHash, string ContentFolder, string? AttachmentsJson = null, string? CheatSheetJson = null, string? StagesJson = null);
 
 /// <summary>
 /// Sala prática (Fase 110, rascunho secret/produto/rascunhos/salas-praticas.md): currículo compartilhado de um curso, fora da
@@ -47,18 +47,40 @@ public class Room : Entity
     public string AttachmentsJson { get; private set; }
     /// <summary>Cheat sheet (JSON: lista de { nome, resumo, blocos }): como ler cada ferramenta, sem ligar opção a tarefa.</summary>
     public string CheatSheetJson { get; private set; }
+    /// <summary>Etapas da sala (Fase 118, dia prático: 1 sala em 3 etapas, uma por sessão). JSON: lista de { titulo, tarefas: [chave] }; "[]" = sala sem etapas.</summary>
+    public string StagesJson { get; private set; }
     public int OrderIndex { get; private set; }
     public string ContentHash { get; private set; }
     /// <summary>Pasta do curso em secret/conteudo/ (ex.: "web-security"): o ambiente sai de &lt;pasta&gt;/salas/&lt;slug&gt;/ambiente/.</summary>
     public string ContentFolder { get; private set; }
 
     private readonly List<RoomTask> _tasks = new();
+
+    /// <summary>
+    /// Fase 118: as tarefas da etapa <paramref name="stageNumber"/> (1 a N), na ordem da sala. Vazio se a sala nao tem etapas ou
+    /// nao tem essa etapa.
+    /// </summary>
+    public IReadOnlyList<RoomTask> TasksOfStage(int stageNumber)
+    {
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(StagesJson);
+            if (doc.RootElement.ValueKind != System.Text.Json.JsonValueKind.Array || stageNumber < 1 || stageNumber > doc.RootElement.GetArrayLength())
+                return [];
+            var keys = doc.RootElement[stageNumber - 1].GetProperty("tarefas").EnumerateArray().Select(k => k.GetString() ?? "").ToHashSet();
+            return Tasks.Where(t => keys.Contains(t.Key)).ToList();
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return [];
+        }
+    }
     public IReadOnlyList<RoomTask> Tasks => _tasks.OrderBy(t => t.OrderIndex).ToList().AsReadOnly();
 
     private Room()
     {
         Slug = Title = Difficulty = Summary = Scenario = MachineLabel = FinalPrompt = FinalReferenceAnswer = ContentHash = ContentFolder = string.Empty;
-        AttachmentsJson = CheatSheetJson = "[]";
+        AttachmentsJson = CheatSheetJson = StagesJson = "[]";
     }
 
     public Room(Guid courseId, RoomSpec spec, IReadOnlyList<RoomTaskSpec> tasks) : this()
@@ -112,6 +134,7 @@ public class Room : Entity
         ContentFolder = Required(spec.ContentFolder, "pasta do curso");
         AttachmentsJson = string.IsNullOrWhiteSpace(spec.AttachmentsJson) ? "[]" : spec.AttachmentsJson;
         CheatSheetJson = string.IsNullOrWhiteSpace(spec.CheatSheetJson) ? "[]" : spec.CheatSheetJson;
+        StagesJson = string.IsNullOrWhiteSpace(spec.StagesJson) ? "[]" : spec.StagesJson;
 
         var byKey = _tasks.ToDictionary(t => t.Key);
         var keep = new HashSet<string>();

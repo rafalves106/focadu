@@ -370,6 +370,19 @@ export interface DailyStateDto {
   bridgeFormat?: 'intercalada' | null;
   /** Fase 113: saida do script pronto, a previa do terminal na Abertura. */
   bridgePreview?: string | null;
+  /** Fase 118: sessao so de sala (dia pratico, 1 sala em 3 etapas) - sem atividades; conclui quando as tarefas da etapa estao feitas. */
+  roomStage?: DailyRoomStageDto | null;
+}
+
+/** Fase 118: sala e etapa de uma sessao so de sala, com o progresso da etapa (so no estado do dia; na trilha vem so slug e numero). */
+export interface DailyRoomStageDto {
+  slug: string;
+  number: number;
+  roomId?: string | null;
+  roomTitle?: string | null;
+  taskCount?: number;
+  tasksDone?: number;
+  done?: boolean;
 }
 
 export interface SessionInfoDto {
@@ -493,6 +506,8 @@ export interface DailyStatusSummaryDto {
   isBridge?: boolean;
   /** Fase 112: sala da sessao (curso em sessoes). Nulo/ausente em curso Daily ou dia sem sala. */
   sessionRoom?: DailySessionRoomDto | null;
+  /** Fase 118: sessao so de sala (dia pratico) - a trilha marca "Sala · etapa N". */
+  roomStage?: DailyRoomStageDto | null;
 }
 
 export interface MonthlyOverviewDto {

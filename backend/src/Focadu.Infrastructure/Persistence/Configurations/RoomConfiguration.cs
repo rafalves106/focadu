@@ -28,6 +28,7 @@ public class RoomConfiguration : IEntityTypeConfiguration<Room>
         builder.Property(r => r.ContentFolder).IsRequired().HasMaxLength(80);
         builder.Property(r => r.AttachmentsJson).HasColumnType("text").IsRequired();
         builder.Property(r => r.CheatSheetJson).HasColumnType("text").IsRequired();
+        builder.Property(r => r.StagesJson).HasColumnType("text").IsRequired().HasDefaultValue("[]");
         builder.Ignore(r => r.HasVoice);
 
         builder.HasOne<Course>().WithMany().HasForeignKey(r => r.CourseId).OnDelete(DeleteBehavior.Cascade);

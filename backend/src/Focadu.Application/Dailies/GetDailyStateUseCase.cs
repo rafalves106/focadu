@@ -39,6 +39,10 @@ public class GetDailyStateUseCase
             dailyId, today, DailySequencing.IsNext(allWeeklies, dailyId),
             DailySequencing.DailiesOfOtherWeeklies(allWeeklies, weekly), study);
 
-        return DailyStateMapper.ToDto(daily, accessMode) with { Session = SessionStudy.ToInfo(study, allWeeklies, today) };
+        return DailyStateMapper.ToDto(daily, accessMode) with
+        {
+            Session = SessionStudy.ToInfo(study, allWeeklies, today),
+            RoomStage = await _study.RoomStageAsync(userId, weekly, daily, cancellationToken),
+        };
     }
 }
