@@ -42,6 +42,9 @@ import {
   type SquadCheerResultDto,
   type StudyCalendarDto,
   type StudyAssistantAnswerDto,
+  type TutorProfileDto,
+  type TutorReplyDto,
+  type TutorTranscriptDto,
   type SubmitActivityResponseResult,
   type UserBadgesDto,
   type UserDto,
@@ -76,6 +79,8 @@ const WEEKLY_PROJECT_SUBMIT_TIMEOUT_MS = 45_000;
 // 60s do GroqDefaultTimeout, ver DependencyInjection.cs) - mesma logica de WEEKLY_PROJECT_SUBMIT
 // acima (um pouco mais curto que o server, Groq normalmente responde bem antes disso).
 const STUDY_ASSISTANT_TIMEOUT_MS = 45_000;
+// Fase 119: tutor de leitura - chat curto (mesma ordem do Suporte Rapido) e transcricao do audio da pergunta.
+const TUTOR_TIMEOUT_MS = 45_000;
 // Espelha AskStudyAssistantUseCase.MaxHistoryMessages (backend) - o backend clampa de qualquer
 // jeito, isso aqui so evita crescer o payload indefinidamente numa conversa longa na mesma tela.
 const STUDY_ASSISTANT_MAX_HISTORY = 8;
@@ -383,4 +388,17 @@ export const api = {
       body: JSON.stringify({ question, context, history: history.slice(-STUDY_ASSISTANT_MAX_HISTORY), codeBridge, courseId }),
       timeoutMs: STUDY_ASSISTANT_TIMEOUT_MS,
     }),
+  // Tutor de leitura (Fase 119): perfil por curso (404 = sem tutor), conversa sobre o texto lido e a pergunta falada virando texto.
+  getTutorProfile: (courseId: string) => request<TutorProfileDto>(`/api/courses/${courseId}/tutor`),
+  tutorChat: (courseId: string, message: string, context: string | null, history: StudyAssistantHistoryItem[]) =>
+    request<TutorReplyDto>(`/api/courses/${courseId}/tutor/chat`, {
+      method: 'POST',
+      body: JSON.stringify({ message, context, history: history.slice(-STUDY_ASSISTANT_MAX_HISTORY) }),
+      timeoutMs: TUTOR_TIMEOUT_MS,
+    }),
+  tutorTranscribe: (courseId: string, audio: Blob) => {
+    const formData = new FormData();
+    formData.append('audio', audio, 'pergunta.webm');
+    return request<TutorTranscriptDto>(`/api/courses/${courseId}/tutor/transcribe`, { method: 'POST', body: formData, timeoutMs: TUTOR_TIMEOUT_MS });
+  },
 };

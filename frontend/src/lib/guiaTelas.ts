@@ -306,7 +306,7 @@ export const GUIDE_SCREENS: Record<GuideScreenKey, GuideScreen> = {
 
 /** No Dia, o 1o item da ajuda troca conforme a etapa em tela. */
 export const SESSION_STEP_ITEMS: Record<ActivityType, GuideItem> = {
-  [ActivityType.Reading]: { title: 'Leitura', text: 'Leia com calma. Os trechos "Pra você" são exemplos montados com os seus interesses.' },
+  [ActivityType.Reading]: { title: 'Leitura', text: 'Leia com calma. Os trechos "Pra você" são exemplos montados com os seus interesses. Se o curso tem tutor, "Chamar tutor" abre um painel que lê o texto em voz alta quando você pedir e responde as suas dúvidas sobre ele, falando ou digitando.' },
   [ActivityType.Video]: { title: 'Vídeo', text: 'Assista até o fim. Não tem nota: concluir já conta.' },
   [ActivityType.VoiceSummary]: {
     title: 'Conversa por voz',

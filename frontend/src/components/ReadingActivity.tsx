@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, ApiError } from '../api/client';
 import { useApiResource } from '../api/useApiResource';
 import type { DailyActivityDto, DailyStateDto } from '../api/types';
@@ -7,6 +7,9 @@ import { SessionFooter, SessionLayout } from './SessionShell';
 
 import { stripFencedBlocks, stripRedundantTitleHeading } from '../lib/markdown';
 import { PIXEL_PROSE } from '../lib/pixelProse';
+import { useSession } from '../lib/sessionContext';
+import { useSpeechReader } from '../lib/useSpeechReader';
+import { TutorPanel } from './tutor/TutorPanel';
 import { Button } from './ui/Button';
 
 const SECTION_HEADING = /^####\s+.+$/gm;
@@ -59,6 +62,28 @@ export function ReadingActivity({
     [content?.bodyText, content?.title],
   );
 
+  // Fase 119: tutor de leitura. O curso so ganha o botao se tem perfil de tutor (a Api responde 404 `tutor_indisponivel` sem ele:
+  // aqui isso so vira "sem tutor", nunca erro de tela). A voz e a do navegador e so fala quando o aluno pede.
+  const { weekly } = useSession();
+  const courseId = weekly?.courseId ?? null;
+  const { data: tutor } = useApiResource(() => (courseId ? api.getTutorProfile(courseId) : Promise.resolve(null)), [courseId]);
+  const reader = useSpeechReader(tutor?.voiceLanguage ?? 'pt-BR');
+  const [tutorOpen, setTutorOpen] = useState(false);
+  // O tutor le na mesma ordem do texto: a caixa de abertura (se houver) e depois cada secao "####".
+  const units = useMemo(() => [...(preamble ? [preamble] : []), ...sections], [preamble, sections]);
+  const unitOffset = preamble ? 1 : 0;
+  const stopReader = reader.stop;
+  const closeTutor = useCallback(() => {
+    setTutorOpen(false);
+    stopReader();
+  }, [stopReader]);
+  const readingUnit = reader.unit;
+  useEffect(() => {
+    if (readingUnit === null) return;
+    document.querySelector(`[data-reading-unit="${readingUnit}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [readingUnit]);
+  const unitClass = (index: number) => (readingUnit === index ? '-mx-2 bg-accent-tint px-2' : '');
+
   // Fase 36: revisitando via "Etapa anterior", deixa claro que a leitura ja foi concluida.
   const alreadyCompleted = activity.responses.length > 0;
 
@@ -106,11 +131,23 @@ export function ReadingActivity({
   const readMinutes = wordCount > 0 ? Math.max(1, Math.round(wordCount / 200)) : null;
   const analogies = content.personalizedAnalogies ?? [];
 
+  // Fase 32: o Suporte Rapido de IA recebe o texto real da leitura. Fase 119: o tutor tambem.
+  const readingContext = `Leitura: "${content.title}"\n\n${content.bodyText ?? ''}`;
+
   return (
     <SessionLayout
       sub={readMinutes ? `~${readMinutes} min` : ''}
-      // Fase 32: o Suporte Rapido de IA recebe o texto real da leitura.
-      assistantContext={`Leitura: "${content.title}"\n\n${content.bodyText ?? ''}`}
+      assistantContext={readingContext}
+      titleAction={
+        tutor && !tutorOpen ? (
+          <Button kind="secundario" onClick={() => setTutorOpen(true)}>
+            Chamar tutor
+          </Button>
+        ) : undefined
+      }
+      dockOpen={tutorOpen && !!tutor}
+      onDockClose={closeTutor}
+      dock={tutor && tutorOpen ? <TutorPanel profile={tutor} context={readingContext} units={units} reader={reader} onClose={closeTutor} /> : undefined}
     >
       {sourceHost && <p className="font-pixel-label text-[8px] text-secondary">Fonte: {sourceHost}</p>}
       <div className="flex items-start justify-between gap-3">
@@ -121,10 +158,14 @@ export function ReadingActivity({
       {/* Fase 68: texto curado tambem em VT323 (pedido do dono: sessao inteira na fonte pixel). */}
       <div className={PIXEL_PROSE}>
         {!content.bodyText && <p className="font-pixel text-lg leading-tight text-secondary">Conteúdo ainda não cadastrado.</p>}
-        {preamble && <MarkdownBlock text={preamble} />}
+        {preamble && (
+          <div data-reading-unit={0} className={unitClass(0)}>
+            <MarkdownBlock text={preamble} />
+          </div>
+        )}
         {/* Uma analogia por seção "####" (mesma ordem de splitReadingSections). */}
         {sections.map((section, i) => (
-          <div key={i} className={preamble || i > 0 ? 'mt-5' : ''}>
+          <div key={i} data-reading-unit={i + unitOffset} className={`${preamble || i > 0 ? 'mt-5' : ''} ${unitClass(i + unitOffset)}`}>
             <MarkdownBlock text={section} />
             {analogies[i] && (
               <div className="mt-4 flex flex-col gap-2 border-2 border-project px-4 py-3">

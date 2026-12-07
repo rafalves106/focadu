@@ -1157,3 +1157,26 @@ export interface ListNotesFilter {
 export interface StudyAssistantAnswerDto {
   answer: string;
 }
+
+/** Fase 119: perfil do tutor de leitura do curso - GET /api/courses/{id}/tutor (404 `tutor_indisponivel` = curso sem tutor). A persona do prompt nao sai da Api. */
+export interface TutorProfileDto {
+  courseId: string;
+  courseName: string;
+  name: string;
+  /** Idioma da conversa (BCP-47, ex.: "pt-BR", "en-US"). */
+  language: string;
+  /** Idioma da voz do navegador; igual ao da conversa quando o perfil nao define outro. */
+  voiceLanguage: string;
+  accentColor: string | null;
+  greeting: string | null;
+}
+
+/** Fase 119: POST /api/courses/{id}/tutor/chat - so o texto (a voz e do navegador). */
+export interface TutorReplyDto {
+  reply: string;
+}
+
+/** Fase 119: POST /api/courses/{id}/tutor/transcribe - a fala do aluno em texto, pra ele conferir antes de enviar. */
+export interface TutorTranscriptDto {
+  text: string;
+}
