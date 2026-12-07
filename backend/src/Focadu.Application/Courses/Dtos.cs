@@ -87,7 +87,9 @@ public record DailyStatusSummaryDto(
     /// <summary>Molde v1: dia de ponte (DailyTemplate.IsBridge - variante por linguagem ou dia "code comigo"). A trilha (CourseTrail) marca a ponte por este campo, nao mais adivinhando pela posicao (6o dia).</summary>
     bool IsBridge = false,
     /// <summary>Fase 112: sala da sessão (dia.json "salaDaSessao") em curso em sessões - a Marca de sala da trilha e o Chip da Visão da semana. Nulo em curso Daily, em dia sem sala ou com a sala ainda não importada.</summary>
-    DailySessionRoomDto? SessionRoom = null);
+    DailySessionRoomDto? SessionRoom = null,
+    /// <summary>Fase 118: sessão só de sala (dia prático, 1 sala em 3 etapas) - a trilha marca "Sala · etapa N". Nulo na sessão comum.</summary>
+    Dailies.DailyRoomStageDto? RoomStage = null);
 
 /// <summary>Fase 112: a sala de uma sessão na trilha. Status como RoomSummaryDto: Locked, Available, InProgress, Completed.</summary>
 public record DailySessionRoomDto(Guid Id, string Title, string Status);

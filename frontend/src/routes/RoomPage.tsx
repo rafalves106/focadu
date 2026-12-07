@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { roomsApi, type RoomState, type RoomTask } from '../api/rooms';
 import { useApiResource } from '../api/useApiResource';
@@ -24,6 +24,7 @@ import { TypedAnswer } from '../components/TypedAnswer';
  */
 export function RoomPage() {
   const { roomId = '' } = useParams();
+  const [searchParams] = useSearchParams();
   const { data, error, loading, retry } = useApiResource(() => roomsApi.get(roomId), [roomId]);
   const { data: courses } = useApiResource(() => api.getCourses(), []);
   const [updated, setUpdated] = useState<RoomState | null>(null);
@@ -74,7 +75,12 @@ export function RoomPage() {
   }
 
   // Fase 117: sala por capítulo (sem voz, escada de dicas, abas Anexos e Cheat sheet) tem a própria tela.
-  if (room.guided) return <GuidedRoomView room={room} courseName={courseName} roomsLink={roomsLink} onRoom={setUpdated} />;
+  if (room.guided) {
+    // Fase 118: aberta a partir de uma sessão de etapa (?etapa=N&sessao=<daily>).
+    const etapa = Number(searchParams.get('etapa'));
+    const stage = Number.isInteger(etapa) && etapa >= 1 ? { number: etapa, dailyId: searchParams.get('sessao') } : null;
+    return <GuidedRoomView room={room} courseName={courseName} roomsLink={roomsLink} onRoom={setUpdated} stage={stage} />;
+  }
 
   const progressText = `${done} de ${total} ${room.kind === 'Challenge' ? 'elos' : 'tarefas'} · ${scoresText(room)}${room.startedAt ? ` · ${roomMinutes(room)} min nesta sala` : ''}`;
 

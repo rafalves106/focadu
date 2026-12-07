@@ -35,6 +35,7 @@ import {
   SessionLoading,
   WeekClosureScreen,
 } from '../components/session/SessionScreens';
+import { RoomStageSessionScreen } from '../components/session/RoomStageSession';
 
 // "Pino" do passo atual - so identifica QUAL atividade mostrar, nunca guarda uma copia dos dados
 // (que vem sempre fresca de `daily.activities`) - so avancamos quando o usuario clica
@@ -263,6 +264,12 @@ export function TodayPage() {
   if (daily.accessMode === DailyAccessMode.SessionRoomPending) return provide(<SessionRoomPendingScreen />);
   if (daily.accessMode === DailyAccessMode.WeekPendingClosure) return provide(<WeekClosureScreen />);
   if (daily.accessMode === DailyAccessMode.NeedsProjectLanguage) return provide(<BridgeLanguageScreen onChosen={() => setAttempt((n) => n + 1)} />);
+  // Fase 118: sessao so de sala (dia pratico) - sem atividades; a tela leva a sala e fecha a sessao quando a etapa esta feita.
+  if (daily.roomStage) {
+    if (completion && !feedbackDone && !daily.isReinforcement) return provide(<DayFeedbackScreen daily={daily} onDone={() => setFeedbackDone(true)} />);
+    if (completion) return provide(<CompletionSummary result={completion} />);
+    return provide(<RoomStageSessionScreen onComplete={handleComplete} completing={completing} />);
+  }
   if (!step) return null;
   if (completion && !feedbackDone && !daily.isReinforcement) return provide(<DayFeedbackScreen daily={daily} onDone={() => setFeedbackDone(true)} />);
   if (completion) return provide(<CompletionSummary result={completion} />);

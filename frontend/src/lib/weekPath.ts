@@ -102,11 +102,14 @@ export function courseDoneDayCount(course: CourseDetailDto): number {
   );
 }
 
-/** "12 semanas · 72 dias · 12 projetos" (sem projetos no curso de pré-requisito); em sessões, "15 semanas · 90 sessões · até 3 por dia, cada uma com a sua sala". */
+/** "12 semanas · 72 dias · 12 projetos" (sem projetos no curso de pré-requisito); em sessões, "13 capítulos · 44 dias · 132 sessões · 3 sessões por dia". */
 export function courseSizeText(course: CourseDetailDto): string {
   const weeks = course.monthlies.flatMap((m) => m.weeklies);
   if (isSessionsCourse(course)) {
-    return `${weeks.length} ${weeks.length === 1 ? 'semana' : 'semanas'} · ${courseDayCount(course)} sessões · até ${course.sessionsPerDay ?? 1} por dia, cada uma com a sua sala`;
+    const perDay = course.sessionsPerDay ?? 1;
+    const sessionCount = courseDayCount(course);
+    const chapters = course.monthlies.length;
+    return `${chapters} ${chapters === 1 ? 'capítulo' : 'capítulos'} · ${Math.ceil(sessionCount / perDay)} dias · ${sessionCount} sessões · ${perDay} ${perDay === 1 ? 'sessão' : 'sessões'} por dia`;
   }
   const projects = weeks.filter((w) => !w.isPracticeOnly).length;
   return [
@@ -163,7 +166,7 @@ export function weekPathNodes(
       state,
       label: unitShort(!!sessions, day.dayNumber),
       dayNumber: day.dayNumber,
-      title: `${unitName(!!sessions, day.dayNumber)}${day.title ? `, ${day.title}` : ''}: ${STATE_TEXT[state]}${room ? `; sala ${room}` : ''}`,
+      title: `${unitName(!!sessions, day.dayNumber)}${day.title ? `, ${day.title}` : ''}: ${STATE_TEXT[state]}${room ? `; sala ${room}` : ''}${sessions && day.roomStage ? `; dia prático, etapa ${day.roomStage.number} da sala` : ''}`,
       to: open ? `/hoje?daily=${day.id}` : null,
       room,
     };

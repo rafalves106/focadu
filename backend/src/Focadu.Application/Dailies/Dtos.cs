@@ -35,7 +35,12 @@ public record DailyStateDto(
     /// Fase 113: a saida do script pronto (a saida esperada do ultimo passo de codigo), que o terminal da Abertura mostra
     /// como previa. O molde da ponte intercalada manda mostrar a saida final antes do 1o passo. Nulo fora dela.
     /// </summary>
-    string? BridgePreview = null);
+    string? BridgePreview = null,
+    /// <summary>Fase 118: sessao so de sala (dia pratico): sala e etapa que ela cumpre. Nulo na sessao comum.</summary>
+    DailyRoomStageDto? RoomStage = null);
+
+/// <summary>Fase 118: a sala (slug) e o numero da etapa (1 a 4) de uma sessao so de sala; o estado da etapa vem de /api/rooms.</summary>
+public record DailyRoomStageDto(string Slug, int Number, Guid? RoomId = null, string? RoomTitle = null, int TaskCount = 0, int TasksDone = 0, bool Done = false);
 
 /// <summary>
 /// Fase 111: curso em sessoes (StudyFormat.Sessions). Sessoes nao-reforco concluidas hoje, o limite do curso e a sala da

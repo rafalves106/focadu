@@ -30,7 +30,8 @@ internal static class DailyStateMapper
             BridgeFormat: daily.Template.InterleavedBridge ? DailyTemplate.InterleavedBridgeFormat : null,
             BridgePreview: daily.Template.InterleavedBridge
                 ? daily.Activities.Where(a => a.Type == ActivityType.CodeStep).OrderBy(a => a.OrderIndex).LastOrDefault()?.CodeExpectedOutput
-                : null);
+                : null,
+            RoomStage: daily.Template.IsRoomStage ? new DailyRoomStageDto(daily.Template.RoomStageSlug!, daily.Template.RoomStageNumber!.Value) : null);
     }
 
     private static LabConfigDto? ToLabDto(LabConfig? lab) =>

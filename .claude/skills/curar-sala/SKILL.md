@@ -1,6 +1,6 @@
 ---
 name: curar-sala
-description: "Cria uma sala prática (Fase 110, estilo TryHackMe, 30% do tempo lendo / 70% fazendo, nada cobrado sem ter sido ensinado) de um curso da Focadu: ficha da sala com os ganchos de entrevista (S1, o dono aprova), sala.json (S2), ambiente Kali + alvo (S3), validação pelo importador e teste de verdade no Docker (S4), revisão em contexto limpo (S5) e ajustes. Grava em secret/conteudo/<curso>/salas/<slug>/. Use quando o usuário pedir para criar, montar ou curar uma sala, escrever a ficha de uma sala, ou invocar /curar-sala. Para várias salas sem parar, o orquestrador é secret/processo/scripts/curar-salas-auto.sh (uma sessão limpa por etapa). NÃO cura dia nem projeto (curar-conteudo) e NÃO publica em produção."
+description: "Cria uma sala prática (Fase 110, estilo TryHackMe, nada cobrado sem ter sido ensinado; desde 07/12/2026 a sala de capítulo é sem voz, com etapas, cheat sheet e anexos, ver a seção 'Sala de capítulo') de um curso da Focadu: ficha da sala com os ganchos de entrevista (S1, o dono aprova), sala.json (S2), ambiente Kali + alvo (S3), validação pelo importador e teste de verdade no Docker (S4), revisão em contexto limpo (S5) e ajustes. Grava em secret/conteudo/<curso>/salas/<slug>/. Use quando o usuário pedir para criar, montar ou curar uma sala, escrever a ficha de uma sala, ou invocar /curar-sala. Para várias salas sem parar, o orquestrador é secret/processo/scripts/curar-salas-auto.sh (uma sessão limpa por etapa). NÃO cura dia nem projeto (curar-conteudo) e NÃO publica em produção."
 argument-hint: "<curso> <slug> [ficha|construir|revisar|ajustar]"
 model: sonnet
 effort: medium
@@ -8,7 +8,7 @@ effort: medium
 
 # Curar uma sala prática
 
-Uma sala por sessão. Responda em português do Brasil, direto. Regras da sala: `secret/processo/molde/sala.md`
+Responda em português do Brasil, direto. **A sala do wstg é de capítulo (seção abaixo, vale acima do resto)**; "uma sala por sessão" e o áudio por tarefa são do molde antigo (cursos com voz). Regras da sala: `secret/processo/molde/sala.md`
 (leia sempre, é curto). Referência pronta: `secret/conteudo/web-security/salas/lojaserv/` (sala.json + ambiente/).
 
 Caminhos (curso = `web-security`, `linux`, `python-websec`):
@@ -26,7 +26,41 @@ Caminhos (curso = `web-security`, `linux`, `python-websec`):
 Estados no `estado.md`: `a fazer` → `ficha escrita` → `ficha ok` → `validada` → `revisada` → `no ar` → `pronto` (o dono fez a sala no app e aprovou). Atualize
 logo depois de cada etapa: um corte nunca pode apagar progresso.
 
-## Modo sessão (molde D, `molde/molde-d.md`)
+## Sala de capítulo (molde de 03/12/2026, Fase 117/118; vale acima do resto deste arquivo)
+
+Decisões do dono (03/12 e 07/12/2026): **uma sala por capítulo/grupo de testes**, tipo `desafio`, **90 a 120 min, 6 a 9 tarefas**, **sem voz**
+(nenhuma tarefa tem `audio`, a sala não tem `fechamento`), teoria de **até 60 palavras** (ou nenhuma), **comando só no cheat sheet e na dica 3** (com
+`<alvo>`), dicas em escada (1 direção, 2 ferramenta, 3 sintaxe), `anexos` e `cheatsheet` no `sala.json`, `achado` e `teste` em toda tarefa. No **dia
+prático** (grupos novos do plano de 123 sessões) a sala é dividida em **3 etapas** (`etapas`: achar a entrada e a falha; explorar e pegar a flag;
+escalar, encadear e relatar), uma por sessão, e a sala **nunca trava** a sessão seguinte (o dia não leva `salaDaSessao`). As salas 1 e 2 (4.1 e 4.2) são
+entre sessões, sem etapas. Regras completas em `secret/processo/molde/sala.md`; checklist em `molde/checklist-autoverificacao-sala.md`.
+
+- **Slug**: nome do capítulo em minúsculas com hífen (`identidade-e-autenticacao`), nunca `sessao-N`. `ordem` pela ordem do curso.
+- **Ficha (S1)**: no lugar das seções "Áudios" e "Fechamento" da ficha antiga, escreva: **Cadeia** (por tarefa, `elo: o que entrega → onde a próxima usa`),
+  **Escada de dicas** (por tarefa, o que cada degrau diz), **Solução de referência** (por tarefa; só no `secret/`, vira `solucoes.json` e o `teste.sh`),
+  **Cheat sheet** (ferramentas e opções genéricas, `<alvo>`, sem ligar opção a tarefa), **Anexos** (só o que o ataque usa), **Etapas** (3, com as tarefas de
+  cada uma) e a linha **`Sessões do dia prático: A a B`** (o orquestrador gera as sessões de etapa por ela). Mantenha a matriz **sessão → tarefa** do molde, o
+  teste de qualidade de 3 perguntas e a seção "Perguntas dos dias (não repetir)". A matriz de cobertura vale para teoria, saída e cheat sheet (não há áudio).
+- **Construir (S2 a S4)**: ambiente e `teste.sh` como sempre (o `teste.sh` roda a solução de referência de cada tarefa, confere que nenhuma dica a traz inteira e
+  que o caminho sem a opção certa não devolve a flag). Escreva `sala.json` com `teoria` curta, `pergunta` que exige decidir, `formatoResposta` com exemplo do
+  formato, `elo`, `achado` { texto, resumo }, `teste` { id }, 3 `dicas`, `cheatsheet`, `anexos` e `etapas`. Escreva também
+  `secret/processo/cursos/<curso>/salas/<slug>/solucoes.json` (`{ "<chave>": "<comando de referência>" }`). Linter:
+  `node secret/processo/scripts/linter-dia/src/sala-cli.js secret/conteudo/<curso>/salas/<slug>/sala.json --log <teste.log> --solucoes <solucoes.json> --etapas 3`
+  (sem `--etapas` nas salas 1 e 2). Ele detecta a sala sem voz sozinho: confere tarefas (6 a 9), teoria (até 60 palavras), formato com exemplo, achado, etiqueta do
+  teste, comando pronto na pergunta/teoria/dica 1/dica 2, opção na dica 1 e 2, dica 3 sem lacuna ou com a solução inteira, cheat sheet com o alvo real e número de
+  etapas. Depois `RoomContentAllFilesTests` (o importador valida `etapas`).
+- **Revisão (S5)**: o `revisor-editorial` (modo sala) recebe, além do pacote de sempre, esta instrução: **"sala sem voz: ignore os itens de áudio e de fechamento;
+  aplique estes itens: (1) a tarefa exige decidir ou só executar/contar/copiar? (2) o comando completo aparece em pergunta, teoria, dica 1 ou dica 2? (3) o cheat
+  sheet ensina a ler a ferramenta ou resolve a tarefa? (4) cada achado destrava a próxima tarefa e a última entrega a prova? (5) as 3 etapas fecham em pontos
+  naturais da cadeia? (6) todo fato que a tarefa exige chegou por sessão, saída ou cheat sheet?"**
+- **Leitura por persona (S5b, sala-âncora)**: sem áudio. A persona faz cada tarefa só com o que a sala mostra e diz, por escrito, **qual passo daria e com qual
+  ferramenta** antes de abrir dica; onde não sabe decidir, prioridade alta.
+- **Sessões de etapa**: com a sala `revisada` e a linha `Sessões do dia prático` na ficha, o orquestrador roda
+  `node secret/processo/scripts/gerar-sessoes-etapa.mjs <curso> <slug> <primeira-sessao>` (sem LLM): cria `semana-W/dia-N.json` com
+  `{ "moldeVersion": "sala-etapa", "activities": [], "salaEtapa": { "sala": "<slug>", "etapa": K } }`. Essas sessões não têm ficha, curadoria nem revisão; o
+  `curar.sh sessoes` só as publica (importar-salas da sala primeiro, com o dono).
+
+## Modo sessão (molde D, `molde/molde-d.md`, antigo: uma sala por sessão, com voz)
 
 **Sessão do molde D2** (ficha do dia com `tipo de molde: D2`): vale a seção "A sala no molde D2: como montar" do `molde/molde-d2.md`, acima do resto: a Vitrine de verdade como alvo, documentos do projeto em `ambiente/kali/projeto/` no desktop do Kali, flag que sai de conferir/contar/cruzar/calcular (nunca de ler uma linha), 3 a 4 tarefas encadeadas, nível 1 só na sala 1, nível 2 nas salas 2 a 5, nível 3 da 6 em diante, áudio sobre o achado e como foi provado.
 
@@ -103,7 +137,7 @@ A matriz é a parte que mais importa: se um fato não tem linha "ensinado em", e
 numa teoria. Logo depois dela vem a regra "A sala não repete a sessão" (`molde/sala.md`): um áudio que se
 responde repetindo a resposta de uma pergunta do dia, sem nada do alvo, é refeito na ficha; o fechamento não
 usa a situação de uma conversa por voz nem do Roleplay do dia. Marque `ficha escrita` no `estado.md` e **pare**: o dono aprova acrescentando a linha
-`Aprovada pelo dono em <data>` na ficha. O orquestrador nunca escreve nem aprova ficha.
+`Aprovada pelo dono em <data>` na ficha. O orquestrador só escreve e aprova ficha com `--fichas-auto` (decisão do dono, 07/12/2026: o orquestrador faz o processo inteiro, sem portão de ficha); sem a flag, a aprovação é do dono.
 
 ## S2 a S4. Construir (exige ficha com "Aprovada pelo dono")
 

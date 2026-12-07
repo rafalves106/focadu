@@ -107,6 +107,17 @@ export interface RoomState {
   guided?: boolean;
   attachments?: RoomDoc[] | null;
   cheatSheet?: RoomDoc[] | null;
+  /** Fase 118: dia pratico - as etapas da sala (uma por sessao). Ausente/nulo = sala sem etapas. */
+  stages?: RoomStage[] | null;
+}
+
+/** Fase 118: uma etapa da sala: as tarefas dela (numeros, 1 a N) e quantas ja foram feitas. */
+export interface RoomStage {
+  number: number;
+  title: string;
+  taskNumbers: number[];
+  tasksDone: number;
+  done: boolean;
 }
 
 /** Avaliação por IA do áudio: transcrição + nota (mesmo teto do resumo falado). */

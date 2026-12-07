@@ -749,6 +749,13 @@ namespace Focadu.Infrastructure.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
+                    b.Property<int?>("RoomStageNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RoomStageSlug")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<string>("SessionRoomSlug")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -1203,6 +1210,12 @@ namespace Focadu.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(80)
                         .HasColumnType("character varying(80)");
+
+                    b.Property<string>("StagesJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("[]");
 
                     b.Property<string>("Summary")
                         .IsRequired()

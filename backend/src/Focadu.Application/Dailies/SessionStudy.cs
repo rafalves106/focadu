@@ -40,6 +40,46 @@ public class StudyContextResolver
         return enrollment is not null && await IsSessionsCourseAsync(enrollment.CourseId, cancellationToken);
     }
 
+    /// <summary>
+    /// Fase 118: a sessao so de sala (dia pratico) so conclui quando as tarefas da etapa dela estao feitas. Sala ainda nao importada
+    /// ou etapa inexistente nao prende o aluno (mesma regra da trava de sala: ele nunca fica preso por sala que nao existe).
+    /// </summary>
+    public async Task<bool> IsRoomStageDoneAsync(Guid userId, Weekly weekly, Daily daily, CancellationToken cancellationToken)
+    {
+        if (daily.Template.RoomStageSlug is not { } slug || daily.Template.RoomStageNumber is not { } number)
+            return true;
+        var enrollment = (await _enrollments.GetByUserIdAsync(userId, cancellationToken)).FirstOrDefault(e => e.Id == weekly.EnrollmentId);
+        if (enrollment is null) return true;
+        var info = await RoomStageAsync(userId, weekly, daily, cancellationToken);
+        // Sala nao importada ou etapa inexistente: info sem tarefas, nao prende.
+        return info is null || info.TaskCount == 0 || info.Done;
+    }
+
+    /// <summary>
+    /// Fase 118: sala, etapa e progresso (tarefas feitas) de uma sessao so de sala, pro cliente. Nulo em sessao comum. Sala nao
+    /// importada devolve so slug e numero (sem tarefas).
+    /// </summary>
+    public async Task<DailyRoomStageDto?> RoomStageAsync(Guid userId, Weekly weekly, Daily daily, CancellationToken cancellationToken)
+    {
+        if (daily.Template.RoomStageSlug is not { } slug || daily.Template.RoomStageNumber is not { } number)
+            return null;
+        var enrollment = (await _enrollments.GetByUserIdAsync(userId, cancellationToken)).FirstOrDefault(e => e.Id == weekly.EnrollmentId);
+        var room = enrollment is null
+            ? null
+            : (await _rooms.ListByCourseAsync(enrollment.CourseId, cancellationToken)).FirstOrDefault(r => r.Slug == slug);
+        var progress = room is null ? null : await _progresses.GetAsync(userId, room.Id, cancellationToken);
+        return StageInfo(slug, number, room, progress);
+    }
+
+    /// <summary>Parte pura de <see cref="RoomStageAsync"/> (testavel sem repositorio).</summary>
+    internal static DailyRoomStageDto StageInfo(string slug, int number, Room? room, RoomProgress? progress)
+    {
+        var tasks = room?.TasksOfStage(number) ?? [];
+        if (room is null || tasks.Count == 0) return new DailyRoomStageDto(slug, number, room?.Id, room?.Title);
+        var done = progress is null ? 0 : tasks.Count(progress.IsTaskDone);
+        return new DailyRoomStageDto(slug, number, room.Id, room.Title, tasks.Count, done, done == tasks.Count);
+    }
+
     public async Task<StudyContext> ResolveAsync(
         Guid userId, IReadOnlyCollection<Weekly> enrollmentWeeklies, Daily target, CancellationToken cancellationToken)
     {
