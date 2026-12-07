@@ -1,4 +1,8 @@
-# Fase 118 - Dia prático: 1 sala em 3 etapas (rascunho de 07/12/2026)
+# Fase 118 - Dia prático: 1 sala em 3 etapas (07/12/2026)
+
+**Estado (07/12/2026):** código mergeado no `main` (PR 52, branch `fase-118-dia-pratico-em-etapas`). Falta o conteúdo (item 4 abaixo) e
+**nada foi visto no navegador nem rodado contra um banco**: as migrations `Fase118EtapasDaSala` e `Fase118SessaoSoDeSala` ainda não foram
+aplicadas e as telas (`/hoje` numa sessão de etapa, `/salas/:id?etapa=1`) não foram vistas ao vivo.
 
 Origem: o dono decidiu (07/12/2026) que cada grupo de testes do wstg termina num dia prático de 3 sessões que é **1 sala em 3
 etapas**, uma etapa por sessão, sem `dia-N.json` de teoria, e que a sala **nunca trava** a sessão seguinte. Plano:
