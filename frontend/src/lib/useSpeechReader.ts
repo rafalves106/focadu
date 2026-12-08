@@ -23,15 +23,29 @@ interface QueueItem {
   text: string;
 }
 
+// Neural (Edge: "Microsoft Francisca Online (Natural)") soa bem melhor que as demais; a "Google" do Chrome e a segunda melhor;
+// as vozes locais do Windows ("Microsoft Maria - Portuguese") sao as mais roboticas, entao so entram se nao houver outra.
 const NEURAL_VOICE = /natural|neural|online/i;
+const GOOGLE_VOICE = /google/i;
+const LOCAL_ROBOTIC_VOICE = /microsoft .* - |espeak/i;
 
-/** Voz do navegador pro idioma: a do idioma exato, senao qualquer do mesmo idioma-base; entre elas, a "natural" se houver. */
+function voiceRank(voice: SpeechSynthesisVoice): number {
+  if (NEURAL_VOICE.test(voice.name)) return 0;
+  if (GOOGLE_VOICE.test(voice.name)) return 1;
+  if (LOCAL_ROBOTIC_VOICE.test(voice.name)) return 3;
+  return 2;
+}
+
+// Um pouco abaixo do normal: a fala sintetizada soa apressada e dura na velocidade 1.
+const SPEECH_RATE = 0.94;
+
+/** Voz do navegador pro idioma: a do idioma exato, senao qualquer do mesmo idioma-base; entre elas, a menos robotica (`voiceRank`). */
 function pickVoice(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesisVoice | null {
   const base = lang.slice(0, 2).toLowerCase();
   const sameBase = voices.filter((v) => v.lang.toLowerCase().startsWith(base));
   const exact = sameBase.filter((v) => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase());
   const pool = exact.length > 0 ? exact : sameBase;
-  return pool.find((v) => NEURAL_VOICE.test(v.name)) ?? pool[0] ?? null;
+  return [...pool].sort((a, b) => voiceRank(a) - voiceRank(b))[0] ?? null;
 }
 
 /**
@@ -85,6 +99,7 @@ export function useSpeechReader(lang: string): SpeechReader {
       setUnit(item.unit);
       const utterance = new SpeechSynthesisUtterance(item.text);
       utterance.lang = langRef.current;
+      utterance.rate = SPEECH_RATE;
       const voice = pickVoice(voicesRef.current, langRef.current);
       if (voice) utterance.voice = voice;
       // O Chrome pode coletar uma fala sem referencia viva e nunca disparar `onend` (a fila travaria): a ref segura a atual.
