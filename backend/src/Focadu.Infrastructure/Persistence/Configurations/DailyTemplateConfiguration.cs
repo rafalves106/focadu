@@ -28,6 +28,7 @@ public class DailyTemplateConfiguration : IEntityTypeConfiguration<DailyTemplate
         builder.Property(d => d.ContentHash).HasMaxLength(64);
         // Fase 111: sala da sessao (dia.json "salaDaSessao", molde D).
         builder.Property(d => d.SessionRoomSlug).HasMaxLength(100);
+        builder.Property(d => d.Title).HasMaxLength(120);
         // Fase 118: sessao so de sala (dia.json "salaEtapa"): sala e etapa que a sessao cumpre.
         builder.Property(d => d.RoomStageSlug).HasMaxLength(100);
         builder.Property(d => d.RoomStageNumber);

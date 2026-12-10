@@ -787,6 +787,10 @@ namespace Focadu.Infrastructure.Migrations
                     b.Property<string>("TargetsJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("Title")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
                     b.Property<Guid?>("WeeklyTemplateId")
                         .HasColumnType("uuid");
 

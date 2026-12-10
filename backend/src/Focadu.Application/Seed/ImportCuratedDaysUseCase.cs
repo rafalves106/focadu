@@ -170,6 +170,8 @@ public class ImportCuratedDaysUseCase
                     {
                         case ImportDecision.Skip:
                             outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Unchanged, "sem mudanca (mesmo hash)"));
+                            // Fase 120: o titulo nao entra no hash; dia igual so atualiza o nome.
+                            if (!options.DryRun && template is not null) template.SetTitle(CuratedDayImporter.PeekTitle(json));
                             if (weeklyTemplate is not null && template is not null)
                                 unchanged.Add(new CreatedDay(weeklyTemplate, template));
                             break;
