@@ -37,7 +37,9 @@ public record DailyStateDto(
     /// </summary>
     string? BridgePreview = null,
     /// <summary>Fase 118: sessao so de sala (dia pratico): sala e etapa que ela cumpre. Nulo na sessao comum.</summary>
-    DailyRoomStageDto? RoomStage = null);
+    DailyRoomStageDto? RoomStage = null,
+    /// <summary>Curso de aulas soltas (StudyFormat.Lessons): o cliente mostra "Aula" no lugar de "Dia N" e nenhuma contagem do dia.</summary>
+    bool IsLesson = false);
 
 /// <summary>Fase 118: a sala (slug) e o numero da etapa (1 a 4) de uma sessao so de sala; o estado da etapa vem de /api/rooms.</summary>
 public record DailyRoomStageDto(string Slug, int Number, Guid? RoomId = null, string? RoomTitle = null, int TaskCount = 0, int TasksDone = 0, bool Done = false);

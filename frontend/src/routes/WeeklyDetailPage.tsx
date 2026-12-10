@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useApiResource } from '../api/useApiResource';
 import {
@@ -22,7 +22,7 @@ import { Card } from '../components/ui/Card';
 import { Chip } from '../components/ui/Chip';
 import { FocadaLine } from '../components/ui/FocadaLine';
 import { buildFocadaWeekLine, pendingReinforcementOf, primaryDays } from '../lib/focadaMapLines';
-import { isSessionsCourse } from '../lib/sessionCount';
+import { isLessonsCourse, isSessionsCourse } from '../lib/sessionCount';
 import { completedTodayCount, courseDoneToday, pendingSessionRoom, projectLink, type DayNodeState, type PathNode } from '../lib/weekPath';
 
 /**
@@ -44,6 +44,8 @@ export function WeeklyDetailPage({ weeklyId, courseId }: { weeklyId: string; cou
   if (loading) return <Centered text="Carregando semana..." />;
   if (error) return <ApiErrorScreen error={error} onRetry={retry} />;
   if (!weekly) return null;
+  // Formato "aulas": não há semana pro aluno, o link direto leva à lista de aulas.
+  if (course && isLessonsCourse(course)) return <Navigate to={`/start?course=${course.id}`} replace />;
 
   const allWeeks = course?.monthlies.flatMap((m) => m.weeklies) ?? [];
   const index = allWeeks.findIndex((w) => w.id === weeklyId);

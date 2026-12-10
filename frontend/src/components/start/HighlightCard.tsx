@@ -8,6 +8,7 @@ import {
   type StartState,
 } from '../../lib/startScreen';
 import { useCountdownToMidnight } from '../../lib/useCountdownToMidnight';
+import { isLessonsCourse } from '../../lib/sessionCount';
 import { courseDayCount, courseDays, projectLink, weekLink } from '../../lib/weekPath';
 import { ButtonLink } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -38,6 +39,43 @@ export function HighlightCard({
   const doneEyebrow = state.doneToday
     ? `Dia ${state.doneToday.dayNumber} feito · +${DAY_GEMS} gem · ${streak} ${streak === 1 ? 'dia seguido' : 'dias seguidos'}`
     : null;
+
+  if (state.lessons || isLessonsCourse(course)) {
+    if (h.kind === 'dia') {
+      const { daily } = h;
+      const resuming = daily.status === DailyStatus.InProgress;
+      const replay = daily.accessMode === DailyAccessMode.Replay || daily.status === DailyStatus.Completed;
+      const step = stepProgress(daily);
+      return (
+        <Highlight
+          eyebrow={resuming ? `Aula em andamento · etapa ${step.at} de ${step.total}` : 'Escolha uma aula'}
+          title={h.title ?? 'Aula'}
+          text={describeActivities(daily.activities)}
+          action={
+            <ButtonLink to={`/hoje?daily=${daily.id}`} className="w-full md:w-auto">
+              {replay ? 'Refazer a aula' : resuming ? 'Continuar a aula' : 'Começar a aula'}
+            </ButtonLink>
+          }
+          after="Ou escolha outra aula: nenhuma fica trancada."
+        />
+      );
+    }
+    if (h.kind === 'concluido') {
+      return (
+        <Highlight
+          eyebrow={course.name}
+          title="Todas as aulas feitas"
+          text="Qualquer aula pode ser refeita quando você quiser, sem perder o que já fez."
+          action={
+            <ButtonLink to={`/start?course=${course.id}`} className="w-full md:w-auto">
+              Ver as aulas
+            </ButtonLink>
+          }
+          after={null}
+        />
+      );
+    }
+  }
 
   if (state.sessions) {
     const titleOf = (id: string | undefined) => courseDays(course).find(({ day }) => day.id === id)?.day.title ?? null;

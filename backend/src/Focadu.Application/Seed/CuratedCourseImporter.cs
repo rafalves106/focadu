@@ -54,7 +54,8 @@ public static class CuratedCourseImporter
     {
         null or "" or "daily" => StudyFormat.Daily,
         "sessoes" => StudyFormat.Sessions,
-        _ => throw new InvalidOperationException($"curso.json: formato \"{formato}\" desconhecido (use \"sessoes\" ou deixe sem)."),
+        "aulas" => StudyFormat.Lessons,
+        _ => throw new InvalidOperationException($"curso.json: formato \"{formato}\" desconhecido (use \"sessoes\", \"aulas\" ou deixe sem)."),
     };
 
     /// <summary>

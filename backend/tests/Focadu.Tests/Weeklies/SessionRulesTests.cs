@@ -90,6 +90,39 @@ public class SessionRulesTests
         Assert.Throws<InvalidOperationException>(() => Focadu.Application.Seed.CuratedCourseImporter.ParseStudyFormat("semanal"));
     }
 
+    // --- Aulas soltas ---
+
+    [Fact]
+    public void Lessons_AnyLessonOpens_WithoutOrderQuotaOrFinishingTheOneInProgress()
+    {
+        var weekly = DailyFixtures.NewWeekly();
+        CompletedToday(weekly, 1);
+        var inProgress = NewSession(weekly, 2);
+        inProgress.Start();
+        var skipped = NewSession(weekly, 5);
+
+        Assert.Equal(DailyAccessMode.Start, weekly.EvaluateDailyAccess(skipped.Id, Today, false, null, StudyContext.Lessons));
+        // E a mesma aula, no formato Daily, continua travada.
+        Assert.Throws<DomainException>(() => weekly.EvaluateDailyAccess(skipped.Id, Today, false, null, StudyContext.Daily));
+    }
+
+    [Fact]
+    public void Lessons_CompletedLessonCanBeRedoneAnyDay()
+    {
+        var weekly = DailyFixtures.NewWeekly();
+        var done = CompletedToday(weekly, 1);
+        DailyFixtures.BackdateCompletion(done, 3);
+        NewSession(weekly, 2).Start();
+
+        Assert.Equal(DailyAccessMode.Replay, weekly.EvaluateDailyAccess(done.Id, Today, false, null, StudyContext.Lessons));
+    }
+
+    [Fact]
+    public void Lessons_ManifestAulas_ParsesToLessonsFormat()
+    {
+        Assert.Equal(StudyFormat.Lessons, Focadu.Application.Seed.CuratedCourseImporter.ParseStudyFormat("aulas"));
+    }
+
     // --- Cota ---
 
     [Fact]
