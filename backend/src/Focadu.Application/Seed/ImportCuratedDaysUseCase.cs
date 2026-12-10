@@ -72,6 +72,7 @@ public class ImportCuratedDaysUseCase
         var outcomes = new List<DayOutcome>();
         var created = new List<CreatedDay>();
         var unchanged = new List<CreatedDay>();
+        var titleChanged = false;
         var replaced = new List<(WeeklyTemplate Week, DailyTemplate Day)>();
 
         foreach (var module in manifest.Modules.OrderBy(m => m.Number))
@@ -171,7 +172,12 @@ public class ImportCuratedDaysUseCase
                         case ImportDecision.Skip:
                             outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Unchanged, "sem mudanca (mesmo hash)"));
                             // Fase 120: o titulo nao entra no hash; dia igual so atualiza o nome.
-                            if (!options.DryRun && template is not null) template.SetTitle(CuratedDayImporter.PeekTitle(json));
+                            if (!options.DryRun && template is not null)
+                            {
+                                var before = template.Title;
+                                template.SetTitle(CuratedDayImporter.PeekTitle(json));
+                                titleChanged |= template.Title != before;
+                            }
                             if (weeklyTemplate is not null && template is not null)
                                 unchanged.Add(new CreatedDay(weeklyTemplate, template));
                             break;
@@ -223,7 +229,7 @@ public class ImportCuratedDaysUseCase
         var dailiesAdded = 0;
         var dailiesReset = 0;
         var skipped = new List<string>();
-        if (!options.DryRun && (created.Count > 0 || replaced.Count > 0 || courseCreated || projectChanged || studyFormatChanged || tutorChanged))
+        if (!options.DryRun && (created.Count > 0 || replaced.Count > 0 || courseCreated || projectChanged || studyFormatChanged || tutorChanged || titleChanged))
         {
             if (manifest.Published && course.CanAutoPublish && outcomes.Any(o => o.Status is ImportStatus.Created or ImportStatus.Updated))
                 course.Activate();
