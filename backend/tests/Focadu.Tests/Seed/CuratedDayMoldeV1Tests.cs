@@ -93,6 +93,16 @@ public class CuratedDayMoldeV1Tests
     }
 
     [Fact]
+    public void Titulo_StaysOutOfTheHashAndNamesTheDay()
+    {
+        var plain = "{\n  \"dayNumber\": 1,\n  \"curatedContents\": [],\n  \"activities\": []\n}\n";
+        var named = plain.Replace("  \"dayNumber\": 1,\n", "  \"dayNumber\": 1,\n  \"titulo\": \"OWASP Top 10\",\n");
+        Assert.Equal(CuratedDayImporter.ComputeHash(plain), CuratedDayImporter.ComputeHash(named));
+        Assert.Equal("OWASP Top 10", CuratedDayImporter.PeekTitle(named));
+        Assert.Null(CuratedDayImporter.PeekTitle(plain));
+    }
+
+    [Fact]
     public void ReplaceDay_SwapsActivitiesAndContentsKeepingTheSameTemplate()
     {
         var week = NewWeeklyTemplate();

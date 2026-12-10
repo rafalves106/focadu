@@ -94,6 +94,8 @@ public class GetCourseDetailUseCase
                     if (daily.RequiresProjectLanguage && weekly.Project?.Language is null)
                         return "Ponte pro projeto";
 
+                    if (daily.Template.Title is { } dayTitle) return dayTitle;
+
                     var material = daily.Activities.FirstOrDefault(a => a.Type == ActivityType.Reading)
                         ?? daily.Activities.FirstOrDefault(a => a.Type == ActivityType.Video);
                     return material?.ContentId is { } contentId ? contentTitleById.GetValueOrDefault(contentId) : null;
