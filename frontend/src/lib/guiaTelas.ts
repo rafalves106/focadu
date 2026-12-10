@@ -121,6 +121,10 @@ export const GUIDE_SCREENS: Record<GuideScreenKey, GuideScreen> = {
       { title: 'Você', text: 'Sequência, gems e os dias da semana em que você estudou. Aparece depois do primeiro Dia.' },
       { title: 'Seus cursos', text: 'Onde você está no curso. Com mais de um curso, "Trocar curso" muda a tela inteira.' },
       {
+        title: 'Curso em aulas',
+        text: 'No curso de aulas soltas (como Termos do Estágio), o cartão verde é a aula em andamento ou uma sugestão, e "Aulas do curso" lista três aulas pra escolher. Não há dias, semanas nem limite por dia: nenhuma aula fica trancada e a ordem é sua.',
+      },
+      {
         title: 'Curso em sessões',
         text: 'No curso em sessões (como o WSTG), o cartão verde mostra quantas sessões você fez hoje, e a sala da sessão anterior vem antes da próxima sessão. No caminho, o quadradinho no traço depois de cada sessão é a sala: verde feita, âmbar pendente, contorno trancada.',
       },
@@ -140,13 +144,17 @@ export const GUIDE_SCREENS: Record<GuideScreenKey, GuideScreen> = {
         title: 'Curso em sessões',
         text: 'À esquerda ficam os capítulos; à direita, os dias do capítulo escolhido, cada dia com até 3 sessões (S1, S2...). O cartão do dia em verde é o de hoje. Reforço aberto vem antes da sessão nova e o botão vira "Fazer o reforço"; reforço que nasceu hoje abre amanhã. Sala pendente trava a sessão seguinte; com as sessões de hoje feitas, a próxima abre à meia-noite.',
       },
+      {
+        title: 'Curso em aulas',
+        text: 'No curso de aulas soltas, a Trilha é uma lista de aulas na ordem do curso, sem dias, semanas nem cadeado. "Nova" começa, "Em andamento" continua de onde parou e "Feita" pode ser refeita quando quiser. O resumo à direita conta as feitas, as em andamento e as novas.',
+      },
       { title: 'Resumo e atalhos', text: 'Números do curso e os caminhos pro Caderninho, Certificações e Ranking.' },
       { title: 'Mais de um curso?', text: 'Troque no Início, em "Seus cursos".' },
     ],
   },
   semana: {
     title: 'Visão da semana',
-    focada: 'Aqui é a sua semana inteira, agente: seis dias e o Projeto da semana fechando a linha.',
+    focada: 'Aqui é a sua semana inteira, agente: seis dias e o Projeto da semana fechando a linha. (Curso de aulas soltas não tem semana: o link leva à lista de aulas.)',
     items: [
       { title: 'Os dias', text: 'Uma linha por Dia, com quantas atividades você acertou. O Dia de agora fica em verde, com o botão pra continuar. Um Dia novo por dia.' },
       { title: 'Reforço pendente', text: 'O Chip âmbar no Dia. "Fazer o reforço" abre só o que escapou e não gasta o Dia de amanhã.' },

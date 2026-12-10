@@ -148,6 +148,7 @@ public class GetTodayUseCase
         {
             PendingReinforcementDailyId = pendingReinforcementId,
             Session = SessionStudy.ToInfo(study, allWeeklies, today),
+            IsLesson = study.Format == Focadu.Domain.Courses.StudyFormat.Lessons,
             RoomStage = await _study.RoomStageAsync(userId, weekly, target, cancellationToken),
         };
 

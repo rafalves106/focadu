@@ -417,12 +417,21 @@ public class Weekly : Entity
 
         if (target.Status == DailyStatus.Completed)
         {
+            // Curso de aulas soltas: a aula feita pode ser refeita quando o aluno quiser.
+            if (study?.Format == Courses.StudyFormat.Lessons)
+                return DailyAccessMode.Replay;
+
             if (target.Date == today)
                 return DailyAccessMode.Replay;
 
             var hasAnyInProgress = _dailies.Any(d => d.Status == DailyStatus.InProgress);
             return hasAnyInProgress ? DailyAccessMode.ReadOnly : DailyAccessMode.Replay;
         }
+
+        // Curso de aulas soltas: sem ordem, sem cota por dia e sem exigir terminar a aula em andamento
+        // (cada aula e independente). Nenhuma das travas abaixo vale.
+        if (study?.Format == Courses.StudyFormat.Lessons)
+            return DailyAccessMode.Start;
 
         // Ainda nao iniciada (Locked/Available).
         if (!target.IsReinforcement && !isNextInSequence)

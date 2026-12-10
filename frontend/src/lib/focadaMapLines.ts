@@ -52,6 +52,7 @@ export const PRACTICE_ONLY_MAP_LINES: Partial<Record<FocadaMapLineKey, string>> 
  * Antes disso, num curso em sessões, a trilha não diz "por hoje acabou".
  */
 export function courseQuotaReachedToday(course: CourseDetailDto): boolean {
+  if (course.studyFormat === StudyFormat.Lessons) return false;
   const done = course.monthlies.flatMap((m) => m.weeklies).flatMap((w) => primaryDays(w)).filter((d) => d.completedToday).length;
   const perDay = course.studyFormat === StudyFormat.Sessions ? (course.sessionsPerDay ?? 1) : 1;
   return done >= perDay;

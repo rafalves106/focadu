@@ -201,8 +201,9 @@ export function SessionLayout({
   const stepCrumb = info ? `Etapa ${info.stageIndex + 1} de ${stageCount}` : null;
   const dayTitle = weekly?.dailies.find((d) => d.id === daily.id)?.title ?? null;
   // Fase 112: no curso em sessões (daily.session presente) a unidade é "Sessão N"; a contagem do dia fica no rótulo das telas.
-  const unit = unitName(!!daily.session, daily.dayNumber);
-  const dayCrumb = daily.isReinforcement ? `Reforço ${daily.session ? 'da' : 'do'} ${unit}` : unit;
+  const lesson = !!daily.isLesson;
+  const unit = lesson ? 'Aula' : unitName(!!daily.session, daily.dayNumber);
+  const dayCrumb = daily.isReinforcement ? `Reforço ${daily.session || lesson ? 'da' : 'do'} ${unit}` : unit;
   const title = heading?.title ?? (daily.isReinforcement ? dayCrumb : (dayTitle ?? unit));
   const meta = heading ? (heading.meta ?? null) : info ? stageMeta(daily, info) : null;
   const eyebrow = sub ?? info?.sub ?? '';
@@ -510,7 +511,7 @@ export function SessionLayout({
       <div className="flex min-h-0 flex-1 justify-center px-4 md:gap-6 md:px-28">
         <div className="flex min-h-0 w-full max-w-[720px] flex-col gap-4 pt-4 pb-4 md:gap-6 md:pt-8 md:pb-8 lg:short:gap-4 lg:short:pt-6 lg:short:pb-6">
           <header className="hidden shrink-0 items-center justify-between gap-4 md:flex">
-            <Breadcrumb parts={[courseName, weekly && `Semana ${weekly.number}`, dayCrumb, lastCrumb]} />
+            <Breadcrumb parts={[courseName, !lesson && weekly && `Semana ${weekly.number}`, dayCrumb, lastCrumb]} />
             {gauge}
           </header>
 

@@ -11,7 +11,7 @@ import {
   type SessionRoomDto,
   type WeeklyOverviewDto,
 } from '../api/types';
-import { isSessionsCourse } from './sessionCount';
+import { isLessonsCourse, isSessionsCourse } from './sessionCount';
 import { completedTodayCount } from './weekPath';
 import { currentStop, DEFAULT_MAP_LINES, isWeekClosurePending, pendingReinforcementOf, primaryDays } from './focadaMapLines';
 
@@ -78,6 +78,8 @@ export interface StartState {
   firstDay: boolean;
   /** Fase 112: curso em sessões, sessões feitas hoje e o limite do dia. Nulo em curso Daily. */
   sessions: { done: number; perDay: number } | null;
+  /** Curso de aulas soltas: sem dia, semana nem limite diário. */
+  lessons: boolean;
 }
 
 const DAY_MODES: readonly DailyAccessMode[] = [DailyAccessMode.Start, DailyAccessMode.Resume, DailyAccessMode.Replay, DailyAccessMode.NeedsProjectLanguage];
@@ -95,7 +97,7 @@ export function buildStartState(course: CourseDetailDto, daily: DailyStateDto | 
   const week = (daily && weeks.find((w) => w.id === daily.weeklyId)) ?? currentStop(course)?.week ?? weeks[weeks.length - 1] ?? null;
   const next = days.find(({ day }) => day.isNext && day.status !== DailyStatus.InProgress)?.day ?? null;
   const sessions = isSessionsCourse(course) ? { done: completedTodayCount(course), perDay: course.sessionsPerDay ?? 1 } : null;
-  const base = { week, doneToday, reinforcement, firstDay: !hasFinishedADay(course), sessions };
+  const base = { week, doneToday, reinforcement, firstDay: !hasFinishedADay(course), sessions, lessons: isLessonsCourse(course) };
 
   if (!daily) return { ...base, highlight: { kind: 'concluido' }, tomorrow: null };
   // Fase 112: a sala pendente é o que dá pra fazer agora (vem antes da próxima sessão e da prévia de amanhã).
@@ -180,6 +182,14 @@ const ACTIVITY_PHRASE: Record<ActivityType, (n: number) => string> = {
 /** A fala da Focada no Início: uma, até 2 linhas, no vocabulário que o aluno já viu. */
 export function startFocadaLine(state: StartState, streak: number, studied: boolean): string {
   const { highlight: h } = state;
+  if (state.lessons) {
+    if (h.kind === 'concluido') return 'Todas as aulas feitas, agente. Qualquer uma pode ser refeita quando você quiser.';
+    if (h.kind === 'dia') {
+      return h.daily.status === DailyStatus.InProgress
+        ? 'Sua aula ficou aberta, agente. Continue de onde parou, ou escolha outra: nenhuma fica trancada.'
+        : 'Escolha a aula que quiser, agente. Nenhuma fica trancada e a ordem é sua.';
+    }
+  }
   switch (h.kind) {
     case 'concluido':
       return DEFAULT_MAP_LINES.cursoConcluido;

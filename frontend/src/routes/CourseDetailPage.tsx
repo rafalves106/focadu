@@ -5,6 +5,7 @@ import { useApiResource } from '../api/useApiResource';
 import { DailyStatus, WeeklyProjectStatus, type CourseDetailDto, type WeeklyOverviewDto } from '../api/types';
 import { Centered } from '../components/Layout';
 import { ApiErrorScreen } from '../components/errors/ApiErrorScreen';
+import { LessonsTrail } from '../components/trail/LessonsTrail';
 import { SessionsTrail } from '../components/trail/SessionsTrail';
 import { RoomMarkBox, WeekPath, WeekSegments } from '../components/trail/WeekPath';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
@@ -13,7 +14,7 @@ import { Card } from '../components/ui/Card';
 import { FocadaLine } from '../components/ui/FocadaLine';
 import { PixelIcon } from '../components/ui/PixelIcon';
 import { buildFocadaMapLine, currentStop, isWeekClosurePending, pendingReinforcementOf, primaryDays, type CourseStop } from '../lib/focadaMapLines';
-import { isSessionsCourse } from '../lib/sessionCount';
+import { isLessonsCourse, isSessionsCourse } from '../lib/sessionCount';
 import { pendingReinforcements, studyDayCounts } from '../lib/sessionsTrail';
 import { hasFinishedADay } from '../lib/startScreen';
 import {
@@ -45,6 +46,8 @@ export function CourseDetailPage({ courseId }: { courseId: string }) {
   if (loading) return <Centered text="Carregando curso..." />;
   if (error) return <ApiErrorScreen error={error} onRetry={retry} />;
   if (!course) return null;
+  // Formato "aulas": lista de aulas soltas, sem dias, semanas nem cadeado.
+  if (isLessonsCourse(course)) return <LessonsTrail course={course} aside={<CourseShortcuts course={course} practiceOnly />} />;
   return <Trail course={course} />;
 }
 
