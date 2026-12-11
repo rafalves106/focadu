@@ -87,8 +87,15 @@ public class GetTodayUseCase
                 .FirstOrDefault(w => w.RequiresProjectToUnlock() || w.RequiresPublicationToUnlock());
             var lastDaily = openWeekly?.Dailies.Where(d => !d.IsReinforcement).MaxBy(d => d.DayNumber);
             if (lastDaily is not null)
+            {
+                var closingHeading = DailyHeading.Resolve(openWeekly!, lastDaily);
                 return DailyStateMapper.ToDto(lastDaily, DailyAccessMode.WeekPendingClosure)
-                    with { PendingReinforcementDailyId = DailySequencing.FindPendingReinforcement(allWeeklies, reinforcementOpenOn)?.Id };
+                    with
+                    {
+                        PendingReinforcementDailyId = DailySequencing.FindPendingReinforcement(allWeeklies, reinforcementOpenOn)?.Id,
+                        Title = closingHeading.Title, Targets = closingHeading.Targets, WeekNumber = openWeekly!.Number,
+                    };
+            }
 
             throw new NotFoundException("daily_hoje_nao_encontrada", "Nenhuma Daily pendente encontrada.");
         }
@@ -109,8 +116,13 @@ public class GetTodayUseCase
         if (pendingClosure is not null)
         {
             var lastOriginalDaily = pendingClosure.Dailies.Where(d => !d.IsReinforcement).MaxBy(d => d.DayNumber)!;
+            var closingHeading = DailyHeading.Resolve(pendingClosure, lastOriginalDaily);
             return DailyStateMapper.ToDto(lastOriginalDaily, DailyAccessMode.WeekPendingClosure)
-                with { PendingReinforcementDailyId = pendingReinforcementId };
+                with
+                {
+                    PendingReinforcementDailyId = pendingReinforcementId,
+                    Title = closingHeading.Title, Targets = closingHeading.Targets, WeekNumber = pendingClosure.Number,
+                };
         }
 
         var study = await _study.ResolveAsync(userId, allWeeklies, target, cancellationToken);
@@ -144,8 +156,12 @@ public class GetTodayUseCase
             accessMode = DailyAccessMode.NeedsProjectLanguage;
         }
 
+        var heading = DailyHeading.Resolve(weekly, target);
         var dto = DailyStateMapper.ToDto(target, accessMode) with
         {
+            Title = heading.Title,
+            Targets = heading.Targets,
+            WeekNumber = weekly.Number,
             PendingReinforcementDailyId = pendingReinforcementId,
             Session = SessionStudy.ToInfo(study, allWeeklies, today),
             IsLesson = study.Format == Focadu.Domain.Courses.StudyFormat.Lessons,

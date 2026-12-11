@@ -39,7 +39,13 @@ public record DailyStateDto(
     /// <summary>Fase 118: sessao so de sala (dia pratico): sala e etapa que ela cumpre. Nulo na sessao comum.</summary>
     DailyRoomStageDto? RoomStage = null,
     /// <summary>Curso de aulas soltas (StudyFormat.Lessons): o cliente mostra "Aula" no lugar de "Dia N" e nenhuma contagem do dia.</summary>
-    bool IsLesson = false);
+    bool IsLesson = false,
+    /// <summary>Fase 122: nome do dia (o do reforco e o do dia de origem). So o GET /api/today preenche; nulo se o dia nao tem titulo nem leitura.</summary>
+    string? Title = null,
+    /// <summary>Fase 122: alvos de aprendizagem do dia (os do dia de origem, no reforco). So o GET /api/today preenche; vazio em dia antigo.</summary>
+    IReadOnlyList<DailyTargetDto>? Targets = null,
+    /// <summary>Fase 122: numero da semana da Daily (o do dia de origem no reforco). So o GET /api/today preenche.</summary>
+    int? WeekNumber = null);
 
 /// <summary>Fase 118: a sala (slug) e o numero da etapa (1 a 4) de uma sessao so de sala; o estado da etapa vem de /api/rooms.</summary>
 public record DailyRoomStageDto(string Slug, int Number, Guid? RoomId = null, string? RoomTitle = null, int TaskCount = 0, int TasksDone = 0, bool Done = false);
