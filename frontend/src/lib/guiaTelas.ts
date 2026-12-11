@@ -319,7 +319,7 @@ export const SESSION_STEP_ITEMS: Record<ActivityType, GuideItem> = {
   [ActivityType.Video]: { title: 'Vídeo', text: 'Assista até o fim. Não tem nota: concluir já conta.' },
   [ActivityType.VoiceSummary]: {
     title: 'Conversa por voz',
-    text: 'Responda em voz alta à pergunta da Focada, com o limite de gravação das Configurações, ou escreva sua resposta em "Prefiro escrever" (colar não vale). Dá pra reler suas anotações antes de gravar, não durante. Depois vêm a resposta certa e os pontos a melhorar. Aprova com 80.',
+    text: 'Responda em voz alta à pergunta da Focada, com o limite de gravação das Configurações, ou escreva sua resposta em "Prefiro escrever" (colar não vale). Dá pra reler suas anotações antes de gravar, não durante. Quando a pergunta pede o comentário de um PR, o código do PR fica na tela o tempo todo. Depois vêm a resposta certa e os pontos a melhorar. Aprova com 80.',
   },
   [ActivityType.Quiz]: { title: 'Quiz', text: 'Uma opção certa. Errou? Eu explico o porquê.' },
   [ActivityType.Cloze]: { title: 'Lacuna', text: 'Complete a frase. No texto livre vale a palavra exata, sem diferença de maiúscula.' },

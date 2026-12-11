@@ -70,6 +70,36 @@ export function splitFences(text: string): MarkdownSegment[] {
   return segments;
 }
 
+/**
+ * Molde E (Termos do Estágio): a voz pede o comentário de um PR, então o código do PR fica na tela
+ * enquanto o aluno fala. Tira da leitura ligada só os blocos de código (sem diagrama), cada um com o
+ * "###" mais próximo acima dele (o nome do arquivo na revisão de PR). O título só aparece quando os
+ * blocos estão em mais de uma seção: num caso só, ele repetiria o rótulo "O código do PR".
+ */
+export function codeOfReading(bodyText: string): string {
+  const blocks: { heading: string | null; fence: string }[] = [];
+  let heading: string | null = null;
+  for (const segment of splitFences(bodyText)) {
+    if (segment.kind === 'prose') {
+      const headings = [...segment.text.matchAll(/^###\s+(.+?)\s*$/gm)];
+      if (headings.length > 0) heading = headings.at(-1)![1];
+    } else if (segment.lang !== 'diagrama') {
+      blocks.push({ heading, fence: '```' + segment.lang + '\n' + segment.text + '\n```' });
+    }
+  }
+  const withHeadings = new Set(blocks.map((b) => b.heading)).size > 1;
+  const parts: string[] = [];
+  let shown: string | null = null;
+  for (const block of blocks) {
+    if (withHeadings && block.heading && block.heading !== shown) {
+      parts.push(`### ${block.heading}`);
+      shown = block.heading;
+    }
+    parts.push(block.fence);
+  }
+  return parts.join('\n\n');
+}
+
 /** Remove o conteudo de dentro de blocos cercados - usado no calculo de tempo de leitura (ReadingActivity): a sintaxe do DSL de diagrama nao e prosa "lida". */
 export function stripFencedBlocks(text: string): string {
   return splitFences(text)
