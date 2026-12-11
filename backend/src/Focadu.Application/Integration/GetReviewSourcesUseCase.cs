@@ -75,6 +75,7 @@ public class GetReviewSourcesUseCase
             foreach (var daily in weekly.Dailies)
             {
                 var activities = daily.Activities.ToDictionary(a => a.Id);
+                var targetTexts = DailyHeading.Resolve(weekly, daily).Targets.GroupBy(t => t.Id).ToDictionary(g => g.Key, g => g.First().Text);
                 foreach (var r in daily.Responses.Where(r => r.Score < EvaluationPolicy.PassingScore))
                 {
                     if (!activities.TryGetValue(r.ActivityId, out var activity)) continue;
@@ -85,6 +86,7 @@ public class GetReviewSourcesUseCase
                     var serverFeedback = activity.Type is ActivityType.VoiceSummary or ActivityType.CodeStep;
                     result.Add(new ReviewWeakResponseDto(
                         daily.Id, daily.DayNumber, weekly.Number, daily.IsReinforcement, activity.Type, activity.OrderIndex, activity.Target,
+                        activity.Target is { } tid ? targetTexts.GetValueOrDefault(tid) : null,
                         r.Score, r.AttemptNumber, r.CreatedAt, serverFeedback ? r.AiFeedback : null,
                         isVoice ? r.ImprovementPoints : null, isVoice ? r.CorrectAnswer : null,
                         daily.CompletedAt is { } done && r.CreatedAt > done,

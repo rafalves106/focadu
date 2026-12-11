@@ -1054,6 +1054,13 @@ integration.MapGet("/courses/{courseId}/review-sources", async (
     .RequireIntegrationScopes(IntegrationScopes.Notes, IntegrationScopes.Progress)
     .WithName("IntegrationGetReviewSources");
 
+// Fase 124: progresso do curso num intervalo de datas locais (digest semanal). Lista branca, sem conteudo nem respostas.
+integration.MapGet("/courses/{courseId}/progress", async (
+        ClaimsPrincipal principal, string courseId, DateOnly? from, DateOnly? to, GetProgressUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), from, to, ct)))
+    .RequireIntegrationScope(IntegrationScopes.Progress)
+    .WithName("IntegrationGetProgress");
+
 // --- Cursos --------------------------------------------------------------------------------
 
 api.MapGet("/courses", async (ClaimsPrincipal principal, ListCoursesUseCase useCase, CancellationToken ct) =>

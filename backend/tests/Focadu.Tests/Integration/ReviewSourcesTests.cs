@@ -15,6 +15,7 @@ public class ReviewSourcesTests
         var template = weekly.Template.AddDailyTemplate(1);
         var quiz = template.AddActivity(ActivityType.Quiz, 0, AnswerMode.MultipleChoice);
         quiz.SetTarget("t1");
+        template.SetCurationInfo("v1", "h", [new Focadu.Domain.Dailies.LearningTarget("t1", "alvo um"), new Focadu.Domain.Dailies.LearningTarget("t2", "alvo dois")]);
         var daily = weekly.AddDaily(template, DailyFixtures.Today);
         daily.Start();
         daily.SubmitActivityResponse(quiz.Id, 0, transcript: "texto do aluno");
@@ -25,6 +26,7 @@ public class ReviewSourcesTests
         var weak = Assert.Single(result);
         Assert.Equal(0, weak.Score);
         Assert.Equal("t1", weak.Target);
+        Assert.Equal("alvo um", weak.TargetText);
         Assert.True(weak.PassedLater);
         Assert.Null(weak.CorrectAnswer);
         Assert.Null(weak.ImprovementPoints);
