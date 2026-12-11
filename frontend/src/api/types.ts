@@ -858,6 +858,28 @@ export interface SquadCheerResultDto {
   cheeredByMe: boolean;
 }
 
+/** Fase 121: token pessoal de integracao (agente externo, so leitura). Nunca traz o segredo, so o prefixo. */
+export type IntegrationScope = 'ler:today' | 'ler:progresso' | 'ler:notas' | 'ler:gamificacao';
+export type IntegrationTokenStatus = 'ativo' | 'expirado' | 'revogado';
+
+export interface IntegrationTokenDto {
+  id: string;
+  name: string;
+  tokenPrefix: string;
+  scopes: IntegrationScope[];
+  createdAtUtc: string;
+  expiresAtUtc: string;
+  lastUsedAtUtc: string | null;
+  revokedAtUtc: string | null;
+  status: IntegrationTokenStatus;
+}
+
+/** O `secret` so existe nesta resposta: depois dela nenhuma rota devolve o token inteiro. */
+export interface CreatedIntegrationTokenDto {
+  token: IntegrationTokenDto;
+  secret: string;
+}
+
 /** Fase 72: status de um dia no cartao "Últimos 14 dias" do Perfil. */
 export type StudyDayStatus = 'studied' | 'rest' | 'paused' | 'missed' | 'today' | 'before';
 

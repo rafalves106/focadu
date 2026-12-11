@@ -41,6 +41,9 @@ import {
   type SquadHqDto,
   type SquadCheerResultDto,
   type StudyCalendarDto,
+  type IntegrationTokenDto,
+  type IntegrationScope,
+  type CreatedIntegrationTokenDto,
   type StudyAssistantAnswerDto,
   type TutorProfileDto,
   type TutorReplyDto,
@@ -330,6 +333,11 @@ export const api = {
     request<SquadCheerResultDto>('/api/squads/me/cheers', { method: 'POST', body: JSON.stringify({ activityKey }) }),
   // Perfil (Fase 72): ultimos 14 dias de estudo + ultima sessao.
   getStudyCalendar: () => request<StudyCalendarDto>('/api/users/me/study-calendar'),
+  // Fase 121: token de integracao (so com a sessao; o segredo sai uma unica vez, na criacao).
+  listIntegrationTokens: () => request<IntegrationTokenDto[]>('/api/users/me/integration-tokens'),
+  createIntegrationToken: (name: string, scopes: IntegrationScope[], expiresInDays: number) =>
+    request<CreatedIntegrationTokenDto>('/api/users/me/integration-tokens', { method: 'POST', body: JSON.stringify({ name, scopes, expiresInDays }) }),
+  revokeIntegrationToken: (id: string) => request<void>(`/api/users/me/integration-tokens/${id}`, { method: 'DELETE' }),
   // Configuracoes (Fase 72): esconder as proprias notas no feed do squad. Devolve o usuario atualizado.
   updateSquadFeedPrivacy: (hideScores: boolean) =>
     request<UserDto>('/api/users/me/squad-feed-privacy', { method: 'PUT', body: JSON.stringify({ hideScores }) }),

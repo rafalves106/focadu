@@ -14,6 +14,8 @@ import { ScrollArea } from '../components/ScrollArea';
 import { PixelModal } from '../components/PixelModal';
 import { ApiErrorScreen } from '../components/errors/ApiErrorScreen';
 import { AgentStage, type CourseLine } from '../components/profile/AgentStage';
+import { IntegrationsPanel } from '../components/profile/IntegrationsPanel';
+import { ProfileTabs } from '../components/profile/ProfileTabs';
 import { DossierCard, ProfileStats, SquadShortcut, StudyCalendarCard, TrophyShelf } from '../components/profile/ProfileCards';
 import { CustomizationTab } from '../components/profile/CustomizationTab';
 import { ConquestsTab } from '../components/profile/ConquestsTab';
@@ -63,6 +65,12 @@ function overlayFromParams(params: URLSearchParams): Overlay {
  * foi pro QG. A partir de `lg`, sem rolagem externa (a coluna direita rola por dentro).
  */
 export function ProfilePage() {
+  const [searchParams] = useSearchParams();
+  // Fase 121: a aba Integrações e outra tela inteira (casca do redesign); o Perfil de sempre fica na aba "Você".
+  return searchParams.get('aba') === 'integracoes' ? <IntegrationsPanel /> : <YouTab />;
+}
+
+function YouTab() {
   const { user } = useAuth();
   const settings = useSettings();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -121,6 +129,10 @@ export function ProfilePage() {
           <h1 className="font-pixel-label text-[9px] text-muted">Perfil do agente</h1>
         </div>
       </header>
+
+      <div className="lg:shrink-0">
+        <ProfileTabs current="voce" />
+      </div>
 
       <div className="flex flex-col gap-6 lg:min-h-0 lg:flex-1 lg:flex-row lg:gap-6 xl:gap-8">
         <AgentStage
