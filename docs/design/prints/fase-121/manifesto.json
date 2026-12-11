@@ -1,0 +1,146 @@
+[
+  {
+    "tamanho": "desktop",
+    "arquivo": "01-perfil-aba-voce.png",
+    "estado": "/perfil, aba Voce com as abas novas",
+    "extra": ""
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "02-integracoes-lista.png",
+    "estado": "lista com 2 ativos, 1 revogado e 1 expirado",
+    "extra": ""
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "03-modal-revogar.png",
+    "estado": "modal Revogar token (Muse no celular)",
+    "extra": ""
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "04-modal-criar.png",
+    "estado": "modal Criar token vazio",
+    "extra": ""
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "05-modal-criar-erros.png",
+    "estado": "Criar token clicado com nome vazio e nenhum escopo",
+    "extra": ""
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "06-modal-segredo.png",
+    "estado": "segredo recem-criado, antes de marcar Guardei",
+    "extra": "segredo real de teste visivel (usuario descartavel, apagado no fim)"
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "-",
+    "estado": "verificacao do segredo travado",
+    "extra": "Esc nao fecha: true; clique fora nao fecha: true; Concluir desabilitado: true"
+  },
+  {
+    "tamanho": "desktop",
+    "arquivo": "07-integracoes-vazio.png",
+    "estado": "usuario sem tokens, estado vazio",
+    "extra": ""
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "01-perfil-aba-voce.png",
+    "estado": "/perfil, aba Voce com as abas novas",
+    "extra": ""
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "02-integracoes-lista.png",
+    "estado": "lista com 2 ativos, 1 revogado e 1 expirado",
+    "extra": ""
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "03-modal-revogar.png",
+    "estado": "modal Revogar token (Muse no celular)",
+    "extra": ""
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "04-modal-criar.png",
+    "estado": "modal Criar token vazio",
+    "extra": ""
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "05-modal-criar-erros.png",
+    "estado": "Criar token clicado com nome vazio e nenhum escopo",
+    "extra": ""
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "06-modal-segredo.png",
+    "estado": "segredo recem-criado, antes de marcar Guardei",
+    "extra": "segredo real de teste visivel (usuario descartavel, apagado no fim)"
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "-",
+    "estado": "verificacao do segredo travado",
+    "extra": "Esc nao fecha: true; clique fora nao fecha: true; Concluir desabilitado: true"
+  },
+  {
+    "tamanho": "notebook",
+    "arquivo": "07-integracoes-vazio.png",
+    "estado": "usuario sem tokens, estado vazio",
+    "extra": ""
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "01-perfil-aba-voce.png",
+    "estado": "/perfil, aba Voce com as abas novas",
+    "extra": " [pagina rola na vertical]"
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "02-integracoes-lista.png",
+    "estado": "lista com 2 ativos, 1 revogado e 1 expirado",
+    "extra": ""
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "03-modal-revogar.png",
+    "estado": "modal Revogar token (Muse no celular)",
+    "extra": ""
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "04-modal-criar.png",
+    "estado": "modal Criar token vazio",
+    "extra": ""
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "05-modal-criar-erros.png",
+    "estado": "Criar token clicado com nome vazio e nenhum escopo",
+    "extra": ""
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "06-modal-segredo.png",
+    "estado": "segredo recem-criado, antes de marcar Guardei",
+    "extra": "segredo real de teste visivel (usuario descartavel, apagado no fim)"
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "-",
+    "estado": "verificacao do segredo travado",
+    "extra": "Esc nao fecha: true; clique fora nao fecha: true; Concluir desabilitado: true"
+  },
+  {
+    "tamanho": "celular",
+    "arquivo": "07-integracoes-vazio.png",
+    "estado": "usuario sem tokens, estado vazio",
+    "extra": ""
+  }
+]
