@@ -86,6 +86,8 @@ public class StudyContextResolver
         var enrollmentId = enrollmentWeeklies.First(w => w.Dailies.Any(d => d.Id == target.Id)).EnrollmentId;
         var enrollment = (await _enrollments.GetByUserIdAsync(userId, cancellationToken)).FirstOrDefault(e => e.Id == enrollmentId);
         var course = enrollment is null ? null : await _courses.GetByIdAsync(enrollment.CourseId, cancellationToken);
+        if (course?.StudyFormat == StudyFormat.Lessons)
+            return StudyContext.Lessons;
         if (course is null || course.StudyFormat != StudyFormat.Sessions)
             return StudyContext.Daily;
 

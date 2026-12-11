@@ -27,13 +27,21 @@ internal static class IntegrationTokenGenerator
     public static string Hash(string token) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 
-    /// <summary>Extrai o prefixo publico de um token bem formado; null se o formato nao e o do token de integracao.</summary>
+    /// <summary>
+    /// Extrai o prefixo publico de um token bem formado; null se o formato nao e o do token de integracao. O segredo e base64url
+    /// e pode conter "_", entao o corte e posicional (marcador + 8 hex + "_" + resto), nunca por Split("_").
+    /// </summary>
     public static string? ExtractPrefix(string? token)
     {
+        const int idLength = IdBytes * 2;
+        const int minSecretLength = 40;
         if (string.IsNullOrEmpty(token) || !token.StartsWith(Marker, StringComparison.Ordinal)) return null;
-        var parts = token.Split('_');
-        if (parts.Length != 3 || parts[1].Length != IdBytes * 2 || parts[2].Length < 40) return null;
-        return $"{Marker}{parts[1]}";
+        if (token.Length < Marker.Length + idLength + 1 + minSecretLength) return null;
+        if (token[Marker.Length + idLength] != '_') return null;
+        var id = token.AsSpan(Marker.Length, idLength);
+        foreach (var c in id)
+            if (!char.IsAsciiHexDigitLower(c)) return null;
+        return token[..(Marker.Length + idLength)];
     }
 
     public static bool Matches(string token, string expectedHash) =>

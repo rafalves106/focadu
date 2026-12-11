@@ -3,7 +3,8 @@ import { useAuth } from '../../contexts/useAuth';
 import type { CourseDetailDto } from '../../api/types';
 import { courseWhereabouts, isCourseFinished } from '../../lib/startScreen';
 import { SegmentedBar } from '../SegmentedBar';
-import { isSessionsCourse } from '../../lib/sessionCount';
+import { isLessonsCourse, isSessionsCourse } from '../../lib/sessionCount';
+import { courseDayCount, courseDoneDayCount } from '../../lib/weekPath';
 import crownIcon from '../../assets/pixel/coroa.png';
 
 /**
@@ -50,7 +51,9 @@ function Slot({ course, selected, onSelect }: { course: CourseDetailDto; selecte
   const finished = isCourseFinished(course);
   const where = finished ? null : courseWhereabouts(course);
   const pct = course.progress.completionPercentage;
-  const sub = finished
+  const sub = isLessonsCourse(course)
+    ? `${courseDoneDayCount(course)} de ${courseDayCount(course)} aulas feitas`
+    : finished
     ? 'Concluído'
     : where
       ? `Semana ${where.week.number}${where.dayNumber !== null ? ` · ${isSessionsCourse(course) ? 'Sessão' : 'Dia'} ${where.dayNumber}` : ' · Castelo'}`

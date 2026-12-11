@@ -17,6 +17,8 @@ public sealed record StudyContext(StudyFormat Format, int SessionsPerDay, Pendin
 {
     public static readonly StudyContext Daily = new(StudyFormat.Daily, 1, null);
 
+    public static readonly StudyContext Lessons = new(StudyFormat.Lessons, int.MaxValue, null);
+
     public static StudyContext ForSessions(int sessionsPerDay, PendingSessionRoom? pendingRoom) =>
         new(StudyFormat.Sessions, sessionsPerDay, pendingRoom);
 }

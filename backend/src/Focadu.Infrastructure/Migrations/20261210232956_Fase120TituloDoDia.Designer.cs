@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Focadu.Infrastructure.Migrations
 {
     [DbContext(typeof(FocaduDbContext))]
-    [Migration("20261211014353_Fase121TokenDeIntegracao")]
-    partial class Fase121TokenDeIntegracao
+    [Migration("20261210232956_Fase120TituloDoDia")]
+    partial class Fase120TituloDoDia
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -789,6 +789,10 @@ namespace Focadu.Infrastructure.Migrations
 
                     b.Property<string>("TargetsJson")
                         .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
 
                     b.Property<Guid?>("WeeklyTemplateId")
                         .HasColumnType("uuid");
@@ -1609,63 +1613,6 @@ namespace Focadu.Infrastructure.Migrations
                     b.HasIndex("UserId", "CreatedAt");
 
                     b.ToTable("EmailVerificationCodes", (string)null);
-                });
-
-            modelBuilder.Entity("Focadu.Domain.Users.IntegrationToken", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("CreatedFromIp")
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<DateTime>("ExpiresAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("LastUsedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("LastUsedFromIp")
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(60)
-                        .HasColumnType("character varying(60)");
-
-                    b.Property<DateTime?>("RevokedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.PrimitiveCollection<string[]>("Scopes")
-                        .IsRequired()
-                        .HasColumnType("text[]");
-
-                    b.Property<string>("TokenHash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<string>("TokenPrefix")
-                        .IsRequired()
-                        .HasMaxLength(16)
-                        .HasColumnType("character varying(16)");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TokenPrefix")
-                        .IsUnique();
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("IntegrationTokens", (string)null);
                 });
 
             modelBuilder.Entity("Focadu.Domain.Users.PasswordResetToken", b =>

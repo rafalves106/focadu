@@ -42,6 +42,7 @@ public class GetDailyStateUseCase
         return DailyStateMapper.ToDto(daily, accessMode) with
         {
             Session = SessionStudy.ToInfo(study, allWeeklies, today),
+            IsLesson = study.Format == Focadu.Domain.Courses.StudyFormat.Lessons,
             RoomStage = await _study.RoomStageAsync(userId, weekly, daily, cancellationToken),
         };
     }

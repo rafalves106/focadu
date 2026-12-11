@@ -8,6 +8,7 @@ import { ApiErrorScreen } from '../components/errors/ApiErrorScreen';
 import { StreakLostModal } from '../components/gamification/StreakLostModal';
 import { CoursesCard } from '../components/start/CoursesCard';
 import { HighlightCard } from '../components/start/HighlightCard';
+import { LessonsCard } from '../components/start/LessonsCard';
 import { WeekPathCard } from '../components/start/WeekPathCard';
 import { YouCard } from '../components/start/YouCard';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
@@ -116,7 +117,7 @@ export function StartDashboard() {
 
       <div className="flex min-w-0 flex-col gap-4 md:gap-6 lg:flex-1">
         <h1 className="sr-only">Início: {selectedCourse.name}</h1>
-        <Breadcrumb parts={[selectedCourse.name, week && `Semana ${week.number}`, dayCrumb]} />
+        <Breadcrumb parts={state?.lessons ? [selectedCourse.name] : [selectedCourse.name, week && `Semana ${week.number}`, dayCrumb]} />
         {selected.error && !current ? (
           <ApiErrorScreen error={selected.error} onRetry={selected.retry} />
         ) : !state ? (
@@ -124,13 +125,17 @@ export function StartDashboard() {
         ) : (
           <>
             <HighlightCard course={selectedCourse} state={state} streak={gamification.currentStreak} studied={studied} />
-            {week && <WeekPathCard
+            {state.lessons ? (
+              <LessonsCard course={selectedCourse} />
+            ) : (
+              week && <WeekPathCard
                 week={week}
                 courseId={selectedCourse.id}
                 state={state}
                 doneToday={courseDoneToday(selectedCourse)}
                 sessionsOptions={sessionsPathOptions(selectedCourse)}
-              />}
+              />
+            )}
           </>
         )}
       </div>
@@ -143,7 +148,7 @@ export function StartDashboard() {
               gamification={gamification}
               todayDone={studied}
               weekDone={weekDays.filter((d) => d.status === DailyStatus.Completed).length}
-              weekTotal={weekDays.length}
+              weekTotal={state.lessons ? 0 : weekDays.length}
             />
           </div>
         )}

@@ -46,7 +46,11 @@ public static class CuratedDayImporter
     /// </summary>
     public static string ComputeHash(string json)
     {
-        var normalized = json.Replace("\r\n", "\n").TrimEnd();
+        // Fase 120: "titulo" e so o nome do dia na lista de aulas - nao conta no hash, pra nomear um dia que ja tem respostas
+        // de alunos nao pedir --confirmar (o arquivo sem a linha "titulo" tem o mesmo hash de antes).
+        var normalized = global::System.Text.RegularExpressions.Regex.Replace(
+            json.Replace("\r\n", "\n").TrimEnd(), "^[ \\t]*\"titulo\"[ \\t]*:[ \\t]*\"(?:[^\"\\\\]|\\\\.)*\"[ \\t]*,?[ \\t]*\n", "",
+            global::System.Text.RegularExpressions.RegexOptions.Multiline);
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalized))).ToLowerInvariant();
     }
 
@@ -70,6 +74,9 @@ public static class CuratedDayImporter
     /// <summary>Le so o cabecalho do dia (numero e molde), sem aplicar nada.</summary>
     /// <summary>Fase 111: "salaDaSessao" do dia-N.json (molde D), ou nulo.</summary>
     public static string? PeekSessionRoom(string json) => Parse(json).SalaDaSessao;
+
+    /// <summary>Fase 120: "titulo" do dia-N.json (nome na lista de aulas), ou nulo.</summary>
+    public static string? PeekTitle(string json) => Parse(json).Titulo;
 
     /// <summary>
     /// Fase 118: "salaEtapa" do dia-N.json (sessao so de sala), ou nulo. Recusa a combinacao invalida: sessao de etapa nao tem
@@ -134,6 +141,7 @@ public static class CuratedDayImporter
         dailyTemplate.SetBridgeMark(day.Ponte);
         dailyTemplate.SetBridgeFormat(day.FormatoPonte);
         dailyTemplate.SetSessionRoom(day.SalaDaSessao);
+        dailyTemplate.SetTitle(day.Titulo);
         dailyTemplate.SetRoomStage(day.SalaEtapa?.Sala, day.SalaEtapa?.Etapa);
 
         var declaredTargets = day.Targets?.Select(x => x.Id).ToHashSet();
@@ -386,7 +394,9 @@ public static class CuratedDayImporter
         /// <summary>Fase 113: "intercalada" = ponte intercalada com editor fixo (secret/processo/molde/ponte.md).</summary>
         string? FormatoPonte = null,
         /// <summary>Fase 118: sessao so de sala (dia pratico). Sem atividades; conclui com as tarefas da etapa.</summary>
-        RoomStageJson? SalaEtapa = null);
+        RoomStageJson? SalaEtapa = null,
+        /// <summary>Fase 120: nome do dia na lista de aulas (fora do hash).</summary>
+        string? Titulo = null);
 
     private record RoomStageJson(string Sala, int Etapa);
 

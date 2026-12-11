@@ -13,6 +13,11 @@ export function isSessionsCourse(course: Pick<CourseDetailDto, 'studyFormat'> | 
   return course?.studyFormat === StudyFormat.Sessions;
 }
 
+/** Curso de aulas soltas ("formato": "aulas"): sem dias, semanas, ordem nem cota. Ausente em resposta antiga = Daily. */
+export function isLessonsCourse(course: Pick<CourseDetailDto, 'studyFormat'> | null | undefined): boolean {
+  return course?.studyFormat === StudyFormat.Lessons;
+}
+
 /**
  * Fase 112 (decisão do dono, 17/11/2026): no curso em sessões a unidade é a sessão, "Sessão 3" e "S3", porque num
  * mesmo dia cabem até N delas; no curso Daily segue "Dia 3" e "D3". O número é o mesmo `dayNumber`.

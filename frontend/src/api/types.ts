@@ -40,7 +40,7 @@ export type DailyStatus = (typeof DailyStatus)[keyof typeof DailyStatus];
 export const CourseStatus = { Draft: 0, Active: 1, Archived: 2 } as const;
 
 /** Fase 111: Daily = 1 por dia (padrao); Sessions = ate `sessionsPerDay` sessoes por dia, com a sala entre elas (molde D). */
-export const StudyFormat = { Daily: 0, Sessions: 1 } as const;
+export const StudyFormat = { Daily: 0, Sessions: 1, Lessons: 2 } as const;
 export type StudyFormat = (typeof StudyFormat)[keyof typeof StudyFormat];
 export type CourseStatus = (typeof CourseStatus)[keyof typeof CourseStatus];
 export type CuratedContentType = 0 | 1 | 2; // Reading, Video, File (Fase 79: arquivo pra baixar, ex. ponte.pcap)
@@ -366,6 +366,8 @@ export interface DailyStateDto {
   lab?: LabConfigDto | null;
   /** Fase 111: curso em sessoes - concluidas hoje, limite do curso e a sala da sessao anterior que falta. Nulo em curso Daily. */
   session?: SessionInfoDto | null;
+  /** Curso de aulas soltas (StudyFormat.Lessons): "Aula" no lugar de "Dia N", sem contagem do dia. */
+  isLesson?: boolean;
   /** Fase 113: 'intercalada' = ponte intercalada com editor fixo (molde Foco dividido); nulo nos outros dias. */
   bridgeFormat?: 'intercalada' | null;
   /** Fase 113: saida do script pronto, a previa do terminal na Abertura. */

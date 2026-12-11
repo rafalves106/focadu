@@ -9,4 +9,6 @@ public enum StudyFormat
 {
     Daily,
     Sessions,
+    /// <summary>Curso de aulas soltas (ex.: Termos do Estagio): sem ordem, sem cota por dia e sem exigir terminar uma pra abrir outra. Vem do curso.json ("formato": "aulas").</summary>
+    Lessons,
 }

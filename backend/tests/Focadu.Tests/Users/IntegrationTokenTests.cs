@@ -111,6 +111,25 @@ public class IntegrationTokenGeneratorTests
         Assert.False(IntegrationTokenGenerator.Matches(altered, hash));
     }
 
+    [Fact]
+    public void ExtractPrefix_AcceptsSecretsThatContainUnderscoresAndDashes()
+    {
+        // base64url usa "_" e "-": metade dos tokens reais tem "_" no segredo.
+        var token = "fcd_0a1b2c3d_" + "ab_cd-ef_gh-ij_kl-mn_op-qr_st-uv_wx-yz_AB-CD";
+
+        Assert.Equal("fcd_0a1b2c3d", IntegrationTokenGenerator.ExtractPrefix(token));
+    }
+
+    [Fact]
+    public void Generate_EveryTokenIsRecognizedByItsOwnPrefix()
+    {
+        for (var i = 0; i < 500; i++)
+        {
+            var (token, prefix) = IntegrationTokenGenerator.Generate();
+            Assert.Equal(prefix, IntegrationTokenGenerator.ExtractPrefix(token));
+        }
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]

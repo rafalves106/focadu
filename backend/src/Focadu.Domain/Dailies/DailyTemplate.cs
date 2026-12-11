@@ -51,6 +51,14 @@ public class DailyTemplate : Entity
     /// </summary>
     public string? SessionRoomSlug { get; private set; }
 
+    /// <summary>
+    /// Fase 120: nome do dia (dia-N.json "titulo"), mostrado na lista de aulas do curso em <see cref="Courses.StudyFormat.Lessons"/>.
+    /// Nulo = o titulo vem do material de leitura do dia (regra antiga).
+    /// </summary>
+    public string? Title { get; private set; }
+
+    public void SetTitle(string? title) => Title = string.IsNullOrWhiteSpace(title) ? null : title.Trim();
+
     public void SetSessionRoom(string? slug) => SessionRoomSlug = string.IsNullOrWhiteSpace(slug) ? null : slug.Trim();
 
     /// <summary>
