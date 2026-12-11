@@ -8,6 +8,7 @@ using Focadu.Api.ErrorHandling;
 using Focadu.Application;
 using Focadu.Application.Achievements;
 using Focadu.Application.Assistant;
+using Focadu.Application.Integration;
 using Focadu.Application.Content;
 using Focadu.Application.Courses;
 using Focadu.Application.Dailies;
@@ -1034,6 +1035,24 @@ integration.MapGet("/courses/{courseId}/notes", async (
         Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), from, to, q, tag, dailyId, ct)))
     .RequireIntegrationScope(IntegrationScopes.Notes)
     .WithName("IntegrationListNotes");
+
+// Fase 123: fontes da revisao espacada (notas, erros, termos novos, revisoes do caderninho). Exige os dois escopos.
+integration.MapGet("/courses/{courseId}/review-sources", async (
+        ClaimsPrincipal principal, string courseId, string? since, GetReviewSourcesUseCase useCase, CancellationToken ct) =>
+    {
+        // Sem fuso na string conta como UTC (nunca o fuso do servidor, que e America/Sao_Paulo).
+        DateTime? sinceUtc = null;
+        if (!string.IsNullOrWhiteSpace(since))
+        {
+            if (!DateTime.TryParse(since, System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var parsed))
+                throw new Focadu.Application.Exceptions.ValidationException("since_invalido", "since precisa ser uma data ISO 8601 (ex.: 2026-12-10T00:00:00Z).");
+            sinceUtc = parsed;
+        }
+        return Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), sinceUtc, ct));
+    })
+    .RequireIntegrationScopes(IntegrationScopes.Notes, IntegrationScopes.Progress)
+    .WithName("IntegrationGetReviewSources");
 
 // --- Cursos --------------------------------------------------------------------------------
 

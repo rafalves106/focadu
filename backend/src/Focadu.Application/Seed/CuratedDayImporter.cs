@@ -75,6 +75,9 @@ public static class CuratedDayImporter
     /// <summary>Fase 111: "salaDaSessao" do dia-N.json (molde D), ou nulo.</summary>
     public static string? PeekSessionRoom(string json) => Parse(json).SalaDaSessao;
 
+    /// <summary>Fase 123: "newTerms" do dia-N.json (vazio se ausente).</summary>
+    public static IReadOnlyList<string> PeekNewTerms(string json) => Parse(json).NewTerms ?? [];
+
     /// <summary>Fase 120: "titulo" do dia-N.json (nome na lista de aulas), ou nulo.</summary>
     public static string? PeekTitle(string json) => Parse(json).Titulo;
 
@@ -142,6 +145,7 @@ public static class CuratedDayImporter
         dailyTemplate.SetBridgeFormat(day.FormatoPonte);
         dailyTemplate.SetSessionRoom(day.SalaDaSessao);
         dailyTemplate.SetTitle(day.Titulo);
+        dailyTemplate.SetNewTerms(day.NewTerms);
         dailyTemplate.SetRoomStage(day.SalaEtapa?.Sala, day.SalaEtapa?.Etapa);
 
         var declaredTargets = day.Targets?.Select(x => x.Id).ToHashSet();
@@ -396,7 +400,9 @@ public static class CuratedDayImporter
         /// <summary>Fase 118: sessao so de sala (dia pratico). Sem atividades; conclui com as tarefas da etapa.</summary>
         RoomStageJson? SalaEtapa = null,
         /// <summary>Fase 120: nome do dia na lista de aulas (fora do hash).</summary>
-        string? Titulo = null);
+        string? Titulo = null,
+        /// <summary>Fase 123: termos tecnicos novos do dia.</summary>
+        List<string>? NewTerms = null);
 
     private record RoomStageJson(string Sala, int Etapa);
 

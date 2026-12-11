@@ -177,6 +177,10 @@ public class ImportCuratedDaysUseCase
                                 var before = template.Title;
                                 template.SetTitle(CuratedDayImporter.PeekTitle(json));
                                 titleChanged |= template.Title != before;
+                                // Fase 123: dia ja importado antes da fase ganha os termos sem reimportar (nao mexe em respostas).
+                                var termsBefore = template.NewTermsJson;
+                                template.SetNewTerms(CuratedDayImporter.PeekNewTerms(json));
+                                titleChanged |= template.NewTermsJson != termsBefore;
                             }
                             if (weeklyTemplate is not null && template is not null)
                                 unchanged.Add(new CreatedDay(weeklyTemplate, template));

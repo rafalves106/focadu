@@ -41,6 +41,13 @@ public static class IntegrationAuth
     public static TBuilder RequireIntegrationScope<TBuilder>(this TBuilder builder, string scope) where TBuilder : IEndpointConventionBuilder =>
         builder.RequireAuthorization(PolicyFor(scope));
 
+    /// <summary>Exige TODOS os escopos listados (rota que cruza dados de dois escopos, ex.: fontes de revisao). Falta um: 403.</summary>
+    public static TBuilder RequireIntegrationScopes<TBuilder>(this TBuilder builder, params string[] scopes) where TBuilder : IEndpointConventionBuilder
+    {
+        foreach (var scope in scopes) builder.RequireAuthorization(PolicyFor(scope));
+        return builder;
+    }
+
     private sealed class IntegrationTokenHandler : AuthenticationHandler<AuthenticationSchemeOptions>
     {
         private readonly IntegrationTokenAuthenticator _authenticator;
