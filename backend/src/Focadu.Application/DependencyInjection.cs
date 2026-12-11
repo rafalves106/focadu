@@ -25,6 +25,10 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddFocaduApplication(this IServiceCollection services)
     {
+        // Fase 121, token de integracao (agente externo, so leitura).
+        services.AddScoped<IntegrationTokenManagementUseCase>();
+        services.AddScoped<IntegrationTokenAuthenticator>();
+
         // Fase 94, Painel de gestao.
         services.AddScoped<UserRoleAdminUseCase>();
         services.AddScoped<AdminAccessGuard>();

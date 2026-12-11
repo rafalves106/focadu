@@ -57,6 +57,9 @@ public class FocaduDbContext : DbContext
     // Redefinicao de senha (Fase 41).
     public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
 
+    // Fase 121: token pessoal de integracao (agente externo, so leitura).
+    public DbSet<IntegrationToken> IntegrationTokens => Set<IntegrationToken>();
+
     // Cadastro so com convite e confirmacao de e-mail (Fase 93).
     public DbSet<SignupInvite> SignupInvites => Set<SignupInvite>();
     public DbSet<Cohort> Cohorts => Set<Cohort>();
