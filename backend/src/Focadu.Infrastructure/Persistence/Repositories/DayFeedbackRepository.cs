@@ -27,4 +27,14 @@ public class DayFeedbackRepository : IDayFeedbackRepository
                where m.CourseId == courseId
                select new DayFeedbackRow(w.Number, d.DayNumber, f.Clarity, f.StuckActivityType))
             .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<DayFeedbackEntry>> ListEntriesByCourseAsync(Guid courseId, DateTime fromUtc, DateTime toUtc, CancellationToken cancellationToken = default) =>
+        await (from f in _context.DayFeedbacks
+               join d in _context.DailyTemplates on f.DailyTemplateId equals d.Id
+               join w in _context.WeeklyTemplates on d.WeeklyTemplateId equals w.Id
+               join m in _context.Monthlies on w.MonthlyId equals m.Id
+               where m.CourseId == courseId && f.UpdatedAt >= fromUtc && f.UpdatedAt < toUtc
+               orderby w.Number, d.DayNumber, f.UpdatedAt
+               select new DayFeedbackEntry(w.Number, d.DayNumber, d.Title, f.Clarity, f.StuckActivityType, f.Comment, f.UpdatedAt))
+            .ToListAsync(cancellationToken);
 }

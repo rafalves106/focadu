@@ -11,7 +11,7 @@ Branch `fase-124-progress`. Descreve o código real, não a spec.
 
 - `courseId, courseName, studyFormat` (número: 0 Daily, demais como o enum), `sessionsPerDay, from, to`.
 - `weeks[]`, só semanas com Daily concluída em `[from, to]` (data local da conclusão) ou a **semana corrente** (a da próxima Daily por progresso, `DailySequencing.FindNext`; curso todo concluído: a última): `weekNumber, title, isCurrent, project?, dailies[]`.
-- `project?`: nulo se a semana não tem projeto; senão `status` (`Pending|Submitted|Evaluated`), `evaluatedAtUtc?` e `score?`, ambos só quando avaliado. Sem repositório, entrega, feedback nem README. **Desvio da proposta:** o campo é `evaluatedAtUtc`, não `deliveredAtUtc`: o projeto não guarda a data de envio (só `EvaluatedAt`, e nulo nos avaliados antes da Fase 69).
+- `project?`: nulo se a semana não tem projeto; senão `status` (número, como os demais enums da Api: 0 `Pending`, 1 `Submitted`, 2 `Evaluated`), `evaluatedAtUtc?` e `score?`, ambos só quando avaliado. Sem repositório, entrega, feedback nem README. **Desvio da proposta:** o campo é `evaluatedAtUtc`, não `deliveredAtUtc`: o projeto não guarda a data de envio (só `EvaluatedAt`, e nulo nos avaliados antes da Fase 69).
 - `dailies[]`: `dailyId, dayNumber, title?, isReinforcement, status, date, completedAtUtc?, score?, penaltyPoints, totalActivities, completedActivities, targets[]`. `targets` só em dia `InProgress` ou `Completed`; `score` e `completedAtUtc` só em dia `Completed` (reforço: `score` nulo); `title` segue a regra do mapa do app.
 
 ## `review-sources`: `targetText`
@@ -32,6 +32,10 @@ Conteúdo curado, enunciado, opções, atividades, respostas, repositório e ent
 
 Testes `ProgressTests` e `ReviewSourcesTests`. Ao vivo (Postgres local, usuário descartável em Linux): estrutura, filtro de semanas, intervalo inválido e longo, 403 sem `ler:progresso`, 401 sem token, `targetText` na 2A.
 
+## Verificado depois (Fase 125, 11/12/2026)
+
+Projeto semanal `Submitted` e `Evaluated` (linha inserida por SQL no Postgres local): `status` 1 e 2, `evaluatedAtUtc` e `score` só quando avaliado, URL e feedback do projeto não vazam. Curso em formato sessões (flag trocada por SQL): `studyFormat` 1 e `sessionsPerDay` 3, `review-sources` e `today` respondem 200.
+
 ## Não verificado
 
-Projeto semanal com dado real (`Submitted`, `Evaluated`), curso em sessões, reforço e semana de fim de curso ao vivo (só teste unitário).
+Dia de reforço e semana de fim de curso ao vivo (só teste unitário); curso em sessões com sessões de verdade (wstg não está no banco local); `notesReviews` com dado real (exige Groq).

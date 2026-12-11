@@ -352,7 +352,7 @@ public class AdminOverviewUseCase
         var enrollments = (await _queries.ListEnrollmentsAsync(null, cancellationToken)).ToLookup(e => e.UserId);
         var invites = await _invites.ListAsync(cancellationToken);
         var completions = await _queries.ListCompletionsSinceAsync(LocalMidnightUtc(today.AddDays(-29)), cancellationToken);
-        var ai = await _aiUsage.OverviewAsync("mes", null, cancellationToken);
+        var ai = await _aiUsage.OverviewAsync("mes", null, cancellationToken: cancellationToken);
         var curation = await _curation.GridAsync(cancellationToken);
 
         var byDay = Enumerable.Range(0, 14).Select(i => today.AddDays(i - 13))
