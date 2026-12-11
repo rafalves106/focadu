@@ -23,9 +23,13 @@ public class AiUsageReportUseCase
         _clock = clock;
     }
 
-    public async Task<AiUsageOverviewDto> OverviewAsync(string? period, Guid? courseId, CancellationToken cancellationToken = default)
+    /// <param name="fromDate">Fase 125: com <paramref name="toDate"/>, vale no lugar de <paramref name="period"/> (periodo "custom", datas locais, fim incluido).</param>
+    public async Task<AiUsageOverviewDto> OverviewAsync(
+        string? period, Guid? courseId, DateOnly? fromDate = null, DateOnly? toDate = null, CancellationToken cancellationToken = default)
     {
-        var (name, from, to) = AiUsageMath.Range(period, _clock.Today());
+        var (name, from, to) = fromDate is null && toDate is null
+            ? AiUsageMath.Range(period, _clock.Today())
+            : AiUsageMath.CustomRange(fromDate, toDate);
         var settings = await _usage.GetSettingsAsync(cancellationToken);
         var prices = await _usage.ListPricesAsync(cancellationToken);
         var records = await _usage.ListRecordsAsync(from, to, courseId, cancellationToken);
@@ -167,6 +171,21 @@ internal static class AiUsageMath
         var fromUtc = start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
         var toUtc = today.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
         return (name, fromUtc, toUtc);
+    }
+
+    internal const int MaxCustomDays = 92;
+
+    /// <summary>Fase 125: intervalo por datas locais (inclusive nas duas pontas), em UTC, fim exclusivo. Exige as duas datas.</summary>
+    internal static (string Name, DateTime FromUtc, DateTime ToUtc) CustomRange(DateOnly? from, DateOnly? to)
+    {
+        if (from is not { } start || to is not { } end)
+            throw new Exceptions.ValidationException("intervalo_incompleto", "Informe from e to juntos.");
+        if (start > end)
+            throw new Exceptions.ValidationException("intervalo_invalido", "from precisa ser anterior ou igual a to.");
+        if (end.DayNumber - start.DayNumber + 1 > MaxCustomDays)
+            throw new Exceptions.ValidationException("intervalo_muito_longo", $"O intervalo tem no maximo {MaxCustomDays} dias.");
+        return ("custom", start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime(),
+            end.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime());
     }
 
     /// <summary>Fase 101: o dia de hoje (meia-noite local ate a meia-noite seguinte), em UTC, fim exclusivo.</summary>

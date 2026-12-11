@@ -138,6 +138,7 @@ public static class DependencyInjection
         services.AddScoped<Users.ResetUsersUseCase>();
         services.AddScoped<Feedback.SubmitDayFeedbackUseCase>();
         services.AddScoped<Feedback.GetDayFeedbackUseCase>();
+        services.AddScoped<Feedback.AdminFeedbackReportUseCase>();
         services.AddScoped<Feedback.GetFeedbackReportUseCase>();
         services.AddScoped<ReviewDailyNotesUseCase>();
         services.AddScoped<ListNotesReviewsUseCase>();

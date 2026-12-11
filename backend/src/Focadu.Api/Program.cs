@@ -1725,9 +1725,14 @@ admin.MapGet("/retention", async (string? courseId, Focadu.Application.Admin.Adm
         Results.Ok(await useCase.ExecuteAsync(string.IsNullOrWhiteSpace(courseId) ? null : RouteParsing.RequireGuid(courseId, "courseId"), ct)))
     .WithName("AdminRetention");
 
-admin.MapGet("/ai-usage", async (string? period, string? courseId, Focadu.Application.Admin.AiUsageReportUseCase useCase, CancellationToken ct) =>
-        Results.Ok(await useCase.OverviewAsync(period, OptionalGuid(courseId, "courseId"), ct)))
+admin.MapGet("/ai-usage", async (string? period, string? courseId, DateOnly? from, DateOnly? to, Focadu.Application.Admin.AiUsageReportUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.OverviewAsync(period, OptionalGuid(courseId, "courseId"), from, to, ct)))
     .WithName("AdminAiUsage");
+
+// Fase 125 (digest do dono): relatorio de clareza do curso por periodo, o mesmo do comando `feedback <curso>`.
+admin.MapGet("/feedback-report", async (string? courseId, DateOnly? from, DateOnly? to, Focadu.Application.Feedback.AdminFeedbackReportUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(RouteParsing.RequireGuid(courseId ?? "", "courseId"), from, to, ct)))
+    .WithName("AdminFeedbackReport");
 
 admin.MapGet("/ai-usage/students", async (string? period, string? courseId, Focadu.Application.Admin.AiUsageReportUseCase useCase, CancellationToken ct) =>
         Results.Ok(await useCase.StudentsAsync(period, OptionalGuid(courseId, "courseId"), ct)))
