@@ -11,6 +11,8 @@ import { Button } from './ui/Button';
 import { Recorder } from './rooms/RoomParts';
 import { TypedAnswer } from './TypedAnswer';
 import { isInterleavedBridge } from '../lib/bridgeSteps';
+import { codeOfReading } from '../lib/markdown';
+import { MarkdownBlock } from './activities/MarkdownBlock';
 import { useIsDesktop } from '../lib/useIsDesktop';
 
 type RecorderState = 'idle' | 'recording' | 'submitting' | 'answered' | 'permission_denied';
@@ -258,6 +260,12 @@ export function VoiceSummaryActivity({
   const blockTitle = !activity.isFinalQuestion && activity.contentId
     ? weekly?.curatedContents.find((c) => c.id === activity.contentId)?.title ?? null
     : null;
+  // Molde E: a voz que pede o comentário de um PR mostra o código da leitura ligada (só o código, não o texto).
+  const reviewCode = useMemo(() => {
+    if (!/\bPR\b/.test(activity.prompt ?? '') || !activity.contentId) return '';
+    const body = weekly?.curatedContents.find((c) => c.id === activity.contentId)?.bodyText;
+    return body ? codeOfReading(body) : '';
+  }, [activity.prompt, activity.contentId, weekly]);
 
   return (
     <SessionLayout notesLocked={busy} hideBack={busy} sub={conversationLabel ?? undefined}>
@@ -272,6 +280,14 @@ export function VoiceSummaryActivity({
               <span className="text-rotulo-sm text-project">Pista </span>
               {activity.hint}
             </p>
+          )}
+          {reviewCode && (
+            <div className="flex flex-col gap-2 border-2 border-stroke bg-base px-4 py-3">
+              <p className="text-rotulo-sm text-secondary">O código do PR</p>
+              <div className="max-h-80 overflow-y-auto">
+                <MarkdownBlock text={reviewCode} />
+              </div>
+            </div>
           )}
           {activity.isFinalQuestion && activity.topics && activity.topics.length > 0 && (
             <div className="flex flex-col gap-2 border-2 border-stroke bg-base px-4 py-3">
