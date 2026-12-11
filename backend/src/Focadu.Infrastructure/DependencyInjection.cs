@@ -75,6 +75,7 @@ public static class DependencyInjection
         services.AddScoped<IDayFeedbackRepository, DayFeedbackRepository>();
         services.AddScoped<INotesReviewRepository, NotesReviewRepository>();
         services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
+        services.AddScoped<IIntegrationTokenRepository, IntegrationTokenRepository>();
         services.AddScoped<ISignupInviteRepository, SignupInviteRepository>();
         services.AddScoped<ICohortRepository, CohortRepository>();
         services.AddScoped<IEmailVerificationCodeRepository, EmailVerificationCodeRepository>();

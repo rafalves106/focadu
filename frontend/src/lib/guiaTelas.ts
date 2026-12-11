@@ -214,6 +214,7 @@ export const GUIDE_SCREENS: Record<GuideScreenKey, GuideScreen> = {
       { title: 'Troféus', text: 'Sequência de 7 e de 30 dias, semana perfeita, embaixador e fundador.' },
       { title: 'Últimos 14 dias', text: 'Cada quadrado é um dia. Verde é dia com o Dia feito.' },
       { title: 'Mais de um curso?', text: 'O seletor no topo troca o curso do progresso, do Score e da posição.' },
+      { title: 'Aba Integrações', text: 'Cria um token pra outro app, como o Muse, ler seus estudos. Você escolhe o que ele lê e por quantos dias. O token só lê: nunca responde atividade, muda nota ou conclui dia. Ele aparece uma vez só, na criação; Revogar corta o acesso na hora.' },
     ],
   },
   squad: {

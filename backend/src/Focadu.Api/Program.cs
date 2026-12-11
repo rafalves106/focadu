@@ -25,6 +25,7 @@ using Focadu.Application.System;
 using Focadu.Application.Users;
 using Focadu.Application.Weeklies;
 using Focadu.Domain.Enums;
+using Focadu.Domain.Users;
 using Focadu.Infrastructure;
 using Focadu.Infrastructure.Persistence;
 using Focadu.Infrastructure.Services;
@@ -194,7 +195,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 await context.Response.WriteAsJsonAsync(new ErrorResponse("email_nao_verificado", "Confirme o seu e-mail com o codigo que mandamos."));
             },
         };
-    });
+    })
+    // Fase 121: token de integracao (Bearer), esquema separado que so as rotas /api/integration/* usam.
+    .AddIntegrationAuthentication();
 
 // Fase 93: com Signup:EmailVerification ligada, todo RequireAuthorization() passa a exigir o e-mail confirmado
 // (claim do JWT). So /auth/me e as rotas do codigo usam a politica que aceita sessao sem e-mail confirmado - e o
@@ -207,6 +210,7 @@ builder.Services.AddAuthorization(options =>
         defaultPolicy.RequireClaim(JwtTokenService.EmailVerifiedClaim, "true");
     options.DefaultPolicy = defaultPolicy.Build();
     options.AddPolicy(PendingEmailPolicy, policy => policy.RequireAuthenticatedUser());
+    options.AddIntegrationPolicies();
 });
 
 var app = builder.Build();
@@ -968,6 +972,68 @@ api.MapGet("/enrollments/me", async (ClaimsPrincipal principal, GetMyEnrollments
         Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), ct)))
     .RequireAuthorization()
     .WithName("GetMyEnrollments");
+
+// --- Token de integracao (Fase 121) -------------------------------------------------------
+// Gestao: so com a sessao normal (cookie). O token de integracao nunca abre estas rotas (o JWT le so o cookie).
+// O segredo sai uma unica vez, na resposta da criacao.
+api.MapPost("/users/me/integration-tokens", async (ClaimsPrincipal principal, HttpContext http, CreateIntegrationTokenRequest? request, IntegrationTokenManagementUseCase useCase, CancellationToken ct) =>
+    {
+        var created = await useCase.CreateAsync(
+            CurrentUserId(principal), request?.Name, request?.Scopes, request?.ExpiresInDays,
+            http.Connection.RemoteIpAddress?.ToString(), DateTime.UtcNow, ct);
+        http.Response.Headers.CacheControl = "no-store";
+        return Results.Created("/api/users/me/integration-tokens", created);
+    })
+    .RequireAuthorization()
+    .WithName("CreateIntegrationToken");
+
+api.MapGet("/users/me/integration-tokens", async (ClaimsPrincipal principal, IntegrationTokenManagementUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ListAsync(CurrentUserId(principal), DateTime.UtcNow, ct)))
+    .RequireAuthorization()
+    .WithName("ListIntegrationTokens");
+
+api.MapDelete("/users/me/integration-tokens/{id}", async (ClaimsPrincipal principal, string id, IntegrationTokenManagementUseCase useCase, CancellationToken ct) =>
+    {
+        await useCase.RevokeAsync(CurrentUserId(principal), RouteParsing.RequireGuid(id, "id"), DateTime.UtcNow, ct);
+        return Results.NoContent();
+    })
+    .RequireAuthorization()
+    .WithName("RevokeIntegrationToken");
+
+// Leitura para o agente externo (Muse): cada rota exige UM escopo e reaproveita o caso de uso do app, sem duplicar regra.
+// O usuario vem da claim "sub" do token (o dono), nunca de parametro. Nenhum escopo de escrita existe.
+var integration = api.MapGroup("/integration");
+
+// So o resumo de planejamento (IntegrationTodayDto): o `today` do app leva a regex de conferencia das missoes de terminal e dicas.
+integration.MapGet("/today", async (ClaimsPrincipal principal, string? courseId, GetTodayUseCase useCase, CancellationToken ct) =>
+        Results.Ok(IntegrationTodayDto.From(await useCase.ExecuteAsync(
+            CurrentUserId(principal),
+            courseId is null ? null : RouteParsing.RequireGuid(courseId, "courseId"),
+            ct))))
+    .RequireIntegrationScope(IntegrationScopes.Today)
+    .WithName("IntegrationGetToday");
+
+integration.MapGet("/enrollments/me", async (ClaimsPrincipal principal, GetMyEnrollmentsUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), ct)))
+    .RequireIntegrationScope(IntegrationScopes.Progress)
+    .WithName("IntegrationGetMyEnrollments");
+
+integration.MapGet("/users/me/gamification", async (ClaimsPrincipal principal, GetGamificationSummaryUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), ct)))
+    .RequireIntegrationScope(IntegrationScopes.Gamification)
+    .WithName("IntegrationGetGamification");
+
+integration.MapGet("/users/me/study-calendar", async (ClaimsPrincipal principal, GetStudyCalendarUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), ct)))
+    .RequireIntegrationScope(IntegrationScopes.Progress)
+    .WithName("IntegrationGetStudyCalendar");
+
+integration.MapGet("/courses/{courseId}/notes", async (
+        ClaimsPrincipal principal, string courseId, DateOnly? from, DateOnly? to, string? q, string? tag, Guid? dailyId,
+        ListNotesUseCase useCase, CancellationToken ct) =>
+        Results.Ok(await useCase.ExecuteAsync(CurrentUserId(principal), RouteParsing.RequireGuid(courseId, "courseId"), from, to, q, tag, dailyId, ct)))
+    .RequireIntegrationScope(IntegrationScopes.Notes)
+    .WithName("IntegrationListNotes");
 
 // --- Cursos --------------------------------------------------------------------------------
 

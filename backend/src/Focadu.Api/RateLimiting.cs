@@ -17,14 +17,15 @@ namespace Focadu.Api;
 /// </summary>
 public static partial class RateLimiting
 {
-    internal enum Group { None, Login, Account, Ai }
+    internal enum Group { None, Login, Account, Ai, Integration }
 
     private static readonly (int Permits, TimeSpan Window) LoginLimit = (10, TimeSpan.FromMinutes(1));
     private static readonly (int Permits, TimeSpan Window) AccountLimit = (10, TimeSpan.FromMinutes(15));
     private static readonly (int Permits, TimeSpan Window) AiLimit = (20, TimeSpan.FromMinutes(1));
+    private static readonly (int Permits, TimeSpan Window) IntegrationLimit = (60, TimeSpan.FromMinutes(1));
     private const int Segments = 4;
 
-    private static (int Permits, TimeSpan Window) LimitOf(Group group) => group switch { Group.Login => LoginLimit, Group.Account => AccountLimit, _ => AiLimit };
+    private static (int Permits, TimeSpan Window) LimitOf(Group group) => group switch { Group.Login => LoginLimit, Group.Account => AccountLimit, Group.Integration => IntegrationLimit, _ => AiLimit };
 
     public static IServiceCollection AddFocaduRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
@@ -50,8 +51,10 @@ public static partial class RateLimiting
 
     internal static Group Classify(string method, string path)
     {
-        if (!HttpMethods.IsPost(method)) return Group.None;
         path = path.TrimEnd('/');
+        // Fase 121: leitura do agente externo, limite proprio (separado de login, conta e IA) e nunca dispara avaliacao de IA.
+        if (path.StartsWith("/api/integration/", StringComparison.OrdinalIgnoreCase)) return Group.Integration;
+        if (!HttpMethods.IsPost(method)) return Group.None;
         if (path.Equals("/api/auth/login", StringComparison.OrdinalIgnoreCase)) return Group.Login;
         if (AccountPath().IsMatch(path)) return Group.Account;
         if (AiPath().IsMatch(path)) return Group.Ai;
@@ -65,7 +68,9 @@ public static partial class RateLimiting
 
         var ip = http.Connection.RemoteIpAddress?.ToString() ?? "desconhecido";
         var (permits, window) = LimitOf(group);
-        var who = group == Group.Ai && http.User.FindFirst("sub")?.Value is { } user ? $"user:{user}" : $"ip:{ip}";
+        // Integracao: um balde por token, pelo prefixo publico do Bearer (nao secreto); sem token valido cai no IP.
+        var bearerPrefix = group == Group.Integration ? IntegrationPrefix(http.Request.Headers.Authorization.ToString()) : null;
+        var who = bearerPrefix is not null ? $"token:{bearerPrefix}" : group == Group.Ai && http.User.FindFirst("sub")?.Value is { } user ? $"user:{user}" : $"ip:{ip}";
 
         return RateLimitPartition.GetSlidingWindowLimiter($"{group}:{who}", _ => new SlidingWindowRateLimiterOptions
         {
@@ -74,6 +79,13 @@ public static partial class RateLimiting
             SegmentsPerWindow = Segments,
             QueueLimit = 0,
         });
+    }
+
+    private static string? IntegrationPrefix(string authorization)
+    {
+        const string bearer = "Bearer fcd_";
+        if (!authorization.StartsWith(bearer, StringComparison.OrdinalIgnoreCase) || authorization.Length < bearer.Length + 9) return null;
+        return authorization.Substring(7, 12);
     }
 
     [GeneratedRegex(@"^/api/auth/(register|forgot-password|reset-password|email-verification/(send|confirm))$", RegexOptions.IgnoreCase)]

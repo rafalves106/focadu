@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Atalho do curar-semana-auto.sh.  Uso:  ./curar 11            (web-security, semana 11, publica)
+#                                        ./curar 11 --sem-publicar
+#                                        CURSO=linux ./curar 2
+exec "$(dirname "$0")/secret/processo/scripts/curar-semana-auto.sh" "${CURSO:-web-security}" "$@"
