@@ -18,14 +18,15 @@ public record ReviewNoteDto(
     Guid Id, Guid? DailyId, Guid? WeeklyProjectId, int WeekNumber, int? DayNumber, DateOnly Date,
     string Content, IReadOnlyCollection<string> Tags, DateTime CreatedAt, DateTime UpdatedAt);
 
-/// <param name="Target">Alvo de aprendizagem da atividade (id do alvo, ex. "t1"); o texto esta em today.targets.</param>
+/// <param name="Target">Alvo de aprendizagem da atividade (id do alvo, ex. "t1").</param>
+/// <param name="TargetText">Texto do alvo (objetivo de aprendizagem do dia, ja mostrado ao aluno); nulo se o dia nao o declara.</param>
 /// <param name="AiFeedback">Feedback gerado pelo servidor que o aluno viu: so voz e passo de codigo (nos outros tipos o texto vem do cliente e nao sai).</param>
 /// <param name="CorrectAnswer">So na devolutiva de voz ja corrigida: o aluno a viu na tela.</param>
 /// <param name="CountsAsMistake">False no passo de codigo, no ordenar linhas, no Prever e na aposta: errar ali nao e erro do dia, so tentativa.</param>
 /// <param name="PassedLater">Uma tentativa posterior da mesma atividade passou (>= 80): o aluno ja recuperou este ponto.</param>
 /// <param name="IsReplay">Resposta dada depois da 1a conclusao do dia (sem penalidade).</param>
 public record ReviewWeakResponseDto(
-    Guid DailyId, int DayNumber, int WeekNumber, bool IsReinforcement, ActivityType ActivityType, int ActivityOrder, string? Target,
+    Guid DailyId, int DayNumber, int WeekNumber, bool IsReinforcement, ActivityType ActivityType, int ActivityOrder, string? Target, string? TargetText,
     int Score, int AttemptNumber, DateTime AnsweredAtUtc, string? AiFeedback, string? ImprovementPoints, string? CorrectAnswer, bool IsReplay, bool PassedLater, bool CountsAsMistake);
 
 public record ReviewNewTermsDto(Guid DailyId, int DayNumber, int WeekNumber, string? Title, IReadOnlyList<string> Terms);
