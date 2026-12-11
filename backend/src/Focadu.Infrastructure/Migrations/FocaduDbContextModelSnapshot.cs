@@ -773,6 +773,9 @@ namespace Focadu.Infrastructure.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
+                    b.Property<string>("NewTermsJson")
+                        .HasColumnType("text");
+
                     b.Property<int?>("RoomStageNumber")
                         .HasColumnType("integer");
 

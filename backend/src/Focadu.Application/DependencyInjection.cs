@@ -132,6 +132,7 @@ public static class DependencyInjection
         services.AddScoped<EditNoteUseCase>();
         services.AddScoped<DeleteNoteUseCase>();
         services.AddScoped<ListNotesUseCase>();
+        services.AddScoped<Integration.GetReviewSourcesUseCase>();
         services.AddScoped<GetWarmupUseCase>();
         services.AddScoped<Users.ResetUsersUseCase>();
         services.AddScoped<Feedback.SubmitDayFeedbackUseCase>();

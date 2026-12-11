@@ -57,6 +57,18 @@ public class DailyTemplate : Entity
     /// </summary>
     public string? Title { get; private set; }
 
+    /// <summary>Fase 123: termos novos do dia (dia-N.json "newTerms", JSON). Alimenta a rota de fontes de revisao da integracao. Nulo = dia sem termos ou importado antes da fase.</summary>
+    public string? NewTermsJson { get; private set; }
+
+    public IReadOnlyList<string> NewTerms =>
+        string.IsNullOrWhiteSpace(NewTermsJson) ? [] : System.Text.Json.JsonSerializer.Deserialize<List<string>>(NewTermsJson) ?? [];
+
+    public void SetNewTerms(IEnumerable<string>? terms)
+    {
+        var list = (terms ?? []).Select(t => t?.Trim() ?? "").Where(t => t.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        NewTermsJson = list.Count == 0 ? null : System.Text.Json.JsonSerializer.Serialize(list);
+    }
+
     public void SetTitle(string? title) => Title = string.IsNullOrWhiteSpace(title) ? null : title.Trim();
 
     public void SetSessionRoom(string? slug) => SessionRoomSlug = string.IsNullOrWhiteSpace(slug) ? null : slug.Trim();
