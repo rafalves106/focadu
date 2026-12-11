@@ -56,6 +56,10 @@ public class GetStudyCalendarUseCase
         var studied = completions.Select(c => LocalDate(c.CompletedAt)).ToHashSet();
         var joined = user is null ? DateOnly.MinValue : LocalDate(user.CreatedAt);
         var days = ResolveDays(today, studied, pauses, streak?.LastRestDate, joined);
+        // Fase 122: hora local da ultima conclusao de cada dia estudado (a integracao infere o horario habitual de estudo).
+        var lastTimeByDay = completions.GroupBy(c => LocalDate(c.CompletedAt))
+            .ToDictionary(g => g.Key, g => g.Max(c => c.CompletedAt).ToLocalTime().ToString("HH:mm"));
+        days = days.Select(d => lastTimeByDay.TryGetValue(d.Date, out var t) ? d with { StudiedAt = t } : d).ToList();
 
         var last = completions.OrderByDescending(c => c.CompletedAt).Select(c => (StudySessionDto?)new StudySessionDto(c.DayNumber, c.IsReinforcement, c.CompletedAt, c.Score)).FirstOrDefault();
         return new StudyCalendarDto(days, last);
@@ -93,7 +97,8 @@ public static class StudyDayStatus
     public const string Before = "before";
 }
 
-public record StudyDayDto(DateOnly Date, string Status);
+/// <param name="StudiedAt">Fase 122: "HH:mm" local da ultima conclusao do dia; nulo em dia sem estudo.</param>
+public record StudyDayDto(DateOnly Date, string Status, string? StudiedAt = null);
 
 public record StudySessionDto(int DayNumber, bool IsReinforcement, DateTime CompletedAt, double? Score);
 
