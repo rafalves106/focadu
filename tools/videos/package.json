@@ -1,0 +1,22 @@
+{
+  "name": "focadu-videos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "narrar": "python scripts/narrar.py",
+    "quadros": "node scripts/quadros.mjs",
+    "video": "node scripts/render.mjs",
+    "studio": "remotion studio src/index.tsx",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": { "@types/node": "^24.13.3", "@types/react": "^19.3.4", "typescript": "~6.0.2" }
+}

@@ -1042,3 +1042,7 @@ componentes `sprite/*`, pagina "Logo", "Focada — esboço" e o kit `textbox/foc
   (Ranking/Squad).
 - **Cursor do mouse:** mira aberta no padrao e travada em tudo que e clicavel
   (`public/cursor/mira(-travada)(@2x).png`, so com `pointer: fine`, campos de texto mantem o I).
+
+## Etapa de vídeo com arquivo próprio (Fase 126)
+
+`VideoActivity` usa `lib/video.ts` (`fonteDoVideo`): `/videos/<nome>.mp4` toca no player do navegador; YouTube segue no embed.

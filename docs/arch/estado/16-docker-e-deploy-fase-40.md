@@ -82,3 +82,8 @@ via `.env`) no `environment` do servico `backend` do `docker-compose.yml` - imag
 (`aspnet:10.0`, Debian) ja tem `tzdata`, `TimeZoneInfo.FindSystemTimeZoneById` funciona sem
 mudanca de codigo. Não precisa de rebuild de imagem, so recreate do container (`docker compose up
 -d backend`) pra pegar a env var nova.
+
+## Vídeos das sessões (Fase 126)
+
+Os mp4 ficam num bucket do Cloudflare R2 e saem por um domínio próprio dele (`VITE_VIDEOS_BASE_URL`, embutido no build do frontend).
+Não passam pela VM, pelo git nem pelo backup; vão para o bucket por `tools/videos/scripts/enviar.sh`.
