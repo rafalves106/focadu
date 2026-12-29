@@ -1,0 +1,310 @@
+{
+ "rotulo": "Testar cedo e sempre",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Uma vez, no fim",
+   "falas": [
+    "A equipe da Vitrine, a loja do curso, muda o código do site quase toda semana.",
+    "Mas os testes de segurança rodam uma vez só, no fim.",
+    "Semanas depois, a ferramenta automática avisa de um problema."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "mudança",
+       "t": 0
+      },
+      {
+       "txt": "mudança",
+       "t": 0.3
+      },
+      {
+       "txt": "mudança",
+       "t": 0.5
+      },
+      {
+       "txt": "mudança",
+       "t": 0.7
+      },
+      {
+       "txt": "teste",
+       "t": 1,
+       "cor": "ambar"
+      }
+     ]
+    },
+    {
+     "tipo": "term",
+     "titulo": "saída da ferramenta",
+     "linhas": [
+      {
+       "txt": "aviso: problema de segurança",
+       "t": 2,
+       "cor": "verm"
+      }
+     ],
+     "larg": 720,
+     "t": 1.8
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Foram várias mudanças, e um aviso só.",
+    "Pare e pense: qual delas criou o problema?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 24,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "mudança 1",
+       "t": 0
+      },
+      {
+       "tipo": "caixa",
+       "txt": "mudança 2",
+       "t": 0.2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "mudança 3",
+       "t": 0.4
+      },
+      {
+       "tipo": "caixa",
+       "txt": "mudança 4",
+       "t": 0.6
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Qual das mudanças criou o problema?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Ninguém lembra",
+   "falas": [
+    "Ninguém sabe dizer. A equipe precisa procurar em todas.",
+    "Se o teste tivesse rodado logo depois de cada mudança, a resposta seria imediata.",
+    "Achar cedo deixa o conserto mais rápido, e com custo menor."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "quando testa",
+      "onde procurar"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "só no fim",
+        "nas quatro mudanças"
+       ],
+       "t": 0,
+       "cores": [
+        "verm",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "a cada mudança",
+        "na última mudança"
+       ],
+       "t": 1,
+       "cores": [
+        "verde",
+        "verde"
+       ]
+      }
+     ],
+     "larg": [
+      480,
+      560
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O pipeline",
+   "falas": [
+    "Mas ninguém vai lembrar de testar toda vez. Por isso, a máquina faz.",
+    "O paip láine é a sequência automática que monta o site, e o coloca no ar.",
+    "O Bruno põe os testes de segurança dentro dele."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "pipeline",
+     "def": "sequência automática que monta o site e o coloca no ar",
+     "t": 1
+    },
+    {
+     "tipo": "linha",
+     "gap": 20,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "mudança",
+       "t": 1,
+       "icone": "codigo"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.3
+      },
+      {
+       "tipo": "caixa",
+       "txt": "montar",
+       "t": 1.3
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "testes",
+       "t": 2,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "seta",
+       "t": 2.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "no ar",
+       "t": 2.5,
+       "cor": "verde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Teste contínuo",
+   "falas": [
+    "Agora, cada mudança dispara os testes, e a equipe recebe o aviso na hora.",
+    "Isso é o teste contínuo: testar a cada mudança, e não uma vez só no fim."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "mudança",
+       "t": 0
+      },
+      {
+       "txt": "teste",
+       "t": 0.2,
+       "cor": "ambar"
+      },
+      {
+       "txt": "mudança",
+       "t": 0.4
+      },
+      {
+       "txt": "teste",
+       "t": 0.6,
+       "cor": "ambar"
+      },
+      {
+       "txt": "mudança",
+       "t": 0.75
+      },
+      {
+       "txt": "teste",
+       "t": 0.9,
+       "cor": "ambar"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "teste contínuo",
+     "def": "testar a cada mudança do sistema",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "E as pessoas?",
+   "falas": [
+    "Só que a máquina avisa. Ela não entende, nem conserta.",
+    "Quem lê o aviso precisa saber o que ele quer dizer.",
+    "Por isso, a equipe continua estudando segurança."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "avisa",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 160
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "entende e conserta",
+       "t": 1,
+       "cor": "verde",
+       "tam": 160
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "automatizar não dispensa ensinar",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Achar cedo é mais rápido, e mais barato de consertar.",
+    "Ponha os testes no paip láine, e continue ensinando a equipe.",
+    "Na leitura, você vê o que o guia pede de quem desenvolve e de quem testa."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Achar cedo é mais rápido e mais barato.",
+      "Testes no pipeline, e equipe que estuda.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "rotulo": "Quem cria contas, e como",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Só um e-mail",
+   "falas": [
+    "O Bruno abre o cadastro da Vitrine, a loja do curso.",
+    "Ele pede só um e-mail. Nada mais.",
+    "O Davi diz que ninguém faria conta falsa numa loja pequena."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/cadastro",
+     "linhas": [
+      {
+       "txt": "E-mail",
+       "t": 1
+      },
+      {
+       "txt": "Criar conta",
+       "botao": true,
+       "t": 1
+      }
+     ],
+     "larg": 540
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Ninguém faria conta falsa aqui.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Pense numa loja, e pense num banco.",
+    "Pare e pense: pedir só um e-mail é uma falha?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "carrinho",
+       "leg": "uma loja",
+       "t": 0.2,
+       "cor": "verde",
+       "tam": 130
+      },
+      {
+       "tipo": "icone",
+       "nome": "moeda",
+       "leg": "um banco",
+       "t": 0.6,
+       "cor": "ambar",
+       "tam": 130
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Pedir só um e-mail é uma falha?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Depende do risco",
+   "falas": [
+    "Depende do que a conta protege. Numa loja, pode bastar. Num banco, é pouco.",
+    "Conferir que a pessoa é quem diz ser é a validação de identidade.",
+    "O testador não supõe. Ele compara a prova pedida com o risco."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "a conta protege",
+      "só o e-mail basta?"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "lista de desejos",
+        "pode bastar"
+       ],
+       "t": 0.4,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "dinheiro",
+        "é pouco"
+       ],
+       "t": 0.7,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      440,
+      460
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "validação de identidade",
+     "def": "conferir que a pessoa é quem diz ser",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Percorrer o cadastro",
+   "falas": [
+    "Depois, ele percorre o fluxo de cadastro inteiro, do formulário até a confirmação.",
+    "E tenta de novo, com o mesmo e-mail.",
+    "Se der certo, é uma conta duplicada: duas contas com o mesmo dado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "formulário",
+       "t": 0.3
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "confirmação",
+       "t": 0.5
+      },
+      {
+       "tipo": "seta",
+       "t": 0.8
+      },
+      {
+       "tipo": "caixa",
+       "txt": "conta criada",
+       "t": 0.8,
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "mesmo e-mail, primeira vez",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "mesmo e-mail, segunda vez",
+       "t": 1.5,
+       "marca": "?"
+      }
+     ],
+     "larg": 700,
+     "tam": 42
+    },
+    {
+     "tipo": "texto",
+     "txt": "conta duplicada",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "E por dentro?",
+   "falas": [
+    "A equipe também cria contas. Criar e dar o acesso certo se chama provisionamento.",
+    "Na Vitrine, um administrador cria outro administrador, só com nome e e-mail. E ninguém aprova.",
+    "É uma conta privilegiada, com mais poder que as comuns, criada sem conferência."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "provisionamento",
+     "def": "criar contas e dar a elas o acesso certo",
+     "t": 0
+    },
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "administrador",
+       "t": 1,
+       "icone": "pessoa"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.4,
+       "txt": "cria"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "outro administrador",
+       "t": 1.4,
+       "icone": "pessoa",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "conta privilegiada, e ninguém aprovou",
+     "t": 2,
+     "cor": "verm",
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O perigo",
+   "falas": [
+    "Agora pense: alguém toma a conta de um administrador.",
+    "Essa pessoa cria outras contas, e continua dentro, mesmo que a primeira seja fechada.",
+    "Por isso, o pedido de conta precisa ser verificado, e autorizado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "conta tomada",
+       "t": 0,
+       "cor": "verm"
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "conta nova",
+       "t": 1,
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "conta nova",
+       "t": 1.3,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "✓ pedido verificado e autorizado",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Criar uma conta é entregar uma entrada.",
+    "Confira a prova que o cadastro pede, e quem pode criar cada tipo de conta.",
+    "Na leitura, você vê as perguntas que o guia manda fazer."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Criar uma conta é entregar uma entrada.",
+      "Que prova é pedida, e quem cria contas de que tipo?",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

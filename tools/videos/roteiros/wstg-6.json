@@ -1,0 +1,268 @@
+{
+ "rotulo": "Como citar um teste do guia",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um recado do Bruno",
+   "falas": [
+    "Em abril, o Bruno testou a Vitrine, a loja do curso.",
+    "No documento, ele anotou qual teste do guia usou.",
+    "Ele escreveu só o código do teste, que é curto e fácil de copiar."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "Bruno, em abril",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 150
+      },
+      {
+       "tipo": "term",
+       "titulo": "documento da equipe",
+       "linhas": [
+        {
+         "txt": "Teste usado:",
+         "t": 1
+        },
+        {
+         "txt": "WSTG-INFO-02",
+         "t": 2,
+         "digita": true,
+         "cor": "verde"
+        }
+       ],
+       "larg": 600,
+       "tam": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Ler o código",
+   "falas": [
+    "Esse código é o ID do teste. Ele tem partes.",
+    "Primeiro, o nome do guia. Depois, a categoria: quatro letras que dizem o assunto.",
+    "Por fim, o número. Aqui, é o segundo teste dessa categoria."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "WSTG",
+       "t": 0.5,
+       "sub": "o guia",
+       "acende": 1
+      },
+      {
+       "tipo": "texto",
+       "txt": "-",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "INFO",
+       "t": 0.5,
+       "sub": "a categoria",
+       "acende": 1.4,
+       "corAcesa": "ambar"
+      },
+      {
+       "tipo": "texto",
+       "txt": "-",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "02",
+       "t": 0.5,
+       "sub": "o número",
+       "acende": 2
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "ID do teste",
+     "def": "o código que aponta para um teste do guia",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Seis meses depois",
+   "falas": [
+    "Em outubro, sai uma edição nova do guia.",
+    "Os testes mudam de lugar. Alguns ganham outro número.",
+    "E alguém abre o documento do Bruno, para repetir o teste."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "abril: Bruno anota",
+       "t": 0
+      },
+      {
+       "txt": "outubro: edição nova",
+       "t": 0.5,
+       "cor": "ambar"
+      },
+      {
+       "txt": "alguém lê o documento",
+       "t": 2
+      }
+     ]
+    },
+    {
+     "tipo": "term",
+     "titulo": "documento da equipe",
+     "linhas": [
+      {
+       "txt": "Teste usado:"
+      },
+      {
+       "txt": "WSTG-INFO-02",
+       "t": 0,
+       "cor": "verde"
+      }
+     ],
+     "larg": 600,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O código no documento continua igual.",
+    "Pare e pense: essa pessoa vai abrir o mesmo teste que o Bruno usou?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "WSTG-INFO-02",
+     "t": 0,
+     "cor": "verde",
+     "tam": 64
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Essa pessoa vai abrir o mesmo teste que o Bruno usou?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Pode abrir o errado",
+   "falas": [
+    "Não há garantia. Sem a edição, o código vale para o conteúdo mais novo.",
+    "O número pode ser o mesmo, e o teste ser outro.",
+    "Por isso, o guia prefere o código com a edição."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "código no documento",
+      "o que se abre"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "WSTG-INFO-02",
+        "o que estiver no guia no dia"
+       ],
+       "t": 0,
+       "cores": [
+        "verm",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "WSTG-v42-INFO-02",
+        "o teste da edição 4.2"
+       ],
+       "t": 2,
+       "cores": [
+        "verde",
+        "verde"
+       ]
+      }
+     ],
+     "larg": [
+      480,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "No link também",
+   "falas": [
+    "A edição entra sem o ponto: a 4 ponto 2 vira v 42.",
+    "No link, vale a mesma ideia. O endereço deve levar a edição.",
+    "Evite os endereços que dizem stable ou latest. Eles mudam com o tempo."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": ".../v42/...",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": ".../stable/...",
+       "t": 2,
+       "marca": "x"
+      },
+      {
+       "txt": ".../latest/...",
+       "t": 2.4,
+       "marca": "x"
+      }
+     ],
+     "larg": 520,
+     "tam": 52
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Um código sem edição pode apontar para o teste errado.",
+    "Escreva o código e o link com a edição do guia.",
+    "Na leitura, você aprende a montar e a ler esse código."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Sem a edição, o código pode apontar para o teste errado.",
+      "Cite a edição: WSTG-v42-INFO-02.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

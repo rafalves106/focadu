@@ -1,0 +1,233 @@
+{
+ "rotulo": "Medir ao longo do tempo",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um número só",
+   "falas": [
+    "Na Vitrine, a loja do curso, a equipe roda testes de segurança de tempos em tempos.",
+    "Em cada rodada, anota quantos problemas achou.",
+    "A Carla olha a última: quatro problemas. E diz que está tudo bem."
+   ],
+   "pecas": [
+    {
+     "tipo": "barras",
+     "alt": 200,
+     "itens": [
+      {
+       "txt": "última rodada",
+       "v": 4,
+       "t": 2
+      }
+     ]
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Só quatro. Está tudo bem.",
+     "t": 2.5
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Você só tem esse número.",
+    "Pare e pense: quatro problemas é um resultado bom, ou ruim?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "4",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 150
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Quatro problemas é bom ou ruim?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Falta comparar",
+   "falas": [
+    "Não dá para saber. Um número solto não tem com que comparar.",
+    "Imagine que as rodadas anteriores tiveram nove, e depois seis. Então, a segurança está melhorando.",
+    "Mas se elas tiveram uma, e depois duas, está piorando."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 120,
+     "itens": [
+      {
+       "tipo": "barras",
+       "alt": 230,
+       "max": 9,
+       "larg": 125,
+       "itens": [
+        {
+         "txt": "1ª",
+         "v": 9,
+         "t": 1.3,
+         "cor": "verm"
+        },
+        {
+         "txt": "2ª",
+         "v": 6,
+         "t": 1.5,
+         "cor": "ambar"
+        },
+        {
+         "txt": "última",
+         "v": 4,
+         "t": 1.7
+        }
+       ]
+      },
+      {
+       "tipo": "barras",
+       "alt": 230,
+       "max": 9,
+       "larg": 125,
+       "itens": [
+        {
+         "txt": "1ª",
+         "v": 1,
+         "t": 2.2
+        },
+        {
+         "txt": "2ª",
+         "v": 2,
+         "t": 2.4,
+         "cor": "ambar"
+        },
+        {
+         "txt": "última",
+         "v": 4,
+         "t": 2.6,
+         "cor": "verm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Métrica e tendência",
+   "falas": [
+    "O mesmo quatro conta duas histórias.",
+    "Um número acompanhado ao longo do tempo é uma métrica.",
+    "E o rumo dele, subindo, caindo ou parado, é a tendência."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "métrica",
+     "def": "número acompanhado ao longo do tempo",
+     "t": 1
+    },
+    {
+     "tipo": "texto",
+     "txt": "tendência: o rumo dos números",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "O que ela mostra",
+   "falas": [
+    "O guia diz que boas métricas mostram três coisas.",
+    "Se a equipe precisa de mais treino. Se há uma proteção que a equipe não entende bem.",
+    "E se o total de problemas está diminuindo."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "a equipe precisa de mais treino?",
+       "t": 1,
+       "marca": "?"
+      },
+      {
+       "txt": "há uma proteção que ela não entende bem?",
+       "t": 1.5,
+       "marca": "?"
+      },
+      {
+       "txt": "o total de problemas está caindo?",
+       "t": 2,
+       "marca": "?"
+      }
+     ],
+     "larg": 900,
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Dá trabalho",
+   "falas": [
+    "Montar uma boa métrica não é fácil. O próprio guia avisa.",
+    "Comece simples: conte sempre do mesmo jeito, e compare uma rodada com a anterior."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "contar do mesmo jeito",
+       "t": 1,
+       "tam": 140
+      },
+      {
+       "tipo": "seta",
+       "t": 1.5
+      },
+      {
+       "tipo": "icone",
+       "nome": "lupa",
+       "leg": "comparar com a anterior",
+       "t": 1.5,
+       "cor": "ambar",
+       "tam": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Um número solto não diz se a segurança melhorou.",
+    "Olhe a sequência das rodadas.",
+    "Na leitura, você vê o que cada sinal quer dizer na Vitrine."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Um número solto não diz se melhorou.",
+      "Olhe a sequência das rodadas.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

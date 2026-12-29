@@ -1,0 +1,260 @@
+{
+ "rotulo": "O que o servidor conta de si",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Uma pergunta simples",
+   "falas": [
+    "O Bruno quer saber em que programa roda a Vitrine, a loja do curso.",
+    "Ele acha que vai precisar mexer no site.",
+    "A Marta diz: basta pedir uma página, e ler a resposta."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "Bruno",
+       "t": 0,
+       "icone": "pessoa"
+      },
+      {
+       "tipo": "seta",
+       "t": 2,
+       "txt": "pede uma página"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "servidor da Vitrine",
+       "t": 0,
+       "icone": "servidor",
+       "larg": 420
+      }
+     ]
+    },
+    {
+     "tipo": "fala",
+     "quem": "Marta",
+     "txt": "Leia a resposta. Ele conta sozinho.",
+     "t": 2.3
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "A resposta",
+   "falas": [
+    "Junto com a página, vem uma linha chamada Server.",
+    "Este é o exemplo do guia. Ela traz o nome do programa, e a versão dele.",
+    "Esse texto, que o servidor entrega sobre si, é o banner."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "resposta (exemplo do guia)",
+     "linhas": [
+      {
+       "txt": "Server: Apache/2.4.41 (Unix)",
+       "t": 0.6,
+       "cor": "verde"
+      }
+     ],
+     "larg": 860,
+     "tam": 46
+    },
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "Apache",
+       "t": 1,
+       "sub": "o programa"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "2.4.41",
+       "t": 1.4,
+       "sub": "a versão",
+       "cor": "ambar"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "banner: o que o servidor diz de si",
+     "t": 2,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Nenhuma falha apareceu até agora. É só um número.",
+    "Pare e pense: para que serve saber a versão?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "2.4.41",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 120
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Para que serve saber a versão?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Falhas conhecidas",
+   "falas": [
+    "Para procurar as falhas já conhecidas daquela versão.",
+    "Uma versão velha, sem correções, pode ter falhas que todo mundo conhece.",
+    "Descobrir o programa e a versão pelos sinais se chama fínguer print."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "versão",
+       "t": 0,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.4
+      },
+      {
+       "tipo": "caixa",
+       "txt": "falhas conhecidas",
+       "t": 0.4,
+       "cor": "verm",
+       "icone": "lupa"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "fingerprint",
+     "def": "descobrir o programa e a versão pelos sinais",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "A base também fala",
+   "falas": [
+    "A loja também é feita sobre um freime uórk: um conjunto de código pronto.",
+    "Ele deixa outros sinais. O nome de um cookie, o fim do endereço, uma mensagem de erro."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "framework",
+     "def": "código pronto sobre o qual a aplicação é construída",
+     "t": 0
+    },
+    {
+     "tipo": "linha",
+     "gap": 24,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "nome do cookie",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "fim do endereço",
+       "t": 1.3,
+       "sub": ".php  .jsp"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "mensagem de erro",
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Esconder resolve?",
+   "falas": [
+    "A equipe pode apagar uma linha dessas. Mas os outros sinais continuam.",
+    "Esconder só atrasa quem é mais básico.",
+    "O que protege de verdade é manter tudo atualizado."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "X-Powered-By",
+       "t": 0,
+       "marca": "x"
+      },
+      {
+       "txt": "nome do cookie",
+       "t": 0.5,
+       "marca": "ok"
+      },
+      {
+       "txt": "mensagem de erro",
+       "t": 0.8,
+       "marca": "ok"
+      }
+     ],
+     "larg": 560,
+     "tam": 44
+    },
+    {
+     "tipo": "texto",
+     "txt": "apagar um sinal deixa os outros",
+     "t": 1,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "atualizar é o que protege",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "O servidor e o freime uórk contam quem são, sem nenhum ataque.",
+    "Leia os sinais, procure as falhas da versão, e peça para atualizar.",
+    "Na leitura, você vê o que fazer quando a linha Server vem trocada."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O servidor conta quem é, sem nenhum ataque.",
+      "Leia os sinais e peça para manter tudo atualizado.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

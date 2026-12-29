@@ -1,0 +1,262 @@
+{
+ "rotulo": "Segurança dentro do ciclo",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O pedido da Carla",
+   "falas": [
+    "Na Vitrine, a loja do curso, a equipe já tem o seu jeito de montar e publicar o site.",
+    "A Carla pediu ao Bruno um processo de segurança à parte, com etapas novas.",
+    "E o Bruno não sabe por onde começar."
+   ],
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Crie um processo só para a segurança.",
+     "t": 1
+    },
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "Bruno",
+       "t": 1.6,
+       "cor": "verde",
+       "tam": 120
+      },
+      {
+       "tipo": "texto",
+       "txt": "por onde começar?",
+       "t": 2,
+       "cor": "ambar",
+       "tam": 52
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "A equipe já segue estas etapas todos os dias.",
+    "Pare e pense: é melhor criar um processo novo, ou usar o que já existe?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "definir",
+       "t": 0
+      },
+      {
+       "txt": "projetar",
+       "t": 0.2
+      },
+      {
+       "txt": "desenvolver",
+       "t": 0.4
+      },
+      {
+       "txt": "pôr no ar",
+       "t": 0.6
+      },
+      {
+       "txt": "manter",
+       "t": 0.8
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Processo novo, ou dentro do que já existe?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Dentro do ciclo",
+   "falas": [
+    "O guia manda usar o que já existe.",
+    "Um processo à parte é mais uma coisa para lembrar. O ciclo, a equipe já conhece.",
+    "Então, cada etapa que já existe ganha os seus cuidados de segurança."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "definir",
+       "t": 0
+      },
+      {
+       "txt": "projetar",
+       "t": 0
+      },
+      {
+       "txt": "desenvolver",
+       "t": 0
+      },
+      {
+       "txt": "pôr no ar",
+       "t": 0
+      },
+      {
+       "txt": "manter",
+       "t": 0
+      }
+     ],
+     "faixa": {
+      "de": 0,
+      "ate": 4,
+      "txt": "cuidados de segurança em cada etapa",
+      "t": 2,
+      "cor": "verde"
+     }
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Que cuidados?",
+   "falas": [
+    "Falta saber quais cuidados escolher. Para isso, existem modelos prontos.",
+    "E eles dão dois tipos de conselho.",
+    "Um diz como o ciclo seguro deveria funcionar. O outro mostra como ele é usado no mundo real."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 80,
+     "itens": [
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "nome",
+         "txt": "prescritivo",
+         "t": 2
+        },
+        {
+         "tipo": "texto",
+         "txt": "como deveria funcionar",
+         "t": 2,
+         "cor": "sec"
+        }
+       ]
+      },
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "nome",
+         "txt": "descritivo",
+         "t": 2.5,
+         "cor": "ambar"
+        },
+        {
+         "tipo": "texto",
+         "txt": "como é usado de verdade",
+         "t": 2.5,
+         "cor": "sec"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Quando usar cada um",
+   "falas": [
+    "O Bruno não sabe por onde começar. Então ele usa o prescritivo, que funciona como um cardápio.",
+    "Mais tarde, com o hábito criado, usa o descritivo, para escolher o que deu certo em outras empresas."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "momento da equipe",
+      "conselho que ajuda"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "não sabe por onde começar",
+        "prescritivo: um cardápio de controles"
+       ],
+       "t": 0,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "já tem o hábito",
+        "descritivo: o que deu certo para outros"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      460,
+      640
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Quem decide",
+   "falas": [
+    "Nenhum dos dois é melhor. Os dois têm o seu lugar.",
+    "O que decide é a maturidade: quão organizado e testado já é o processo da equipe."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "maturidade do ciclo",
+     "def": "quão organizado e testado já é o processo da equipe",
+     "t": 1
+    },
+    {
+     "tipo": "texto",
+     "txt": "é ela que decide qual conselho seguir",
+     "t": 1.6,
+     "cor": "txt"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Ponha a segurança no ciclo que a equipe já usa.",
+    "Para começar, use o conselho prescritivo. Para decidir depois, o descritivo.",
+    "Na leitura, você conhece os modelos que o guia cita."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Ponha a segurança no ciclo que a equipe já usa.",
+      "Prescritivo para começar, descritivo para decidir.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

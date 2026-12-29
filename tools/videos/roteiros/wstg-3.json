@@ -1,0 +1,288 @@
+{
+ "rotulo": "Para que serve o guia",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Testes na Vitrine",
+   "falas": [
+    "A Vitrine, a loja do curso, já faz alguns testes.",
+    "O Bruno olhou o carrinho. A ferramenta automática rodou uma vez. A Marta escreveu um padrão.",
+    "Cada um testa do seu jeito, quando lembra."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "carrinho",
+       "leg": "Bruno: o carrinho",
+       "t": 1,
+       "tam": 140
+      },
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "ferramenta: uma vez",
+       "t": 1.4,
+       "tam": 140,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "Marta: um padrão",
+       "t": 1.75,
+       "tam": 140
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "cada um do seu jeito, quando lembra",
+     "t": 2,
+     "cor": "sec"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Uma visita marcada",
+   "falas": [
+    "Agora vem uma auditoria: alguém de fora vai conferir a loja.",
+    "E a equipe não sabe responder três perguntas simples.",
+    "O que falta testar? Quanto custa manter? O que vamos mostrar?"
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "auditoria",
+     "def": "conferência feita por quem não é da equipe",
+     "cor": "ambar"
+    },
+    {
+     "tipo": "lista",
+     "larg": 700,
+     "itens": [
+      {
+       "txt": "O que falta testar?",
+       "marca": "?",
+       "t": 2
+      },
+      {
+       "txt": "Quanto custa manter?",
+       "marca": "?",
+       "t": 2.35
+      },
+      {
+       "txt": "O que vamos mostrar?",
+       "marca": "?",
+       "t": 2.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "s1",
+   "titulo": "Pare e pense",
+   "falas": [
+    "A equipe testou três vezes neste ano.",
+    "Pare e pense: isso já é um programa de testes?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "teste 1"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "teste 2"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "teste 3"
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "A loja já tem um programa de testes?"
+    }
+   ]
+  },
+  {
+   "k": "s2",
+   "titulo": "Testes soltos",
+   "falas": [
+    "Ainda não. São testes soltos. Cada um começa do zero.",
+    "Num programa, a equipe sabe o que testa, quando testa, e o que ainda falta.",
+    "O guia ajuda a montar esse programa, e a manter."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "testes soltos",
+      "programa de testes"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "cada um começa do zero",
+        "um continua o outro"
+       ],
+       "t": 0.5,
+       "cores": [
+        "verm",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "ninguém sabe o que falta",
+        "a equipe sabe o que falta"
+       ],
+       "t": 1,
+       "cores": [
+        "verm",
+        "verde"
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "caixa",
+     "txt": "O guia ajuda a montar e a manter",
+     "icone": "documento",
+     "cor": "verde",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "s3",
+   "titulo": "Achar a lacuna",
+   "falas": [
+    "O primeiro passo é fazer duas listas.",
+    "De um lado, o que a loja faz hoje. Do outro, o que as boas práticas pedem.",
+    "A diferença entre as duas é a lacuna. É ela que mostra o que falta."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "boas práticas pedem",
+      "a Vitrine faz"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "conferir o carrinho",
+        "sim"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "ter um padrão escrito",
+        "sim"
+       ],
+       "t": 1.4,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "testar sempre, e não uma vez",
+        "não"
+       ],
+       "t": 1.8,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "a lacuna é o que falta",
+     "cor": "ambar",
+     "t": 2,
+     "tam": 52
+    }
+   ]
+  },
+  {
+   "k": "s5",
+   "titulo": "Para que mais serve",
+   "falas": [
+    "Com a lacuna na mão, a equipe se compara com outras lojas do setor.",
+    "Depois, estima quantas pessoas e quantas horas precisa.",
+    "E chega preparada à auditoria."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "equipe",
+       "leg": "comparar com o setor",
+       "t": 0,
+       "tam": 140
+      },
+      {
+       "tipo": "icone",
+       "nome": "relogio",
+       "leg": "estimar gente e horas",
+       "t": 1,
+       "tam": 140,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "preparar a auditoria",
+       "t": 2,
+       "tam": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "s4",
+   "titulo": "O que levar",
+   "falas": [
+    "Testes soltos não formam um programa.",
+    "Use o guia como referência, para ver a lacuna.",
+    "Na leitura, você vê o que este capítulo do guia cobre, e o que ele deixa para depois."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Testes soltos não formam um programa.",
+      "Use o guia como referência, para ver a lacuna.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

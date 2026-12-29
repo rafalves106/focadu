@@ -1,0 +1,248 @@
+{
+ "rotulo": "Travar o login, e só o login?",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Dez erros",
+   "falas": [
+    "O Bruno testa o login da Vitrine, a loja do curso, com uma conta de teste.",
+    "Ele erra a senha uma vez. Duas. Dez vezes seguidas.",
+    "E o login continua pedindo a próxima."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/login",
+     "linhas": [
+      {
+       "txt": "Usuário: teste",
+       "t": 0
+      },
+      {
+       "txt": "Senha: ******",
+       "t": 0
+      },
+      {
+       "txt": "Senha inválida",
+       "t": 1,
+       "cor": "verm"
+      }
+     ],
+     "larg": 500
+    },
+    {
+     "tipo": "texto",
+     "txt": "tentativa 1, 2, 3 ... 10",
+     "t": 1,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "e continua aceitando",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O Davi diz que quem erra tanto desiste sozinho.",
+    "Pare e pense: quem mais gosta de um login que nunca trava?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Quem erra tanto desiste.",
+     "t": 0
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Quem mais gosta de um login assim?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Força bruta",
+   "falas": [
+    "Quem usa um programa para tentar muitas senhas, até uma funcionar.",
+    "Isso é força bruta. Um programa não desiste, e não se cansa.",
+    "O que freia é o bloqueio de conta: travar o login depois de vários erros."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "força bruta",
+     "def": "tentar muitas senhas até uma funcionar",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "nome",
+     "txt": "bloqueio de conta",
+     "def": "travar o login depois de vários erros",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Quantos erros?",
+   "falas": [
+    "O número de erros aceitos é o limite de tentativas. O comum é de três a cinco.",
+    "Baixo demais, trava o cliente de verdade. Alto demais, ajuda o atacante.",
+    "Para testar, erre algumas vezes, use a senha certa, e veja se ela ainda entra."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "limite",
+      "o que acontece"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "baixo demais",
+        "trava o cliente de verdade"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "de 3 a 5 erros",
+        "o comum"
+       ],
+       "t": 0.5,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "alto demais",
+        "ajuda o atacante"
+       ],
+       "t": 1.5,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      400,
+      560
+     ],
+     "t": 0
+    },
+    {
+     "tipo": "texto",
+     "txt": "limite de tentativas",
+     "t": 0,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "E a página de dentro?",
+   "falas": [
+    "Agora, o login está firme. Mas o Bruno não passa por ele.",
+    "Ele digita direto o endereço da página de pedidos. E ela abre.",
+    "Isso é contornar: chegar ao que o login protege, sem passar por ele."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "login",
+       "t": 0,
+       "icone": "cadeado",
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "/pedidos",
+       "t": 1,
+       "icone": "aberto",
+       "cor": "verm",
+       "sub": "abriu sem login"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "contornar",
+     "def": "chegar ao que o login protege sem passar por ele",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Conferir em cada página",
+   "falas": [
+    "O login era como uma porta trancada, com a janela aberta ao lado.",
+    "O conserto é conferir o acesso em cada página de dentro, e não só na entrada."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "/pedidos: confere o acesso",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "/conta: confere o acesso",
+       "t": 1.3,
+       "marca": "ok"
+      },
+      {
+       "txt": "/pagamento: confere o acesso",
+       "t": 1.6,
+       "marca": "ok"
+      }
+     ],
+     "larg": 760,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Login sem limite convida a força bruta. E login firme não protege as outras páginas.",
+    "Teste o bloqueio, e depois peça direto as páginas de dentro.",
+    "Na leitura, você vê outros jeitos de contornar o login."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Login sem limite convida a força bruta.",
+      "Confira também cada página de dentro.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

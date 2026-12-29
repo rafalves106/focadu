@@ -1,0 +1,257 @@
+{
+ "rotulo": "O que fica no navegador",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um computador de todos",
+   "falas": [
+    "O Bruno usa um computador comum, que várias pessoas dividem.",
+    "Ele entra na Vitrine, a loja do curso, e marca: manter conectado.",
+    "Depois, fecha o navegador, e vai embora."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "Bruno",
+       "t": 0,
+       "cor": "verde",
+       "tam": 120
+      },
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo/login",
+       "linhas": [
+        {
+         "txt": "E-mail",
+         "t": 1
+        },
+        {
+         "txt": "Senha",
+         "t": 1
+        },
+        {
+         "txt": "[x] manter conectado",
+         "t": 1.4,
+         "cor": "ambar"
+        },
+        {
+         "txt": "Entrar",
+         "botao": true,
+         "t": 1
+        }
+       ],
+       "larg": 480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Dois confortos",
+   "falas": [
+    "O lembrar de mim deixa a pessoa logada por muito tempo.",
+    "O autocompletar preenche a senha sozinho.",
+    "É confortável. Mas a próxima pessoa que sentar ali também aproveita."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "lembrar de mim",
+       "t": 0,
+       "sub": "fica logado",
+       "icone": "relogio"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "autocompletar",
+       "t": 1,
+       "sub": "preenche a senha",
+       "icone": "chave"
+      }
+     ]
+    },
+    {
+     "tipo": "icone",
+     "nome": "pessoa",
+     "leg": "a próxima pessoa",
+     "t": 2,
+     "cor": "verm",
+     "tam": 120
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Senha, ou token?",
+   "falas": [
+    "O testador olha o que ficou guardado no navegador.",
+    "A senha nunca deveria estar ali, nem codificada. No lugar, deve haver um token.",
+    "E o token precisa ter prazo. Se nunca vence, quem roubar usa para sempre."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "senha guardada, mesmo codificada",
+       "t": 1,
+       "marca": "x"
+      },
+      {
+       "txt": "token sem prazo",
+       "t": 2,
+       "marca": "x"
+      },
+      {
+       "txt": "token com prazo",
+       "t": 2.5,
+       "marca": "ok"
+      }
+     ],
+     "larg": 800,
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Outro dia, o Bruno abriu a página da conta, com o endereço de casa. E dessa vez, saiu da conta.",
+    "Pare e pense: o que aparece, se a próxima pessoa apertar o botão voltar?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "conta",
+       "t": 0,
+       "sub": "com o endereço"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.6
+      },
+      {
+       "tipo": "caixa",
+       "txt": "saiu da conta",
+       "t": 0.6
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "← Voltar",
+       "t": 1,
+       "cor": "ambar"
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que aparece quando a próxima pessoa aperta Voltar?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "A página volta",
+   "falas": [
+    "A página com o endereço. O navegador guardou uma cópia.",
+    "Essa cópia, feita para dar velocidade, é o quésh. E sair da conta não apaga.",
+    "Repare: não é falha no login. A loja esqueceu de proibir o navegador de guardar."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/conta",
+     "linhas": [
+      {
+       "txt": "Endereço de entrega",
+       "t": 0
+      },
+      {
+       "txt": "Rua das Flores, 10",
+       "t": 0,
+       "cor": "verm"
+      }
+     ],
+     "larg": 520
+    },
+    {
+     "tipo": "nome",
+     "txt": "cache",
+     "def": "cópia guardada para não pedir a página de novo",
+     "t": 1,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Proibir de guardar",
+   "falas": [
+    "Quem proíbe é o cabeçalho de quésh, que vai junto com a resposta.",
+    "O guia pede este aqui, em toda página com dado privado.",
+    "O testador olha a resposta, e confere se ele está lá."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "cabeçalho pedido pelo guia",
+     "linhas": [
+      {
+       "txt": "Cache-Control: no-cache, no-store",
+       "t": 1,
+       "cor": "verde"
+      }
+     ],
+     "larg": 880,
+     "tam": 44
+    },
+    {
+     "tipo": "texto",
+     "txt": "cabeçalho de cache: pode guardar, ou não",
+     "t": 0,
+     "cor": "txt",
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Sair da conta não apaga o que o navegador guardou.",
+    "Procure senha guardada, token sem prazo, e página privada sem o cabeçalho.",
+    "Na leitura, você vê como fazer cada um desses testes."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Sair da conta não apaga o que ficou no navegador.",
+      "Confira senha guardada, prazo do token e cache.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

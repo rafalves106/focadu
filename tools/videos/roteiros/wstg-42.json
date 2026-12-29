@@ -1,0 +1,244 @@
+{
+ "rotulo": "Para onde o servidor vai buscar",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um valor no endereço",
+   "falas": [
+    "Na Vitrine, a loja do curso, uma página recebe um valor chamado fáil.",
+    "O Davi diz que ele só escolhe um arquivo da pasta.",
+    "A Carla pergunta: e se o Bruno trocar esse valor?"
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/index.php?file=content",
+     "linhas": [
+      {
+       "txt": "Conteúdo da página",
+       "t": 0.5
+      }
+     ],
+     "larg": 780
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Só escolhe um arquivo da pasta.",
+     "t": 1
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "E se trocar o valor?",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Quem busca é o servidor",
+   "falas": [
+    "Repare em quem faz a busca. Não é o navegador do Bruno.",
+    "É o servidor. Ele lê o valor, vai até o lugar, e traz o que achar.",
+    "E o servidor alcança lugares que o Bruno não alcança."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "Bruno",
+       "t": 0,
+       "icone": "pessoa"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5,
+       "txt": "file=..."
+      },
+      {
+       "tipo": "caixa",
+       "txt": "servidor",
+       "t": 1,
+       "icone": "servidor",
+       "cor": "ambar"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.3,
+       "txt": "vai buscar"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "?",
+       "t": 1.3,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "o servidor alcança o que o Bruno não alcança",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O valor aceita um endereço completo.",
+    "Pare e pense: que lugares você mandaria o servidor visitar?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "file=...",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 64
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que lugares você mandaria o servidor visitar?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Três destinos",
+   "falas": [
+    "Primeiro, um arquivo de outro site, para ver se a página aceita o que vem de fora.",
+    "Segundo, um arquivo do próprio servidor, com fáil, dois pontos, e três barras.",
+    "Terceiro, um serviço interno, que só o servidor enxerga."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "valor (exemplos do guia)",
+      "para onde vai"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "http://www.owasp.org/malicioustxt",
+        "outro site"
+       ],
+       "t": 0,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "file:///etc/passwd",
+        "o disco do servidor"
+       ],
+       "t": 1,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "http://localhost:8080",
+        "um serviço interno"
+       ],
+       "t": 2,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      }
+     ],
+     "larg": [
+      680,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Ler a resposta",
+   "falas": [
+    "Depois de cada envio, o Bruno compara o que a página devolve.",
+    "Se aparecer o conteúdo de um arquivo do servidor, ela leu o disco.",
+    "Se aparecer a resposta de um serviço interno, ela serviu de ponte."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "voltou um arquivo do servidor: leu o disco",
+       "t": 1,
+       "marca": "x"
+      },
+      {
+       "txt": "voltou um serviço interno: serviu de ponte",
+       "t": 2,
+       "marca": "x"
+      }
+     ],
+     "larg": 1000,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "A resposta à Carla",
+   "falas": [
+    "Então, o valor não escolhe só um arquivo da pasta.",
+    "Ele decide o que o servidor carrega, e de onde.",
+    "Por isso, a página só deveria aceitar nomes que ela já conhece."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "file decide o que o servidor carrega",
+     "t": 1,
+     "cor": "verm",
+     "tam": 50
+    },
+    {
+     "tipo": "texto",
+     "txt": "✓ aceitar só nomes conhecidos",
+     "t": 2,
+     "cor": "verde",
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Quem controla o valor manda o servidor buscar coisas.",
+    "Teste os três destinos: outro site, o disco, e os serviços internos.",
+    "Na leitura, você vê cada endereço do guia, e o que ele procura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Quem controla o valor manda o servidor buscar.",
+      "Teste três destinos: outro site, o disco e os serviços internos.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

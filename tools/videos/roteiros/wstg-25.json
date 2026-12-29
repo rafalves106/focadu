@@ -1,0 +1,225 @@
+{
+ "rotulo": "A porta que ninguém linkou",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um endereço no palpite",
+   "falas": [
+    "O Bruno está na Vitrine, a loja do curso. Nenhuma página mostra um link para a administração.",
+    "Ele digita o endereço por palpite: barra admin.",
+    "E abre uma página que cria contas, e muda a configuração."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/admin",
+     "linhas": [
+      {
+       "txt": "Criar conta",
+       "botao": true,
+       "t": 2
+      },
+      {
+       "txt": "Mudar configuração",
+       "botao": true,
+       "t": 2.4
+      }
+     ],
+     "larg": 640
+    },
+    {
+     "tipo": "texto",
+     "txt": "sem link em página nenhuma",
+     "t": 0.5,
+     "cor": "sec"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O Davi diz que não é falha, porque ninguém sabe o endereço.",
+    "Pare e pense: sem link, a página está protegida?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Ninguém sabe o endereço.",
+     "t": 0
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Sem link, a página está protegida?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Esconder não é proteger",
+   "falas": [
+    "Não está. O Bruno achou no palpite, e ela nem pediu login.",
+    "Essa é a interface de administração: a página usada para gerenciar o sistema.",
+    "O testador procura com palpites, no código da página, e na documentação do programa."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "interface de administração",
+     "def": "página usada para gerenciar o sistema",
+     "t": 1
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "palpites: /admin, /administrator",
+       "t": 2,
+       "marca": "?"
+      },
+      {
+       "txt": "comentários e links no código",
+       "t": 2.3,
+       "marca": "?"
+      },
+      {
+       "txt": "documentação do programa",
+       "t": 2.6,
+       "marca": "?"
+      }
+     ],
+     "larg": 760,
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Outra porta escondida",
+   "falas": [
+    "O mesmo acontece com os tipos de pedido. Cada tipo é um método HTTP.",
+    "A loja só usa dois: guét, para ler, e pôust, para enviar.",
+    "Mas o servidor pode aceitar outros, que ninguém lembrou de desligar."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "GET",
+       "t": 1,
+       "sub": "ler",
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "POST",
+       "t": 1.4,
+       "sub": "enviar",
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "PUT",
+       "t": 2,
+       "sub": "pôr um arquivo",
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "DELETE",
+       "t": 2.3,
+       "sub": "apagar",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Perguntar ao servidor",
+   "falas": [
+    "Para descobrir, existe o método óptions. Ele pergunta o que o servidor aceita.",
+    "Na pasta de imagens da Vitrine, o servidor aceita put, que coloca arquivos lá dentro.",
+    "Um método assim, que devia estar desligado, é um método perigoso."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "ilustração",
+     "linhas": [
+      {
+       "txt": "OPTIONS /imagens/",
+       "t": 0
+      },
+      {
+       "txt": "aceita: GET, POST, PUT",
+       "t": 1,
+       "cor": "verm"
+      }
+     ],
+     "larg": 660,
+     "tam": 42
+    },
+    {
+     "tipo": "nome",
+     "txt": "método perigoso",
+     "def": "permite alterar ou remover, e devia estar desligado",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O conserto",
+   "falas": [
+    "Na administração, só entra quem tem permissão, e com login.",
+    "Nos métodos, fica ligado só o que a aplicação usa."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "administração: só para quem pode, com login",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "métodos: só os que a aplicação usa",
+       "t": 1,
+       "marca": "ok"
+      }
+     ],
+     "larg": 960,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Um endereço sem link continua aberto.",
+    "Procure a administração, e pergunte ao servidor quais métodos ele aceita.",
+    "Na leitura, você vê como testar o método put com cuidado."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Um endereço sem link continua aberto.",
+      "Procure a administração e os métodos que ninguém usa.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

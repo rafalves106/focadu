@@ -1,0 +1,288 @@
+{
+ "rotulo": "Consertar a causa, e não só o ponto",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um aviso na busca",
+   "falas": [
+    "A ferramenta automática avisou de um problema na busca da Vitrine, a loja do curso.",
+    "O Bruno foi lá, e consertou a busca.",
+    "A ferramenta rodou de novo, e não avisou mais nada."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "ferramenta",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 150
+      },
+      {
+       "tipo": "troca",
+       "estados": [
+        {
+         "tipo": "term",
+         "titulo": "saída",
+         "linhas": [
+          {
+           "txt": "aviso  /busca",
+           "t": 0.4,
+           "cor": "verm"
+          }
+         ],
+         "larg": 560,
+         "tam": 44
+        },
+        {
+         "tipo": "term",
+         "titulo": "saída",
+         "linhas": [
+          {
+           "txt": "aviso  /busca",
+           "t": 1,
+           "cor": "verm"
+          },
+          {
+           "txt": "consertado pelo Bruno",
+           "t": 1,
+           "cor": "verde"
+          }
+         ],
+         "larg": 560,
+         "tam": 44,
+         "t": 1
+        },
+        {
+         "tipo": "term",
+         "titulo": "saída",
+         "linhas": [
+          {
+           "txt": "nenhum aviso",
+           "t": 2,
+           "cor": "verde"
+          }
+         ],
+         "larg": 560,
+         "tam": 44,
+         "t": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Semanas depois",
+   "falas": [
+    "Semanas depois, o mesmo tipo de problema apareceu no cadastro.",
+    "Outra página, o mesmo erro."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "/busca",
+       "t": 0,
+       "sub": "consertada",
+       "cor": "verde",
+       "icone": "navegador"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "/cadastro",
+       "t": 0.5,
+       "sub": "mesmo problema",
+       "cor": "verm",
+       "icone": "navegador"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O conserto da busca estava certo.",
+    "Pare e pense: por que o problema voltou em outra página?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "busca consertada, cadastro com o mesmo problema",
+     "t": 0,
+     "cor": "sec"
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Por que o problema voltou em outra página?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "A causa raiz",
+   "falas": [
+    "Porque o Bruno consertou o ponto, e não o motivo.",
+    "O motivo de fundo se chama causa raiz.",
+    "Enquanto ela existe, o problema nasce de novo em outro lugar."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "/busca",
+       "t": 0
+      },
+      {
+       "tipo": "caixa",
+       "txt": "/cadastro",
+       "t": 0,
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "próxima página",
+       "t": 2,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "↑",
+     "t": 1,
+     "cor": "verm",
+     "tam": 60
+    },
+    {
+     "tipo": "nome",
+     "txt": "causa raiz",
+     "def": "o motivo de fundo que fez o problema existir",
+     "t": 1,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "A janela aberta",
+   "falas": [
+    "E tem o tempo. O problema foi descoberto, e a correção ainda não foi instalada.",
+    "Esse período é a janela de vulnerabilidade.",
+    "O ataque pronto costuma sair antes de todos instalarem a correção."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "problema descoberto",
+       "t": 0,
+       "cor": "verm"
+      },
+      {
+       "txt": "ataque pronto",
+       "t": 2,
+       "cor": "verm"
+      },
+      {
+       "txt": "correção instalada",
+       "t": 0.6
+      }
+     ],
+     "faixa": {
+      "de": 0,
+      "ate": 2,
+      "txt": "janela de vulnerabilidade",
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Não há bala de prata",
+   "falas": [
+    "Nenhuma ferramenta resolve isso sozinha.",
+    "Ela serve como primeira passada, para achar o que está à vista.",
+    "Depois, a equipe procura a causa, e muda o jeito de desenvolver."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "primeira passada",
+       "t": 1,
+       "cor": "ambar",
+       "tam": 140
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "icone",
+       "nome": "lupa",
+       "leg": "achar a causa raiz",
+       "t": 2,
+       "tam": 140
+      },
+      {
+       "tipo": "seta",
+       "t": 2.5
+      },
+      {
+       "tipo": "icone",
+       "nome": "codigo",
+       "leg": "mudar o jeito de fazer",
+       "t": 2.5,
+       "tam": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Consertar só o ponto relatado deixa o problema voltar.",
+    "Use a ferramenta como primeira passada, e procure a causa raiz.",
+    "Na leitura, você vê por que as correções demoram a ser instaladas."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Consertar só o ponto deixa o problema voltar.",
+      "Procure a causa raiz de cada problema.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

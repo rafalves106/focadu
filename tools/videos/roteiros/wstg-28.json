@@ -1,0 +1,264 @@
+{
+ "rotulo": "Um papel para cada um",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um valor no navegador",
+   "falas": [
+    "O Bruno criou uma conta de cliente na Vitrine, a loja do curso.",
+    "No navegador, ele achou um cookie. Nele está escrito: rôul igual a cústomer, ou seja, papel de cliente.",
+    "O Davi diz que é só um rótulo."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "cookie da conta",
+     "linhas": [
+      {
+       "txt": "role=customer",
+       "t": 1,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 540,
+     "tam": 52
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "É só um rótulo.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O cookie está no navegador do Bruno. Ele consegue mudar o que está escrito.",
+    "Pare e pense: o que acontece se ele trocar cústomer por admin?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "cookie da conta",
+     "linhas": [
+      {
+       "txt": "role=customer",
+       "t": 0,
+       "cor": "sec"
+      },
+      {
+       "txt": "role=admin",
+       "t": 0.6,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 540,
+     "tam": 48
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "E se o Bruno trocar customer por admin?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Depende do servidor",
+   "falas": [
+    "Depende do que o servidor faz com esse valor.",
+    "Se ele confia no que veio do navegador, o Bruno vira administrador.",
+    "Se ele protege o valor com uma assinatura, a troca não funciona."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "servidor confia",
+       "t": 1,
+       "sub": "o cliente vira administrador",
+       "cor": "verm",
+       "icone": "aberto",
+       "larg": 500
+      },
+      {
+       "tipo": "caixa",
+       "txt": "servidor confere",
+       "t": 2,
+       "sub": "a troca não funciona",
+       "cor": "verde",
+       "icone": "cadeado",
+       "larg": 460
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Os nomes",
+   "falas": [
+    "O papel que a conta recebe ao nascer é o papel padrão.",
+    "Conseguir um poder acima do que a conta devia ter é uma escalada.",
+    "Mas atenção: descobrir que os papéis existem não é uma falha. A falha é conseguir mudar."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "papel padrão: o que a conta recebe ao nascer",
+     "t": 0,
+     "cor": "txt",
+     "tam": 44
+    },
+    {
+     "tipo": "nome",
+     "txt": "escalada",
+     "def": "conseguir um poder acima do que a conta devia ter",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "achar papéis não é falha",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Poder demais",
+   "falas": [
+    "Tem outro problema. Na Vitrine, a atendente ajuda os clientes.",
+    "E ela também consegue apagar as cópias de segurança. O trabalho dela não pede isso.",
+    "Para enxergar esses casos, o Bruno monta uma matriz de papéis."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "papel",
+      "ver pedido",
+      "apagar cópias"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "cliente",
+        "só o dele",
+        "não"
+       ],
+       "t": 2,
+       "cores": [
+        "txt",
+        "verde",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "atendente",
+        "sim",
+        "sim"
+       ],
+       "t": 2.3,
+       "cores": [
+        "txt",
+        "verde",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "administrador",
+        "sim",
+        "sim"
+       ],
+       "t": 2.6,
+       "cores": [
+        "txt",
+        "verde",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      340,
+      340,
+      360
+     ],
+     "t": 1.8
+    },
+    {
+     "tipo": "texto",
+     "txt": "exemplo do curso",
+     "t": 2,
+     "cor": "sec",
+     "tam": 28
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Nem o administrador",
+   "falas": [
+    "O administrador tem um papel administrativo: ele gerencia contas e configurações.",
+    "Mesmo ele não deveria fazer tudo sozinho.",
+    "Uma ação sensível pede uma segunda pessoa, ou uma segunda prova de quem está agindo."
+   ],
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "ação sensível",
+     "t": 0,
+     "icone": "alerta",
+     "cor": "ambar"
+    },
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "segunda pessoa aprova",
+       "t": 2,
+       "icone": "equipe"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "MFA",
+       "t": 2.5,
+       "sub": "segunda prova",
+       "icone": "chave"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Papel com poder demais, ou que se troca no navegador, vira ataque.",
+    "Tente mudar de papel, e confira se cada um tem só o que precisa.",
+    "Na leitura, você vê onde o guia manda procurar os papéis."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Se o papel se troca no navegador, o cliente se promove.",
+      "Cada papel com só o poder de que precisa.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

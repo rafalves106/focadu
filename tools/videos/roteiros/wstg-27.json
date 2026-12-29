@@ -1,0 +1,254 @@
+{
+ "rotulo": "Aberto demais, ou abandonado",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O arquivo com o segredo",
+   "falas": [
+    "No servidor da Vitrine, a loja do curso, há um arquivo de configuração.",
+    "Dentro dele está um token, que é uma chave de acesso.",
+    "E a permissão do arquivo diz: qualquer usuário do servidor pode ler."
+   ],
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "arquivo de configuração",
+     "t": 0,
+     "icone": "documento",
+     "sub": "token = ********",
+     "larg": 620
+    },
+    {
+     "tipo": "nome",
+     "txt": "permissão de arquivo",
+     "def": "quem pode ler, escrever ou executar",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Só a equipe entra?",
+   "falas": [
+    "A Carla diz que só a equipe entra nesse servidor.",
+    "Mas quem invadir por outra falha, mesmo com uma conta comum, também lê o token.",
+    "O conserto é ajustar a permissão, para só quem precisa ler."
+   ],
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Só a equipe entra ali.",
+     "t": 0
+    },
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "conta comum",
+       "t": 1,
+       "icone": "pessoa",
+       "cor": "verm"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.3,
+       "txt": "lê"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "token",
+       "t": 1.3,
+       "icone": "chave",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Na nuvem também",
+   "falas": [
+    "Com o armazenamento em nuvem, acontece o mesmo.",
+    "Os arquivos ficam num bâquet, que é como uma pasta no serviço de outra empresa.",
+    "Se ele estiver aberto, qualquer pessoa pode ler, ou até enviar arquivos."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "nuvem",
+       "leg": "armazenamento em nuvem",
+       "t": 0,
+       "cor": "verde",
+       "tam": 130
+      },
+      {
+       "tipo": "caixa",
+       "txt": "bucket",
+       "t": 1,
+       "sub": "a pasta do serviço",
+       "icone": "pasta"
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "ler um arquivo",
+       "t": 2,
+       "marca": "?"
+      },
+      {
+       "txt": "enviar um arquivo de teste",
+       "t": 2.5,
+       "marca": "?"
+      }
+     ],
+     "larg": 680,
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora, outro caso. A equipe fez uma promoção em promo ponto vitrine, num serviço de fora.",
+    "A promoção acabou, e a equipe cancelou o serviço. O nome continua apontando para lá.",
+    "Pare e pense: sobrou alguma coisa para alguém tomar?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "promo.vitrine.lab",
+       "t": 0,
+       "cor": "ambar",
+       "larg": 420
+      },
+      {
+       "tipo": "seta",
+       "t": 1,
+       "txt": "aponta para"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "serviço cancelado",
+       "t": 1,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Sobrou alguma coisa para alguém tomar?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Sobrou o nome",
+   "falas": [
+    "Sobrou o nome. Um atacante cria uma conta naquele mesmo serviço, e pede esse endereço.",
+    "Se o serviço não conferir de quem é o nome, a página dele aparece no endereço da Vitrine.",
+    "Isso é o sâb domein têikôuver."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "promo.vitrine.lab",
+       "t": 0,
+       "cor": "ambar",
+       "larg": 420
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "página falsa",
+       "t": 1,
+       "cor": "verm",
+       "icone": "alerta"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "subdomain takeover",
+     "def": "tomar o controle de um subdomínio da vítima",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O conserto",
+   "falas": [
+    "Apagar o serviço não resolve. É preciso apagar também o apontamento do nome.",
+    "E rever essa lista de tempos em tempos."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "cancelar o serviço",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "remover o registro do DNS",
+       "t": 0.5,
+       "marca": "ok"
+      },
+      {
+       "txt": "rever a lista de tempos em tempos",
+       "t": 1,
+       "marca": "ok"
+      }
+     ],
+     "larg": 820,
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "O que ficou aberto demais, ou abandonado, vira entrada.",
+    "Confira as permissões, e remova os nomes que apontam para o que já não existe.",
+    "Na leitura, você vê como testar cada caso com segurança."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Aberto demais, ou abandonado, vira entrada.",
+      "Confira permissões e remova nomes sem serviço.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

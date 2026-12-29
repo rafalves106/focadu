@@ -1,0 +1,256 @@
+{
+ "rotulo": "Quando testar",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Uma página esquecida",
+   "falas": [
+    "Na Vitrine, a loja do curso, existe uma página interna que ficou aberta.",
+    "Ela nasceu quando alguém escreveu o código.",
+    "Mas só foi vista semanas depois, com a loja já no ar."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/beta/",
+     "larg": 640,
+     "cor": "verm",
+     "linhas": [
+      {
+       "txt": "Área interna"
+      },
+      {
+       "txt": "aberta para qualquer pessoa",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "tempo",
+     "t": 1,
+     "itens": [
+      {
+       "txt": "escrita no código",
+       "t": 1,
+       "cor": "verm"
+      },
+      {
+       "txt": "semanas",
+       "t": 1.5,
+       "cor": "sec"
+      },
+      {
+       "txt": "vista com a loja no ar",
+       "t": 2,
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "As etapas",
+   "falas": [
+    "Todo sistema passa por etapas. Na Vitrine são cinco: plano, projeto, código, teste, e site no ar.",
+    "Esse conjunto tem nome: ciclo de desenvolvimento.",
+    "E a Vitrine só olha a segurança na última etapa."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "plano",
+       "t": 0.4
+      },
+      {
+       "txt": "projeto",
+       "t": 0.5
+      },
+      {
+       "txt": "código",
+       "t": 0.6
+      },
+      {
+       "txt": "teste",
+       "t": 0.7
+      },
+      {
+       "txt": "site no ar",
+       "t": 0.85
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "ciclo de desenvolvimento",
+     "def": "as etapas de um sistema, do plano ao uso",
+     "t": 1
+    },
+    {
+     "tipo": "texto",
+     "txt": "segurança: só no fim",
+     "cor": "verm",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "s1",
+   "titulo": "Pare e pense",
+   "falas": [
+    "A página podia ter sido achada no código, no teste, ou com o site no ar.",
+    "Pare e pense: em qual desses momentos custava menos corrigir?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "no código",
+       "icone": "codigo",
+       "t": 0.2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "no teste",
+       "icone": "lupa",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "no ar",
+       "icone": "nuvem",
+       "t": 0.8
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Onde custava menos corrigir a página?"
+    }
+   ]
+  },
+  {
+   "k": "s2",
+   "titulo": "O custo cresce",
+   "falas": [
+    "No código. Ali, basta mudar o que ainda está sendo escrito, e ninguém de fora viu nada.",
+    "Quanto mais tarde a equipe acha o problema, mais coisas precisa mexer.",
+    "O guia chama atenção para isso: o custo de correção cresce ao longo do ciclo."
+   ],
+   "pecas": [
+    {
+     "tipo": "barras",
+     "alt": 280,
+     "itens": [
+      {
+       "txt": "no código",
+       "v": 1,
+       "t": 0
+      },
+      {
+       "txt": "no teste",
+       "v": 2,
+       "t": 1,
+       "cor": "ambar"
+      },
+      {
+       "txt": "no ar",
+       "v": 3.6,
+       "t": 1.5,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "custo de correção: a figura só mostra que cresce, sem valores",
+     "t": 2,
+     "cor": "sec",
+     "tam": 38
+    }
+   ]
+  },
+  {
+   "k": "s3",
+   "titulo": "O que o guia manda",
+   "falas": [
+    "Por isso, o guia não manda só testar mais cedo.",
+    "Ele manda pôr segurança em cada etapa.",
+    "O que escapa de uma etapa aparece na seguinte, antes de chegar ao ar."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 26,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "plano",
+       "t": 1,
+       "tam": 110
+      },
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "projeto",
+       "t": 1.2,
+       "tam": 110
+      },
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "código",
+       "t": 1.4,
+       "tam": 110
+      },
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "teste",
+       "t": 1.6,
+       "tam": 110
+      },
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "site no ar",
+       "t": 1.8,
+       "tam": 110
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "um teste de segurança em cada etapa",
+     "cor": "verde",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "s4",
+   "titulo": "O que levar",
+   "falas": [
+    "Testar só com o site no ar é pouco eficaz, e caro.",
+    "Ponha um teste de segurança em cada etapa do ciclo.",
+    "Na leitura, você vê como o guia explica isso, e onde a Vitrine põe cada teste."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Testar só com o site no ar é pouco eficaz e caro.",
+      "Ponha segurança em cada etapa do ciclo.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

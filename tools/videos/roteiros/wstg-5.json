@@ -1,0 +1,275 @@
+{
+ "rotulo": "O que testar",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Toda semana",
+   "falas": [
+    "Toda semana, o Bruno testa a Vitrine, a loja do curso.",
+    "Ele é o testador: a pessoa que executa os testes, e decide o que os resultados significam.",
+    "Ele confere páginas e formulários. E conclui: o site passou."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "Bruno, testador",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 170
+      },
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo",
+       "linhas": [
+        {
+         "txt": "Páginas  ✓",
+         "t": 2,
+         "cor": "verde"
+        },
+        {
+         "txt": "Formulários  ✓",
+         "t": 2.3,
+         "cor": "verde"
+        }
+       ],
+       "larg": 480
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "“o site passou”",
+     "t": 2.6,
+     "cor": "verde",
+     "tam": 56
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Naquela mesma semana",
+   "falas": [
+    "Na mesma semana, alguém da equipe abriu um e-mail falso.",
+    "Uma pessoa que saiu da empresa continuou com o acesso.",
+    "E ninguém percebeu, porque ninguém testou isso."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 90,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "carta",
+       "leg": "e-mail falso aberto",
+       "t": 0,
+       "cor": "verm",
+       "tam": 160
+      },
+      {
+       "tipo": "icone",
+       "nome": "chave",
+       "leg": "acesso de quem já saiu",
+       "t": 1,
+       "cor": "verm",
+       "tam": 160
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "ninguém testou isso",
+     "t": 2,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O teste do site estava certo. O site passou mesmo.",
+    "Pare e pense: dá para dizer que a loja está segura?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Bruno",
+     "txt": "O site passou."
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Então a loja está segura?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Três fatores",
+   "falas": [
+    "Não dá. O software nasce de três coisas, e o guia manda testar as três.",
+    "As pessoas, que precisam saber evitar o erro.",
+    "O processo, que são as regras escritas. E a tecnologia, que é o site."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 70,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "equipe",
+       "leg": "pessoas",
+       "t": 1,
+       "tam": 140
+      },
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "processo",
+       "t": 2,
+       "cor": "ambar",
+       "tam": 140
+      },
+      {
+       "tipo": "icone",
+       "nome": "navegador",
+       "leg": "tecnologia",
+       "t": 2.6,
+       "tam": 140
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "pessoas, processo e tecnologia",
+     "t": 2.8,
+     "cor": "verde",
+     "tam": 56
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "O que cada um mostra",
+   "falas": [
+    "O e-mail falso é do fator pessoas.",
+    "O acesso de quem saiu é do fator processo: faltou cumprir uma regra.",
+    "O Bruno só olhou o terceiro fator."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "o que aconteceu",
+      "fator",
+      "foi testado?"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "e-mail falso aberto",
+        "pessoas",
+        "não"
+       ],
+       "t": 0,
+       "cores": [
+        "txt",
+        "txt",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "acesso de quem saiu",
+        "processo",
+        "não"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "txt",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "páginas e formulários",
+        "tecnologia",
+        "sim"
+       ],
+       "t": 2,
+       "cores": [
+        "txt",
+        "txt",
+        "verde"
+       ]
+      }
+     ],
+     "larg": [
+      480,
+      300,
+      300
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Testar os três",
+   "falas": [
+    "Para as pessoas, veja se a equipe tem preparo para reconhecer o perigo.",
+    "Para o processo, veja se existe regra escrita, e se todos sabem seguir.",
+    "Para a tecnologia, veja se o site mostra que o processo funcionou."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "pessoas: a equipe tem preparo?",
+       "t": 0,
+       "marca": "?"
+      },
+      {
+       "txt": "processo: há regra escrita, e todos seguem?",
+       "t": 1,
+       "marca": "?"
+      },
+      {
+       "txt": "tecnologia: o processo funcionou na prática?",
+       "t": 2,
+       "marca": "?"
+      }
+     ],
+     "larg": 980
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Testar só o site dá um quadro incompleto da segurança.",
+    "Teste pessoas, processo e tecnologia.",
+    "Na leitura, você vê a comparação que o guia faz com o teste de carros."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Testar só o site dá um quadro incompleto.",
+      "Teste pessoas, processo e tecnologia.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

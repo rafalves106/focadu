@@ -1,0 +1,253 @@
+{
+ "rotulo": "O que só o código mostra",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Nenhum aviso",
+   "falas": [
+    "A Vitrine, a loja do curso, tem um link que vem de uma loja parceira, e loga a pessoa sozinha.",
+    "A Marta rodou uma ferramenta que testa o site por fora. Ela não achou nada.",
+    "A Carla pergunta: então, podemos dormir tranquilos?"
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "loja parceira",
+       "t": 0,
+       "icone": "carrinho"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5,
+       "txt": "link"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "Vitrine",
+       "t": 0.5,
+       "icone": "navegador",
+       "sub": "entra logado"
+      }
+     ]
+    },
+    {
+     "tipo": "term",
+     "titulo": "ferramenta por fora",
+     "linhas": [
+      {
+       "txt": "nenhum aviso",
+       "t": 1,
+       "cor": "verde"
+      }
+     ],
+     "larg": 520,
+     "tam": 40,
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Um exemplo do guia",
+   "falas": [
+    "O guia conta um caso. Um site recebe um campo chamado mágic.",
+    "Quem manda o valor certo, de trinta caracteres, entra como administrador.",
+    "É um acesso escondido, deixado por quem fez o sistema. O nome disso é porta dos fundos."
+   ],
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "magic = ??????????????????????????????",
+     "t": 0,
+     "sub": "30 caracteres",
+     "icone": "chave"
+    },
+    {
+     "tipo": "seta",
+     "t": 1
+    },
+    {
+     "tipo": "nome",
+     "txt": "porta dos fundos",
+     "def": "acesso escondido, deixado por quem fez o sistema",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "A ferramenta só pode tentar valores, um por um.",
+    "Pare e pense: ela consegue achar essa porta?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "tentativas",
+     "linhas": [
+      {
+       "txt": "magic = a",
+       "t": 0
+      },
+      {
+       "txt": "magic = b",
+       "t": 0.2
+      },
+      {
+       "txt": "magic = c",
+       "t": 0.4
+      },
+      {
+       "txt": "...",
+       "t": 0.6,
+       "cor": "sec"
+      }
+     ],
+     "larg": 460,
+     "tam": 40
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "A ferramenta por fora consegue achar essa porta?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "No código, salta aos olhos",
+   "falas": [
+    "Não consegue. Seriam trilhões de pedidos.",
+    "Mas olhe o código. A chave está escrita na primeira linha.",
+    "E a terceira linha abre a tela de administrador. Quem lê o código acha isso rápido."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "código do exemplo do guia",
+     "linhas": [
+      {
+       "txt": "String magic = \"sf8g7sfjdsurtsdieerwqredsgnfg8d\";",
+       "t": 1,
+       "cor": "verm"
+      },
+      {
+       "txt": "boolean admin = magic.equals(",
+       "t": 1.3
+      },
+      {
+       "txt": "    request.getParameter(\"magic\"));",
+       "t": 1.3
+      },
+      {
+       "txt": "if (admin) doAdmin( request, response);",
+       "t": 2,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 1100,
+     "tam": 34
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "A ferramenta que lê o código",
+   "falas": [
+    "Também existe ferramenta que lê o código sem rodar o sistema. É a análise estática de código.",
+    "Ela ajuda, mas tem dois limites.",
+    "Ela não vê uma falha de projeto, que é um erro na ideia. E o que ela aponta pede confirmação manual."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "análise estática de código",
+     "def": "ferramenta que lê o código sem rodar o sistema",
+     "t": 0
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "não vê falha de projeto: erro na ideia, e não numa linha",
+       "t": 2,
+       "marca": "x"
+      },
+      {
+       "txt": "pede confirmação manual: repetir à mão para ver se é real",
+       "t": 2.5,
+       "marca": "?"
+      }
+     ],
+     "larg": 1080,
+     "tam": 38
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "A resposta à Carla",
+   "falas": [
+    "Então, ainda não dá para dormir tranquilo.",
+    "A Vitrine ganha mais com as três juntas: a ferramenta por fora, a que lê o código, e uma pessoa lendo."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "testa por fora",
+       "t": 1,
+       "cor": "ambar",
+       "tam": 120
+      },
+      {
+       "tipo": "icone",
+       "nome": "codigo",
+       "leg": "lê o código",
+       "t": 1.3,
+       "cor": "verde",
+       "tam": 120
+      },
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "entende o contexto",
+       "t": 1.6,
+       "cor": "txt",
+       "tam": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Quando a ferramenta não aponta nada, isso não prova que não há nada.",
+    "Junte o teste por fora, a ferramenta que lê o código, e a leitura à mão.",
+    "Na leitura, você vê o segundo exemplo do guia: um código de entrada fraco."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "“Não apontou nada” não é “não há nada”.",
+      "Junte teste por fora, leitura automática e leitura à mão.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "rotulo": "O login que entrega quem existe",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Primeira tentativa",
+   "falas": [
+    "O Bruno está no login da Vitrine, a loja do curso.",
+    "Ele usa uma conta que existe, com a senha errada.",
+    "A resposta é: senha incorreta."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/login",
+     "linhas": [
+      {
+       "txt": "Usuário: ana",
+       "t": 1
+      },
+      {
+       "txt": "Senha: ******",
+       "t": 1
+      },
+      {
+       "txt": "Senha incorreta",
+       "t": 2,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 560
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Segunda tentativa",
+   "falas": [
+    "Agora, um nome inventado, com qualquer senha.",
+    "E a resposta muda: usuário não encontrado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 30,
+     "itens": [
+      {
+       "tipo": "janela",
+       "url": "conta que existe",
+       "linhas": [
+        {
+         "txt": "Usuário: ana"
+        },
+        {
+         "txt": "Senha incorreta",
+         "cor": "ambar"
+        }
+       ],
+       "larg": 460
+      },
+      {
+       "tipo": "janela",
+       "url": "nome inventado",
+       "linhas": [
+        {
+         "txt": "Usuário: xyz",
+         "t": 0
+        },
+        {
+         "txt": "Usuário não encontrado",
+         "t": 1,
+         "cor": "verm"
+        }
+       ],
+       "larg": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O Davi diz que as mensagens só ajudam o cliente.",
+    "Pare e pense: o que essas duas respostas contam a um estranho?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "Senha incorreta",
+       "t": 0,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "Usuário não encontrado",
+       "t": 0,
+       "cor": "verm",
+       "larg": 480
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que essas duas respostas contam a um estranho?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Contam quem existe",
+   "falas": [
+    "Contam quem tem conta. Senha incorreta quer dizer que o usuário existe.",
+    "Com muitos nomes, o estranho monta a lista das contas. Isso é a enumeração de usuários.",
+    "E a pista é a diferença de resposta. Pode ser no texto, no tamanho, ou no tempo."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "ana: senha incorreta",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "xyz: não encontrado",
+       "t": 0.5,
+       "marca": "x"
+      }
+     ],
+     "larg": 600,
+     "tam": 42
+    },
+    {
+     "tipo": "nome",
+     "txt": "enumeração de usuários",
+     "def": "descobrir quais contas existem pelas respostas",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "diferença de resposta: texto, tamanho ou tempo",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "De onde vêm os nomes?",
+   "falas": [
+    "Muitas empresas usam uma regra, como a inicial do nome mais o sobrenome.",
+    "No exemplo do guia, Joe Bloggs vira jota bloggs. Então, Fred Nurks vira éfe nurks.",
+    "Sabendo o nome de alguém, dá para deduzir a conta. Esse é o padrão de nome."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "pessoa",
+      "conta"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "Joe Bloggs",
+        "jbloggs"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "Fred Nurks",
+        "fnurks"
+       ],
+       "t": 1.5,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      420,
+      380
+     ],
+     "t": 0.5
+    },
+    {
+     "tipo": "texto",
+     "txt": "padrão de nome: a regra que forma os nomes",
+     "t": 2,
+     "cor": "verde",
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "A mesma resposta",
+   "falas": [
+    "O conserto é a resposta genérica: a mesma mensagem para qualquer erro.",
+    "Usuário ou senha inválidos. Ela não diz qual dos dois está errado.",
+    "Assim, uma lista de nomes comuns não confirma nada."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 30,
+     "itens": [
+      {
+       "tipo": "janela",
+       "url": "conta que existe",
+       "linhas": [
+        {
+         "txt": "Usuário: ana"
+        },
+        {
+         "txt": "Usuário ou senha inválidos",
+         "t": 1,
+         "cor": "verde"
+        }
+       ],
+       "larg": 540
+      },
+      {
+       "tipo": "janela",
+       "url": "nome inventado",
+       "linhas": [
+        {
+         "txt": "Usuário: xyz"
+        },
+        {
+         "txt": "Usuário ou senha inválidos",
+         "t": 1,
+         "cor": "verde"
+        }
+       ],
+       "larg": 540
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "lista de nomes: não confirma mais nada",
+     "t": 2,
+     "cor": "sec",
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Se a resposta muda, o login entrega quem tem conta.",
+    "Compare as respostas, e peça a mesma mensagem para todo erro.",
+    "Na leitura, você vê os outros sinais, como o tempo e o endereço."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Se a resposta muda, o login entrega quem existe.",
+      "Peça a mesma mensagem para todo erro.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

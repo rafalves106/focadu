@@ -1,0 +1,295 @@
+{
+ "rotulo": "O que já vazou sem ataque",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Sem tocar no site",
+   "falas": [
+    "O Bruno vai começar a estudar a Vitrine, a loja do curso.",
+    "Mas ele quer começar sem mexer nela.",
+    "A Marta lembra do buscador, como o Google. Ele já visitou a loja antes."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "Bruno",
+       "t": 0,
+       "cor": "verde",
+       "tam": 120
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "icone",
+       "nome": "lupa",
+       "leg": "buscador",
+       "t": 2,
+       "cor": "ambar",
+       "tam": 140
+      },
+      {
+       "tipo": "seta",
+       "t": 2.5
+      },
+      {
+       "tipo": "icone",
+       "nome": "navegador",
+       "leg": "Vitrine",
+       "t": 0.5,
+       "cor": "txt",
+       "tam": 140
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "buscador: site que guarda páginas da internet",
+     "t": 2.5,
+     "cor": "sec",
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O robô guarda tudo",
+   "falas": [
+    "O robô do buscador segue os links, de página em página, e guarda o que acha.",
+    "Ele não sabe o que era para ser público.",
+    "Se a página de testes tinha um link, ela pode estar guardada também."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "segue os links",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 120
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "produtos",
+       "t": 0.5,
+       "cor": "verde"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.7
+      },
+      {
+       "tipo": "caixa",
+       "txt": "ajuda",
+       "t": 0.7,
+       "cor": "verde"
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "página de testes",
+       "t": 2,
+       "cor": "verm",
+       "icone": "alerta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pesquisar só um site",
+   "falas": [
+    "Para olhar um site só, existe o operador de busca, uma palavra que filtra o resultado.",
+    "Este é o exemplo do guia: site, dois pontos, e o endereço.",
+    "Se aparecer o que não devia estar à vista, é um vazamento de informação."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "buscador",
+     "linhas": [
+      {
+       "txt": "site:owasp.org",
+       "t": 1,
+       "cor": "verde",
+       "botao": true
+      }
+     ],
+     "larg": 680
+    },
+    {
+     "tipo": "nome",
+     "txt": "vazamento de informação",
+     "def": "dado que não devia estar à vista, e está",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora, a página. No código dela, alguém deixou este comentário.",
+    "Pare e pense: ele aparece para quem visita a página?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "comentário (exemplo do guia)",
+     "linhas": [
+      {
+       "txt": "<!-- Use the DB administrator password",
+       "t": 0.3,
+       "cor": "ambar"
+      },
+      {
+       "txt": "for testing:  f@keP@a$$w0rD -->",
+       "t": 0.3,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 960,
+     "tam": 38
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Este comentário aparece para quem visita a página?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Não aparece, mas foi entregue",
+   "falas": [
+    "Na tela, não aparece. O navegador ignora o comentário.",
+    "Mas ele veio junto, no código-fonte da página, que qualquer visitante recebe.",
+    "Basta pedir para ver o código, e a senha está lá."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo/login",
+       "linhas": [
+        {
+         "txt": "E-mail"
+        },
+        {
+         "txt": "Senha"
+        },
+        {
+         "txt": "Entrar",
+         "botao": true
+        }
+       ],
+       "larg": 380
+      },
+      {
+       "tipo": "term",
+       "titulo": "código-fonte da página",
+       "linhas": [
+        {
+         "txt": "<form> ...",
+         "t": 1
+        },
+        {
+         "txt": "<!-- senha de teste -->",
+         "t": 2,
+         "cor": "verm"
+        },
+        {
+         "txt": "<script> ... </script>",
+         "t": 1
+        }
+       ],
+       "larg": 600,
+       "tam": 34,
+       "t": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O JavaScript também conta",
+   "falas": [
+    "No Djava Script da página, acontece o mesmo.",
+    "Ali podem ficar chaves, endereços internos, e o caminho de uma página de administração.",
+    "Nada disso foi atacado. O próprio site entregou."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "chaves de acesso",
+       "t": 1,
+       "marca": "x"
+      },
+      {
+       "txt": "endereços internos",
+       "t": 1.3,
+       "marca": "x"
+      },
+      {
+       "txt": "caminho da página de administração",
+       "t": 1.6,
+       "marca": "x"
+      }
+     ],
+     "larg": 820,
+     "tam": 46
+    },
+    {
+     "tipo": "texto",
+     "txt": "o próprio site entregou",
+     "t": 2,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "O que não aparece na tela pode estar à vista de todos.",
+    "Procure no buscador e no código da página, antes de qualquer ataque.",
+    "Na leitura, você vê o que o guia manda procurar em cada lugar."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Não aparecer na tela não é estar escondido.",
+      "Procure no buscador e no código-fonte da página.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "rotulo": "A senha no caminho",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O caminho da senha",
+   "falas": [
+    "Quando alguém entra na Vitrine, a loja do curso, a senha viaja.",
+    "Ela sai do navegador, passa pela rede, e chega ao servidor.",
+    "Enquanto viaja, ela é uma senha em trânsito."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "navegador",
+       "t": 0,
+       "icone": "navegador"
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "rede",
+       "t": 1,
+       "icone": "nuvem"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "servidor",
+       "t": 1.5,
+       "icone": "servidor"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "senha em trânsito",
+     "def": "a senha enquanto viaja até o servidor",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Tirando uma letra",
+   "falas": [
+    "O Bruno quer saber se o caminho é seguro.",
+    "Ele tira a letra s do endereço, e entra com uma conta de teste.",
+    "O Davi diz que o site tem certificado, e que a senha já vai protegida."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "caixa",
+       "txt": "https://vitrine.lab/login",
+       "t": 0,
+       "cor": "verde",
+       "icone": "cadeado"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "http://vitrine.lab/login",
+       "t": 1,
+       "cor": "verm",
+       "icone": "aberto"
+      }
+     ]
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Tem certificado. Está protegida.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Este é o pedido que saiu do navegador.",
+    "Pare e pense: a senha vai protegida?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "ilustração do pedido",
+     "linhas": [
+      {
+       "txt": "POST http://vitrine.lab/login",
+       "t": 0.2
+      },
+      {
+       "txt": "usuario=teste&senha=azul123",
+       "t": 0.6,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 820,
+     "tam": 40
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Olhando este pedido, a senha vai protegida?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Dá para ler",
+   "falas": [
+    "Não vai. O pedido saiu sem cifra, e a senha está escrita ali.",
+    "Quem estiver ouvindo a rede lê tudo. É um canal sem cifra.",
+    "O teste passa só se o pedido sair com a letra s, mesmo forçando o endereço."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "canal sem cifra",
+     "def": "conexão que pode ser lida por quem está no caminho",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "pedido sai por http://",
+       "t": 1.8,
+       "marca": "x"
+      },
+      {
+       "txt": "pedido sai por https://",
+       "t": 2,
+       "marca": "ok"
+      }
+     ],
+     "larg": 640,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "E depois do login?",
+   "falas": [
+    "Digamos que o login esteja cifrado. Ainda não acabou.",
+    "Depois de entrar, o navegador manda um token em cada pedido, para dizer quem você é.",
+    "Se uma página abrir sem cifra, o token vai junto. E quem lê o token usa a conta."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "login",
+       "t": 0,
+       "sub": "https",
+       "cor": "verde"
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "loja",
+       "t": 1,
+       "sub": "http",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "caixa",
+     "txt": "token",
+     "t": 1.4,
+     "icone": "chave",
+     "cor": "ambar",
+     "sub": "diz quem você é"
+    },
+    {
+     "tipo": "texto",
+     "txt": "quem lê o token usa a conta",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O site inteiro",
+   "falas": [
+    "Por isso, o teste inclui o cadastro, a troca de senha, e a loja depois do login.",
+    "E o conserto é usar a conexão cifrada no site inteiro."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "login",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "cadastro",
+       "t": 0.2,
+       "marca": "ok"
+      },
+      {
+       "txt": "troca de senha",
+       "t": 0.4,
+       "marca": "ok"
+      },
+      {
+       "txt": "tudo depois do login",
+       "t": 0.7,
+       "marca": "ok"
+      }
+     ],
+     "larg": 600,
+     "tam": 44
+    },
+    {
+     "tipo": "texto",
+     "txt": "HTTPS no site inteiro",
+     "t": 1,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Ter certificado não garante que a senha viaje protegida.",
+    "Force o endereço sem a letra s, e olhe por onde o pedido sai.",
+    "Na leitura, você vê os quatro momentos em que uma credencial viaja."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Certificado não garante a senha protegida.",
+      "Force o http e veja por onde o pedido sai.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

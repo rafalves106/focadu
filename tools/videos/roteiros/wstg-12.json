@@ -1,0 +1,249 @@
+{
+ "rotulo": "Conferir a ferramenta e ler o código",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "A lista pronta",
+   "falas": [
+    "A ferramenta automática rodou na Vitrine, a loja do curso, e entregou uma lista de avisos.",
+    "O Bruno quer mandar a lista do jeito que veio.",
+    "A Carla pergunta: quem conferiu se esses avisos são reais?"
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 130
+      },
+      {
+       "tipo": "term",
+       "titulo": "avisos",
+       "linhas": [
+        {
+         "txt": "falha na busca",
+         "t": 0.4
+        },
+        {
+         "txt": "falha no cadastro",
+         "t": 0.6
+        },
+        {
+         "txt": "falha no carrinho",
+         "t": 0.8
+        }
+       ],
+       "larg": 480
+      }
+     ]
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Quem conferiu se são reais?",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Um por um",
+   "falas": [
+    "O Bruno decide testar cada aviso.",
+    "No cadastro, a falha existe. No carrinho, também.",
+    "Mas na busca, ele tenta, tenta de novo, e nada acontece."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "falha no cadastro",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "falha no carrinho",
+       "t": 1.6,
+       "marca": "ok"
+      },
+      {
+       "txt": "falha na busca",
+       "t": 2,
+       "marca": "x",
+       "tmarca": 2.6
+      }
+     ],
+     "larg": 620,
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O aviso diz que há falha. O teste diz que não há.",
+    "Pare e pense: o que fazer com esse aviso?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "falha na busca",
+     "t": 0,
+     "icone": "alerta",
+     "cor": "ambar"
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que fazer com o aviso da busca?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Falso positivo",
+   "falas": [
+    "Tirar da lista. Ele é um falso positivo: o aviso de uma falha que não existe.",
+    "Se ele ficasse, quem lê descobriria o erro, e duvidaria dos outros avisos.",
+    "E os outros eram reais."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "falso positivo",
+     "def": "aviso de uma falha que não existe",
+     "t": 0,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "um aviso errado enfraquece os certos",
+     "t": 1,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Só por fora",
+   "falas": [
+    "Tem outro problema. A ferramenta testou só por fora, sem ver o código.",
+    "Esse é o teste de caixa-preta.",
+    "Um desconto que só vale numa certa combinação de itens pode nunca ser testado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "icone",
+         "nome": "navegador",
+         "leg": "o que ela viu",
+         "t": 0,
+         "cor": "verde",
+         "tam": 140
+        }
+       ]
+      },
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "icone",
+         "nome": "codigo",
+         "leg": "o que ela não viu",
+         "t": 0.6,
+         "cor": "verm",
+         "tam": 140
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "caixa-preta: sem conhecer o código",
+     "t": 1,
+     "cor": "txt"
+    },
+    {
+     "tipo": "texto",
+     "txt": "se tem A, e tem B, e não tem C: desconto",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Com o código à mão",
+   "falas": [
+    "Então, o Bruno pede o código, e faz a revisão de código.",
+    "Ele lê o código atrás de falhas, sem rodar o sistema.",
+    "Assim cresce a cobertura, que é a parte do sistema que os testes alcançaram."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "revisão de código",
+     "def": "ler o código atrás de falhas, sem rodar o sistema",
+     "t": 0
+    },
+    {
+     "tipo": "barras",
+     "alt": 150,
+     "itens": [
+      {
+       "txt": "só por fora",
+       "v": 1,
+       "t": 2,
+       "cor": "ambar"
+      },
+      {
+       "txt": "com o código",
+       "v": 2,
+       "t": 2.4
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "cobertura (ilustração, sem medida)",
+     "t": 2.4,
+     "cor": "sec",
+     "tam": 34
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "A lista da ferramenta não é o teste. Confira cada aviso.",
+    "E peça o código, para achar o que o teste por fora não alcança.",
+    "Na leitura, você vê por que uma revisão superficial é perigosa."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Confira cada aviso da ferramenta.",
+      "Peça o código: o teste por fora não alcança tudo.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}
