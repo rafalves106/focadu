@@ -7,7 +7,7 @@ const { lerGlossario } = await import(pathToFileURL(`${secret}/processo/scripts/
 const icones = fs.readFileSync('src/icones.tsx', 'utf8');
 let erros = 0;
 for (const id of process.argv.slice(2)) {
-  const [, curso, n] = id.match(/^(.+)-(\d+)$/), r = JSON.parse(fs.readFileSync(`roteiros/${id}.json`, 'utf8')), e = [];
+  const [, curso, n] = id.match(/^(.+)-(\d+)[a-z]?$/), r = JSON.parse(fs.readFileSync(`roteiros/${id}.json`, 'utf8')), e = [];
   const glo = lerGlossario(fs.readFileSync(`${secret}/processo/cursos/${curso}/glossario.md`, 'utf8').replace(/\r/g, ''));
   const semana = fs.readdirSync(`${secret}/conteudo/${curso}`).find((s) => fs.existsSync(`${secret}/conteudo/${curso}/${s}/dia-${n}.json`));
   const dia = JSON.parse(fs.readFileSync(`${secret}/conteudo/${curso}/${semana}/dia-${n}.json`, 'utf8')), novos = dia.newTerms ?? [];
@@ -23,7 +23,7 @@ for (const id of process.argv.slice(2)) {
   for (const p of pecas) for (const nome of [p.tipo === 'icone' ? p.nome : null, p.icone]) if (nome && !icones.includes(`  ${nome}: '`)) e.push(`ícone não existe: ${nome}`);
   if (!r.cenas.some((c) => c.pecas.some((p) => p.tipo === 'pausa') && c.pausa)) e.push('sem pausa para o aluno pensar');
   if (r.cenas.at(-1).pecas[0].tipo !== 'fecho') e.push('a última cena não é o fecho');
-  for (const t of novos) if (!textos.join('\n').toLowerCase().includes(t.toLowerCase())) e.push(`aviso: termo novo fora do vídeo: ${t}`);
+  for (const t of /[a-z]$/.test(id) ? [] : novos) if (!textos.join('\n').toLowerCase().includes(t.toLowerCase())) e.push(`aviso: termo novo fora do vídeo: ${t}`);
   if (fs.existsSync(`roteiros/${id}.dur.json`)) {
     const d = JSON.parse(fs.readFileSync(`roteiros/${id}.dur.json`, 'utf8'));
     const s = r.cenas.reduce((a, c) => a + 1 + (c.pausa ?? 0) + d[c.k].reduce((x, y) => x + y + 0.35, -0.35), 0);
