@@ -105,7 +105,7 @@ public class GetCourseDetailUseCase
                     .OrderBy(d => d.DayNumber)
                     .Select(d => new DailyStatusSummaryDto(
                         d.Id, d.DayNumber, d.Date, d.Status, d.IsReinforcement,
-                        d.Activities.Count, d.Activities.Count(a => d.Responses.Any(r => r.ActivityId == a.Id)),
+                        d.ProgressActivities.Count, d.Activities.Count(a => d.Responses.Any(r => r.ActivityId == a.Id)),
                         ResolveDailyTitle(d),
                         d.Id == nextDailyId,
                         VisibleReinforcementOf(d),

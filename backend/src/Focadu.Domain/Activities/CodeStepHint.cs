@@ -34,4 +34,7 @@ public class CodeStepHint : Entity
         Improve = improve;
         CreatedAt = DateTime.UtcNow;
     }
+
+    /// <summary>Fase 127: o dia foi reimportado com `--manter-respostas`; a mesma pergunta agora mora em outra atividade.</summary>
+    internal void MoveTo(Guid activityId) => ActivityId = activityId;
 }

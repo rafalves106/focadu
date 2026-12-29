@@ -30,6 +30,7 @@ public class DailyConfiguration : IEntityTypeConfiguration<Daily>
         // Pass-through pra Template.Activities (sem backing field proprio) - mesmo motivo do
         // Ignore em WeeklyConfiguration acima.
         builder.Ignore(d => d.Activities);
+        builder.Ignore(d => d.ProgressActivities);
 
         // Curriculo: Restrict, mesmo raciocinio de Weekly.Template acima. Cobre tanto
         // DailyTemplate curricular (compartilhado entre usuarios) quanto sintetico (proprio de
