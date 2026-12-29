@@ -14,6 +14,12 @@ export const FA = (quem, txt, t, cor) => so({ tipo: 'fala', quem, txt, t, cor })
 export const LI = (itens, o = {}) => so({ tipo: 'lista', itens: itens.map(([txt, t, marca, tmarca]) => so({ txt, t, marca, tmarca })), ...o });
 export const TP = (itens, faixa, t) => so({ tipo: 'tempo', itens: itens.map(ln), faixa, t });
 export const TB = (cab, linhas, larg, t) => so({ tipo: 'tabela', cab, linhas: linhas.map(([cel, tt, cores]) => so({ cel, t: tt, cores })), larg, t });
+/** Texto com um pedaço aceso por vez: [txt, t, legenda, cor]. */
+export const PT = (partes, o = {}) => so({ tipo: 'partes', partes: partes.map(([txt, t, leg, cor]) => so({ txt, t, leg, cor })), ...o });
+/** Nós [txt, icone, sub] e viagens [de, ate, t, txt, cor]. */
+export const FX = (nos, viagens, t) => so({ tipo: 'fluxo', nos: nos.map(([txt, icone, sub]) => so({ txt, icone, sub })), viagens: viagens.map(([de, ate, tt, txt, cor]) => so({ de, ate, t: tt, txt, cor })), t });
+/** Código e focos [t, [linhas], legenda, cor]. */
+export const CD = (titulo, linhas, focos, o = {}) => so({ tipo: 'codigo', titulo, linhas, focos: focos.map(([t, l, leg, cor]) => so({ t, linhas: l, leg, cor })), ...o });
 export const TR = (...estados) => ({ tipo: 'troca', estados });
 export const C = (titulo, falas, ...pecas) => ({ titulo, falas, pecas });
 export const P = (pergunta, falas, ...pecas) => ({ titulo: 'Pare e pense', falas, pausa: 4, pecas: [...pecas, { tipo: 'pausa', pergunta }] });

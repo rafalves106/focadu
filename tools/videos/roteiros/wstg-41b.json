@@ -1,0 +1,328 @@
+{
+ "rotulo": "Ler o código",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Agora com o código",
+   "falas": [
+    "Na página de status, o Bruno testou sem ver o código.",
+    "Aqui é diferente: a equipe entregou o código deste formulário.",
+    "Ele tem um campo só, chamado Data."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/formulario",
+     "linhas": [
+      {
+       "txt": "Data",
+       "t": 2,
+       "cor": "sec"
+      },
+      {
+       "txt": "Texto do cliente",
+       "t": 2,
+       "botao": true
+      },
+      {
+       "txt": "Enviar",
+       "t": 2,
+       "cor": "verde",
+       "botao": true
+      }
+     ],
+     "larg": 620
+    },
+    {
+     "tipo": "texto",
+     "txt": "o Bruno pode ler o código da página",
+     "t": 1,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Linha por linha",
+   "falas": [
+    "Este é o miolo do exemplo do guia. Primeiro, ele abre o arquivo data.",
+    "Depois, escreve nele o texto que a pessoa digitou.",
+    "Fecha o arquivo.",
+    "E, na última linha, executa esse arquivo."
+   ],
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "exemplo do guia (resumido)",
+     "linhas": [
+      "Set f = fso.OpenTextFile( \"data.txt\" )",
+      "f.Write Request(\"Data\")",
+      "f.close",
+      "Server.Execute( \"data.txt\" )"
+     ],
+     "focos": [
+      {
+       "t": 0.4,
+       "linhas": [
+        0
+       ],
+       "leg": "abre o arquivo"
+      },
+      {
+       "t": 1,
+       "linhas": [
+        1
+       ],
+       "leg": "grava o que a pessoa digitou",
+       "cor": "ambar"
+      },
+      {
+       "t": 2,
+       "linhas": [
+        2
+       ],
+       "leg": "fecha"
+      },
+      {
+       "t": 3,
+       "linhas": [
+        3
+       ],
+       "leg": "executa o arquivo",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Quem escreveu a página esperava um texto comum.",
+    "Pare e pense: e se a pessoa digitar um comando?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/formulario",
+     "linhas": [
+      {
+       "txt": "Data",
+       "t": 0,
+       "cor": "sec"
+      },
+      {
+       "txt": "[ um comando ]",
+       "t": 1,
+       "cor": "ambar",
+       "botao": true
+      }
+     ],
+     "larg": 620
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "E se o texto digitado for um comando?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O texto vira ação",
+   "falas": [
+    "O comando sai do campo, e é gravado no arquivo.",
+    "Aí a última linha executa o arquivo. E o servidor obedece.",
+    "O texto digitado virou uma ordem."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Campo Data",
+       "icone": "navegador"
+      },
+      {
+       "txt": "data.txt",
+       "icone": "documento"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor",
+       "sub": "executa"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "comando"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1,
+       "txt": "comando",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "texto digitado = ordem para o servidor",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Como achar isso no código",
+   "falas": [
+    "Para achar essa falha, o Bruno faz duas perguntas.",
+    "Onde entra o que a pessoa digita?",
+    "E onde o código executa alguma coisa?",
+    "Se uma ponta chega na outra, há um problema."
+   ],
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "exemplo do guia (resumido)",
+     "linhas": [
+      "Set f = fso.OpenTextFile( \"data.txt\" )",
+      "f.Write Request(\"Data\")",
+      "f.close",
+      "Server.Execute( \"data.txt\" )"
+     ],
+     "focos": [
+      {
+       "t": 1,
+       "linhas": [
+        1
+       ],
+       "leg": "entrada da pessoa",
+       "cor": "ambar"
+      },
+      {
+       "t": 2,
+       "linhas": [
+        3
+       ],
+       "leg": "execução",
+       "cor": "verm"
+      },
+      {
+       "t": 3,
+       "linhas": [
+        1,
+        3
+       ],
+       "leg": "a entrada chega na execução",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O conserto",
+   "falas": [
+    "No formulário, a regra é validar a entrada, e nunca executar o que alguém digitou.",
+    "E no parâmetro de arquivo? Ali, use uma lista de arquivos permitidos.",
+    "O arquivo da lista passa.",
+    "O endereço de fora é recusado. E outro arquivo da própria loja, também."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "formulário: validar a entrada, nunca executar",
+     "t": 0.2,
+     "cor": "ambar",
+     "tam": 46
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "pin=status",
+       "t": 2,
+       "marca": "ok"
+      },
+      {
+       "txt": "pin=http://outro-servidor/arquivo",
+       "t": 3,
+       "marca": "x"
+      },
+      {
+       "txt": "pin=outro-arquivo-da-loja",
+       "t": 3.5,
+       "marca": "x"
+      }
+     ],
+     "larg": 900,
+     "tam": 44
+    },
+    {
+     "tipo": "texto",
+     "txt": "lista de arquivos permitidos",
+     "t": 1,
+     "cor": "verde",
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Local ou remota",
+   "falas": [
+    "Esse último caso também tem nome: inclusão de arquivo local.",
+    "Local, porque o arquivo já está no próprio servidor. A lista barra os dois casos."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "inclusão de arquivo local",
+     "def": "carregar um arquivo do próprio servidor por um parâmetro",
+     "t": 0.5,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "local = já está no servidor",
+     "t": 1,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "a lista barra a remota e a local",
+     "t": 1.6,
+     "cor": "verde",
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "O que levar",
+   "falas": [
+    "Com o código em mãos, siga a entrada até onde ela é executada.",
+    "Entrada de fora nunca pode virar execução.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Siga a entrada até onde ela é executada.",
+      "Entrada de fora nunca pode virar execução.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  * Em toda peça, `t` é o número da frase em que ela entra (0 = primeira; 1.5 = metade da segunda), nunca um tempo em segundos.
  */
 import type { CSSProperties, FC } from 'react';
-import { interpolate, spring, useCurrentFrame } from 'remotion';
+import { Easing, interpolate, spring, useCurrentFrame } from 'remotion';
 import { C, FPS, Fecho, Pausa, criarSessao, on } from './base';
 import { Icone } from './icones';
 
@@ -25,6 +25,12 @@ export type Peca = Base & (
   | { tipo: 'barras'; itens: { txt: string; v: number; t?: number; cor?: Cor }[]; alt?: number; max?: number; larg?: number }
   | { tipo: 'tabela'; cab: string[]; linhas: { cel: string[]; t?: number; cores?: (Cor | null)[] }[]; larg?: number[] }
   | { tipo: 'troca'; estados: Peca[] }
+  /** Um texto só, com um pedaço aceso por vez e a legenda dele embaixo. */
+  | { tipo: 'partes'; partes: { txt: string; t?: number; leg?: string; cor?: Cor }[]; tam?: number }
+  /** Nós parados e um pacote que viaja de um para o outro; o nó acende quando o pacote chega. */
+  | { tipo: 'fluxo'; nos: { txt: string; icone: string; sub?: string }[]; viagens: { de: number; ate: number; t: number; txt: string; cor?: Cor }[] }
+  /** Código com a linha em foco acesa e as outras apagadas. */
+  | { tipo: 'codigo'; titulo?: string; linhas: string[]; focos: { t: number; linhas: number[]; leg?: string; cor?: Cor }[]; larg?: number; tam?: number }
   | { tipo: 'pausa'; pergunta: string }
   | { tipo: 'fecho'; linhas: string[] }
 );
@@ -86,6 +92,19 @@ export function sessaoDeDados(id: string, r: Roteiro, dur: Record<string, number
         case 'tabela': return <div style={{ ...pulo(p.t), fontSize: 36, border: `3px solid ${C.st}` }}>{[{ cel: p.cab, t: p.t, cores: p.cab.map(() => 'sec' as Cor) }, ...p.linhas].map((l, i) => (
           <div key={i} style={{ display: 'flex', background: i ? C.sup : C.alt, borderTop: i ? `3px solid ${C.st}` : 'none', opacity: op(l.t ?? p.t) }}>{l.cel.map((x, j) => <div key={j} style={{ width: p.larg?.[j] ?? 1080 / l.cel.length, boxSizing: 'border-box', padding: '14px 22px', color: C[l.cores?.[j] ?? 'txt'], lineHeight: 1.1 }}>{x}</div>)}</div>))}</div>;
         case 'troca': { const v = p.estados.filter((e, i) => i === 0 || f >= seg(e.t) * FPS).at(-1)!; return <Um p={v} />; }
+        case 'partes': { const atual = p.partes.filter((x) => x.t !== undefined && f >= seg(x.t) * FPS).at(-1), k = atual?.cor ?? 'verde'; return <div style={{ ...pulo(p.t), width: 1140, textAlign: 'center' }}>
+          <div style={{ border: `3px solid ${C.st}`, background: '#050505', padding: '26px 24px', fontSize: p.tam ?? 42, lineHeight: 1.45, wordBreak: 'break-all' }}>{p.partes.map((x, i) => <span key={i} style={x === atual ? { display: 'inline-block', color: C[k], background: FUNDO[k], boxShadow: `0 4px 0 ${C[k]}` } : { display: 'inline-block', color: x.t !== undefined && f >= seg(x.t) * FPS ? C.txt : C.sec }}>{x.txt}</span>)}</div>
+          <div style={{ height: 110, marginTop: 30, fontSize: 48, lineHeight: 1.1, color: C[k], opacity: atual ? op(atual.t) : 0 }}>{atual?.leg}</div></div>; }
+        case 'fluxo': { const n = p.nos.length, x = (i: number) => ((i + 0.5) * 1140) / n, atual = p.viagens.filter((v) => f >= seg(v.t) * FPS).at(-1);
+          const anda = (v: { t: number }) => interpolate(f, [seg(v.t) * FPS, seg(v.t) * FPS + 36], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
+          return <div style={{ ...pulo(p.t), position: 'relative', width: 1140, height: 330 }}>
+            <div style={{ position: 'absolute', left: x(0), right: 1140 - x(n - 1), top: 34, borderTop: `4px dashed ${C.st}` }} />
+            {atual && <div style={{ position: 'absolute', top: 0, left: x(atual.de) + (x(atual.ate) - x(atual.de)) * anda(atual), transform: 'translateX(-50%)', border: `3px solid ${C[atual.cor ?? 'ambar']}`, background: FUNDO[atual.cor ?? 'ambar'], color: C[atual.cor ?? 'ambar'], fontSize: 34, padding: '12px 20px', whiteSpace: 'nowrap', opacity: op(atual.t) }}>{atual.txt}</div>}
+            {p.nos.map((no, i) => { const v = p.viagens.filter((w) => w.ate === i && f >= seg(w.t) * FPS + 32).at(-1), k = v ? (v.cor ?? 'ambar') : undefined; return <div key={i} style={{ position: 'absolute', top: 100, left: x(i) - 160, width: 320, height: 220, boxSizing: 'border-box', border: `3px solid ${k ? C[k] : C.st}`, background: k ? FUNDO[k] : C.sup, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 38, lineHeight: 1.05, textAlign: 'center' }}><Icone nome={no.icone} cor={k ? C[k] : C.txt} tam={84} />{no.txt}{no.sub && <div style={{ fontSize: 28, color: C.sec }}>{no.sub}</div>}</div>; })}</div>; }
+        case 'codigo': { const foco = p.focos.filter((x) => f >= seg(x.t) * FPS).at(-1), k = foco?.cor ?? 'verde'; return <div style={{ ...pulo(p.t), width: p.larg ?? 1080 }}><div style={{ border: `3px solid ${C.st}`, background: '#050505' }}>
+          {p.titulo && <div style={{ padding: '8px 22px', fontSize: 28, color: C.sec, borderBottom: `3px solid ${C.st}`, background: C.alt }}>{p.titulo}</div>}
+          <div style={{ padding: '14px 0', fontSize: p.tam ?? 36, lineHeight: 1.4, whiteSpace: 'pre' }}>{p.linhas.map((l, i) => { const a = foco?.linhas.includes(i); return <div key={i} style={{ padding: '0 24px', borderLeft: `8px solid ${a ? C[k] : 'transparent'}`, background: a ? FUNDO[k] : 'transparent', color: a ? C[k] : C.txt, opacity: foco && !a ? 0.45 : 1 }}>{l || ' '}</div>; })}</div></div>
+          <div style={{ height: 60, marginTop: 24, fontSize: 46, textAlign: 'center', color: C[k], opacity: foco ? op(foco.t) : 0 }}>{foco?.leg}</div></div>; }
         case 'pausa': return <Pausa pergunta={p.pergunta} entra={seg(p.t)} de={s.fim(c.k)} dura={c.pausa ?? 4} />;
         case 'fecho': return <Fecho linhas={p.linhas} t={ini} />;
       }
