@@ -1,0 +1,374 @@
+{
+ "rotulo": "Arquivos de fora e do próprio servidor",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Outra página, outra pergunta",
+   "falas": [
+    "Outra página da Vitrine recebe um valor chamado fáil.",
+    "O Davi diz que ele só escolhe um arquivo da pasta.",
+    "A Carla pergunta: o que muda se o Bruno trocar esse valor?"
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/index.php?file=content",
+     "linhas": [
+      {
+       "txt": "Conteúdo da página",
+       "t": 0.5
+      }
+     ],
+     "larg": 780
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Só escolhe um arquivo da pasta.",
+     "t": 1
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "E se trocar o valor?",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Quem busca é o servidor",
+   "falas": [
+    "Repare em quem faz a busca. Não é o navegador do Bruno.",
+    "É o servidor. Ele lê o valor, vai até o lugar, e traz o que achar."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Bruno",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor da Vitrine",
+       "icone": "servidor",
+       "sub": "vai buscar"
+      },
+      {
+       "txt": "Algum lugar",
+       "icone": "pasta",
+       "sub": "qual?"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "file=..."
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1,
+       "txt": "busca"
+      },
+      {
+       "de": 2,
+       "ate": 1,
+       "t": 1.6,
+       "txt": "o que achou",
+       "cor": "verde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "O começo do endereço",
+   "falas": [
+    "Se a página aceita um endereço completo, o começo dele importa.",
+    "É o protocolo: ele diz como buscar.",
+    "Com agá tê tê pê, busca pela rede. Com fáil, abre um arquivo do disco."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "file=http://...  ou  file=file://...",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 46
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "http://   busca pela rede",
+       "t": 2
+      },
+      {
+       "txt": "file://   abre um arquivo do disco",
+       "t": 2.5
+      }
+     ],
+     "larg": 800,
+     "tam": 48
+    },
+    {
+     "tipo": "nome",
+     "txt": "protocolo",
+     "def": "o começo do endereço, que diz como buscar",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O servidor alcança lugares que o Bruno não alcança.",
+    "Pare e pense: que lugares você mandaria o servidor visitar?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "file=???",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 64
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que lugares você mandaria o servidor visitar?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Primeiro: outro site",
+   "falas": [
+    "O primeiro lugar é um arquivo de outro site.",
+    "Se ele aparece, a página aceita endereço de fora."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Bruno",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor da Vitrine",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Outro site",
+       "icone": "navegador"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "file=http://..."
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 0.5,
+       "txt": "busca"
+      },
+      {
+       "de": 2,
+       "ate": 1,
+       "t": 1,
+       "txt": "arquivo de fora",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "http://www.owasp.org/malicioustxt",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Segundo: o disco",
+   "falas": [
+    "O segundo é um arquivo do próprio servidor.",
+    "Repare no começo: fáil, dois pontos, e três barras.",
+    "Se o conteúdo aparece, a página leu o disco."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Bruno",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor da Vitrine",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Disco do servidor",
+       "icone": "pasta"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "file=file:///..."
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1,
+       "txt": "abre"
+      },
+      {
+       "de": 2,
+       "ate": 1,
+       "t": 2,
+       "txt": "arquivo do disco",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "file:///etc/passwd",
+     "t": 1,
+     "cor": "ambar",
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Terceiro: serviços internos",
+   "falas": [
+    "O terceiro são os serviços internos.",
+    "Um roda no próprio servidor. Outro, numa máquina vizinha.",
+    "O Bruno não chega neles. Mas o servidor chega, e traz a resposta."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Bruno",
+       "icone": "pessoa",
+       "sub": "não chega lá"
+      },
+      {
+       "txt": "Servidor da Vitrine",
+       "icone": "servidor",
+       "sub": "chega"
+      },
+      {
+       "txt": "Serviço interno",
+       "icone": "servidor"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "file=http://..."
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1,
+       "txt": "busca"
+      },
+      {
+       "de": 2,
+       "ate": 1,
+       "t": 2.4,
+       "txt": "resposta interna",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "http://localhost:8080   ·   http://192.168.0.2:9080",
+     "t": 1,
+     "cor": "ambar",
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "A resposta à Carla",
+   "falas": [
+    "Então, o valor não escolhe só um arquivo da pasta.",
+    "Ele decide o que o servidor carrega, e de onde.",
+    "O mais seguro é aceitar só os nomes que a página já conhece."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "file decide o que o servidor carrega",
+     "t": 0,
+     "cor": "verm",
+     "tam": 50
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "file=content",
+       "t": 2,
+       "marca": "ok"
+      },
+      {
+       "txt": "file=http://... ou file=file:///...",
+       "t": 2.5,
+       "marca": "x"
+      }
+     ],
+     "larg": 800,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "O que levar",
+   "falas": [
+    "Quem controla o valor manda o servidor buscar coisas.",
+    "Teste os três lugares: outro site, o disco, e os serviços internos.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Quem controla o valor manda o servidor buscar.",
+      "Teste três lugares: outro site, o disco e os serviços internos.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

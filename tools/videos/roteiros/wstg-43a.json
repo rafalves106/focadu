@@ -1,0 +1,350 @@
+{
+ "rotulo": "O mesmo pedido, com outra sessão",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Quem pode excluir?",
+   "falas": [
+    "Na Vitrine, a loja do curso, só a administradora exclui produtos.",
+    "A Carla quer uma prova de que um cliente não consegue."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "administradora: exclui produtos",
+       "t": 0.5,
+       "marca": "ok"
+      },
+      {
+       "txt": "cliente: não deveria conseguir",
+       "t": 1,
+       "marca": "?"
+      }
+     ],
+     "larg": 820,
+     "tam": 46
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Eu quero uma prova.",
+     "t": 1.4,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O pedido por dentro",
+   "falas": [
+    "Quando a administradora clica em excluir, o navegador envia um pedido.",
+    "Ele diz o que fazer.",
+    "Diz com qual produto.",
+    "E leva a sessão, que mostra quem está pedindo."
+   ],
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "pedido da administradora",
+     "linhas": [
+      "POST /admin/excluir-produto",
+      "produto=10",
+      "sessao=administradora"
+     ],
+     "focos": [
+      {
+       "t": 1,
+       "linhas": [
+        0
+       ],
+       "leg": "o que fazer"
+      },
+      {
+       "t": 2,
+       "linhas": [
+        1
+       ],
+       "leg": "com qual produto"
+      },
+      {
+       "t": 3,
+       "linhas": [
+        2
+       ],
+       "leg": "quem está pedindo",
+       "cor": "ambar"
+      }
+     ],
+     "larg": 860,
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Trocar só a sessão",
+   "falas": [
+    "O Bruno deixa duas sessões abertas, uma de cada papel.",
+    "Aí ele repete o pedido, mas com a sessão do cliente.",
+    "O resto fica igual."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "codigo",
+       "titulo": "pedido repetido pelo Bruno",
+       "linhas": [
+        "POST /admin/excluir-produto",
+        "produto=11",
+        "sessao=administradora"
+       ],
+       "focos": [],
+       "larg": 860,
+       "tam": 42,
+       "t": 0
+      },
+      {
+       "tipo": "codigo",
+       "titulo": "pedido repetido pelo Bruno",
+       "linhas": [
+        "POST /admin/excluir-produto",
+        "produto=11",
+        "sessao=cliente"
+       ],
+       "focos": [
+        {
+         "t": 1,
+         "linhas": [
+          2
+         ],
+         "leg": "só a sessão mudou",
+         "cor": "ambar"
+        }
+       ],
+       "larg": 860,
+       "tam": 42,
+       "t": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora o servidor responde.",
+    "Pare e pense: que resposta provaria que há uma falha?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "pedido repetido pelo Bruno",
+     "linhas": [
+      "POST /admin/excluir-produto",
+      "produto=11",
+      "sessao=cliente"
+     ],
+     "focos": [],
+     "larg": 760,
+     "tam": 36
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que resposta provaria que há uma falha?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Comparar as respostas",
+   "falas": [
+    "A administradora recebe: produto excluído.",
+    "O cliente recebe a mesma coisa. E o produto some.",
+    "Resposta igual, para um papel que não podia: a loja é vulnerável."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "sessão",
+      "resposta do servidor"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "administradora",
+        "200 · Produto 10 excluído"
+       ],
+       "t": 0,
+       "cores": [
+        "ambar",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "cliente",
+        "200 · Produto 11 excluído"
+       ],
+       "t": 1,
+       "cores": [
+        "ambar",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      420,
+      620
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "respostas iguais = falha",
+     "t": 2,
+     "cor": "verm",
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O que faltou",
+   "falas": [
+    "O que faltou tem nome: checagem de acesso.",
+    "É o código que confere se quem pede pode fazer aquilo.",
+    "Com ela, o cliente recebe acesso negado."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "checagem de acesso",
+     "def": "o código que confere se quem pede pode",
+     "t": 0
+    },
+    {
+     "tipo": "texto",
+     "txt": "cliente: 403 · Acesso negado",
+     "t": 2,
+     "cor": "verde",
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "As três perguntas do guia",
+   "falas": [
+    "O guia manda fazer três perguntas em cada pedido.",
+    "Funciona sem login?",
+    "Funciona depois de sair da conta?",
+    "E funciona com outro papel?"
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "em cada pedido:",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 50
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "sem login?",
+       "t": 1,
+       "marca": "?"
+      },
+      {
+       "txt": "depois de sair da conta?",
+       "t": 2,
+       "marca": "?"
+      },
+      {
+       "txt": "com outro papel?",
+       "t": 3,
+       "marca": "?"
+      }
+     ],
+     "larg": 640,
+     "tam": 52
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "Mesmo papel, outra pessoa",
+   "falas": [
+    "Falta um caso: duas contas com o mesmo papel.",
+    "O Bruno pede os dados da primeira conta, com a sessão da segunda.",
+    "Se os dados aparecem, também há falha."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Sessão da conta 2",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Dados da conta 1",
+       "icone": "documento"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 1,
+       "txt": "dados da conta 1"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1.6,
+       "txt": "busca"
+      },
+      {
+       "de": 2,
+       "ate": 0,
+       "t": 2,
+       "txt": "dados privados",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "O que levar",
+   "falas": [
+    "Repita o pedido com a sessão de outra pessoa, e compare as respostas.",
+    "Se a resposta for a mesma, faltou a checagem de acesso.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Repita o pedido com outra sessão e compare as respostas.",
+      "Resposta igual? Faltou a checagem de acesso.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

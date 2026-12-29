@@ -30,7 +30,7 @@ export function criarSessao(id: string, dur: Record<string, number[]>, pausas: R
   const fim = (k: string) => ini(k).at(-1)! + dur[k].at(-1)!;
   const quadros = (k: string) => Math.round((fim(k) + FOLGA + (pausas[k] ?? 0)) * FPS);
   const Tela: FC<{ k: string; titulo: string; children: ReactNode }> = ({ k, titulo, children }) => (
-    <AbsoluteFill style={{ background: C.base, color: C.txt, fontFamily: TEXTO, padding: 56 }}>
+    <AbsoluteFill style={{ background: C.base, color: C.txt, fontFamily: TEXTO, fontVariantLigatures: 'none', padding: 56 }}>
       {ini(k).map((t, i) => (
         <Sequence key={i} from={Math.round(t * FPS)} layout="none"><Audio src={staticFile(`${id}/${k}-${i}.wav`)} /></Sequence>
       ))}
