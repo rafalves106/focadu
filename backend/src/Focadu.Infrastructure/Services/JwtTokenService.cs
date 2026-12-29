@@ -16,7 +16,12 @@ public class JwtTokenService : IJwtTokenService
 {
     public const string EmailVerifiedClaim = "email_verified";
 
-    private static readonly TimeSpan Expiration = TimeSpan.FromDays(7);
+    /// <summary>Fase 128: validade do login (token e cookie). Renovado com o uso, entao so cai depois de 30 dias sem abrir o app.</summary>
+    public static readonly TimeSpan Expiration = TimeSpan.FromDays(30);
+
+    /// <summary>Token com mais de 1 dia de uso ganha outro inteiro (GET /auth/me). Sem a data de validade, renova.</summary>
+    public static bool ShouldRenew(string? expClaim, DateTimeOffset now) =>
+        !long.TryParse(expClaim, out var seconds) || DateTimeOffset.FromUnixTimeSeconds(seconds) - now < Expiration - TimeSpan.FromDays(1);
 
     private readonly JwtOptions _options;
 

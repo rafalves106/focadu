@@ -6,7 +6,8 @@ sessao real via JWT. Fundacao apenas: nenhum endpoint de curso/weekly/daily foi 
 filtrar por usuario matriculado.
 
 - **Senha**: hash via `BCrypt.Net-Next` (`BCryptPasswordHasher`), nunca armazenada em texto puro.
-- **Sessao**: JWT (claims `sub`=userId, `email`; expira em 7 dias) entregue via **cookie
+- **Sessao**: JWT (claims `sub`=userId, `email`; expira em 30 dias e e renovado em
+  `GET /auth/me` quando tem mais de 1 dia, Fase 128) entregue via **cookie
   `focadu_auth`, `HttpOnly`** - nunca acessivel via JS (mais seguro contra XSS que guardar o token
   em `localStorage` e mandar via header `Authorization`). `Secure=true` so fora de
   `IsDevelopment()` (exige HTTPS - em dev local, `http://localhost`, isso quebraria o cookie).
