@@ -509,7 +509,7 @@ export function SessionLayout({
       <Rail side="right" tools={rightTools} open={tool} onToggle={toggleTool} />
 
       <div className="flex min-h-0 flex-1 justify-center px-4 md:gap-6 md:px-28">
-        <div className="flex min-h-0 w-full max-w-[720px] flex-col gap-4 pt-4 pb-4 md:gap-6 md:pt-8 md:pb-8 lg:short:gap-4 lg:short:pt-6 lg:short:pb-6">
+        <div className="flex min-h-0 w-full max-w-[1200px] flex-col gap-4 pt-4 pb-4 md:gap-6 md:pt-8 md:pb-8 lg:short:gap-4 lg:short:pt-6 lg:short:pb-6">
           <header className="hidden shrink-0 items-center justify-between gap-4 md:flex">
             <Breadcrumb parts={[courseName, !lesson && weekly && `Semana ${weekly.number}`, dayCrumb, lastCrumb]} />
             {gauge}

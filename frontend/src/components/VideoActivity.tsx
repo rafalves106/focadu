@@ -80,7 +80,7 @@ export function VideoActivity({
         {alreadyCompleted && <span className="mt-1.5 shrink-0 font-pixel-label text-[9px] text-accent">✓ Assistido</span>}
       </div>
 
-      <div className="aspect-video w-full overflow-hidden border-2 border-stroke bg-surface-alt">
+      <div className="mx-auto aspect-video w-full max-w-[max(320px,calc((100dvh-430px)*16/9))] overflow-hidden border-2 border-stroke bg-surface-alt">
         {fonte?.tipo === 'arquivo' && falhouSrc === fonte.src ? (
           <div className="flex size-full flex-col items-center justify-center gap-3 px-6 text-center font-pixel text-lg text-muted">
             O vídeo não carregou.
