@@ -236,7 +236,7 @@ void SetAuthCookie(HttpContext context, string token) =>
         HttpOnly = true,
         Secure = !app.Environment.IsDevelopment(),
         SameSite = SameSiteMode.Lax,
-        Expires = DateTimeOffset.UtcNow.AddDays(7),
+        Expires = DateTimeOffset.UtcNow.Add(JwtTokenService.Expiration),
         Path = "/",
     });
 
@@ -671,7 +671,9 @@ api.MapGet("/auth/me", async (HttpContext http, ClaimsPrincipal principal, GetCu
         var user = await useCase.ExecuteAsync(CurrentUserId(principal), ct);
         // Cookie emitido antes de o e-mail ser confirmado (ou antes da Fase 93, sem a claim): o banco diz confirmado,
         // a politica padrao barra com 403 e o front fica em loop entre /start e /confirmar-email. Troca o cookie aqui.
-        if (user.EmailVerifiedAt is not null && principal.FindFirst(JwtTokenService.EmailVerifiedClaim)?.Value != "true"
+        // Fase 128: tambem renova o login de quem esta usando (todo cliente chama /auth/me ao abrir).
+        var staleEmailClaim = user.EmailVerifiedAt is not null && principal.FindFirst(JwtTokenService.EmailVerifiedClaim)?.Value != "true";
+        if ((staleEmailClaim || JwtTokenService.ShouldRenew(principal.FindFirst(JwtRegisteredClaimNames.Exp)?.Value, DateTimeOffset.UtcNow))
             && await users.GetByIdAsync(user.Id, ct) is { } entity)
             SetAuthCookie(http, tokens.GenerateToken(entity));
         return Results.Ok(WithSignup(user));
