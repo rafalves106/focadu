@@ -1,0 +1,357 @@
+{
+ "rotulo": "Esconder o botão não protege a rota",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O botão sumiu",
+   "falas": [
+    "O Davi tirou o botão de excluir do menu do cliente.",
+    "Para ele, a função está protegida."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo  ·  menu do cliente",
+     "linhas": [
+      {
+       "txt": "Meus pedidos",
+       "t": 0,
+       "botao": true
+      },
+      {
+       "txt": "(sem o botão de excluir)",
+       "t": 0.5,
+       "cor": "sec"
+      }
+     ],
+     "larg": 760
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Sem botão, o cliente não exclui nada.",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O que o botão era",
+   "falas": [
+    "Só que o botão era um atalho. Ele só enviava um pedido.",
+    "O endereço que recebe esse pedido se chama rota.",
+    "E a rota continua lá, no servidor."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "o botão: sumiu da tela",
+       "t": 0,
+       "marca": "x"
+      },
+      {
+       "txt": "a rota /admin/excluir-produto: continua no servidor",
+       "t": 2,
+       "marca": "?"
+      }
+     ],
+     "larg": 1040,
+     "tam": 44
+    },
+    {
+     "tipo": "texto",
+     "txt": "rota = o endereço que recebe o pedido",
+     "t": 1,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Direto na rota",
+   "falas": [
+    "O cliente pode enviar o pedido direto, sem passar pelo menu.",
+    "Isso se chama acesso direto."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Cliente",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Menu",
+       "icone": "navegador",
+       "sub": "sem o botão"
+      },
+      {
+       "txt": "Rota no servidor",
+       "icone": "servidor"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 2,
+       "t": 0.3,
+       "txt": "excluir produto"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "acesso direto",
+     "def": "abrir um endereço sem passar pelas telas",
+     "t": 1,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O pedido chegou, e é de um cliente.",
+    "Pare e pense: o que a rota precisa fazer nessa hora?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "pedido do cliente",
+     "linhas": [
+      "POST /admin/excluir-produto",
+      "produto=11",
+      "sessao=cliente"
+     ],
+     "focos": [],
+     "larg": 760,
+     "tam": 36
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que a rota precisa fazer nessa hora?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Se ela não confere",
+   "falas": [
+    "Se ela não confere o papel, exclui o produto.",
+    "É uma rota sem proteção: esqueceu a checagem de acesso."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "200 · Produto 11 excluído",
+     "t": 0.3,
+     "cor": "verm",
+     "tam": 52
+    },
+    {
+     "tipo": "nome",
+     "txt": "rota sem proteção",
+     "def": "uma rota que esqueceu a checagem de acesso",
+     "t": 1,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Uma barreira na frente",
+   "falas": [
+    "Às vezes, há uma barreira na frente da aplicação.",
+    "Ela barra o endereço de administração. Mas só olha o endereço do pedido."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Bruno",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Barreira",
+       "icone": "cadeado",
+       "sub": "olha o endereço"
+      },
+      {
+       "txt": "Aplicação",
+       "icone": "servidor"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0.6,
+       "txt": "/admin",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "/admin: barrado",
+     "t": 1.3,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O cabeçalho que troca o endereço",
+   "falas": [
+    "Algumas aplicações aceitam um cabeçalho que troca o endereço pedido.",
+    "O Bruno pede a página inicial, e põe nele uma rota que não existe.",
+    "Se voltar não encontrado, a aplicação usou o cabeçalho.",
+    "Então ele tenta ali a rota barrada."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "codigo",
+       "titulo": "pedido (exemplo do curso)",
+       "linhas": [
+        "GET / HTTP/1.1",
+        "X-Original-URL: /nao-existe"
+       ],
+       "focos": [
+        {
+         "t": 0.3,
+         "linhas": [
+          1
+         ],
+         "leg": "o cabeçalho que troca o endereço",
+         "cor": "ambar"
+        },
+        {
+         "t": 1.5,
+         "linhas": [
+          1
+         ],
+         "leg": "uma rota que não existe",
+         "cor": "ambar"
+        },
+        {
+         "t": 2,
+         "linhas": [
+          1
+         ],
+         "leg": "404 = a aplicação usou o cabeçalho",
+         "cor": "verm"
+        }
+       ],
+       "larg": 900,
+       "tam": 42,
+       "t": 0
+      },
+      {
+       "tipo": "codigo",
+       "titulo": "pedido (exemplo do curso)",
+       "linhas": [
+        "GET / HTTP/1.1",
+        "X-Original-URL: /admin"
+       ],
+       "focos": [
+        {
+         "t": 3,
+         "linhas": [
+          1
+         ],
+         "leg": "agora, a rota barrada",
+         "cor": "verm"
+        }
+       ],
+       "larg": 900,
+       "tam": 42,
+       "t": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "O conserto",
+   "falas": [
+    "O conserto fica na rota: o servidor confere o papel em cada pedido.",
+    "A administradora passa.",
+    "O cliente recebe quatrocentos e três: acesso negado."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "quem pede",
+      "resposta da rota"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "administradora",
+        "200 · Produto excluído"
+       ],
+       "t": 1,
+       "cores": [
+        "ambar",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "cliente",
+        "403 · Acesso negado"
+       ],
+       "t": 2,
+       "cores": [
+        "ambar",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      420,
+      620
+     ],
+     "t": 0
+    },
+    {
+     "tipo": "texto",
+     "txt": "conferir o papel em cada pedido",
+     "t": 0.5,
+     "cor": "verde",
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "O que levar",
+   "falas": [
+    "Esconder o botão muda a tela. Não protege o servidor.",
+    "Quem protege é a rota, conferindo o papel em cada pedido.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Esconder o botão não protege o servidor.",
+      "A rota confere o papel em cada pedido.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -104,7 +104,7 @@ export function sessaoDeDados(id: string, r: Roteiro, dur: Record<string, number
         case 'codigo': { const foco = p.focos.filter((x) => f >= seg(x.t) * FPS).at(-1), k = foco?.cor ?? 'verde'; return <div style={{ ...pulo(p.t), width: p.larg ?? 1080 }}><div style={{ border: `3px solid ${C.st}`, background: '#050505' }}>
           {p.titulo && <div style={{ padding: '8px 22px', fontSize: 28, color: C.sec, borderBottom: `3px solid ${C.st}`, background: C.alt }}>{p.titulo}</div>}
           <div style={{ padding: '14px 0', fontSize: p.tam ?? 36, lineHeight: 1.4, whiteSpace: 'pre' }}>{p.linhas.map((l, i) => { const a = foco?.linhas.includes(i); return <div key={i} style={{ padding: '0 24px', borderLeft: `8px solid ${a ? C[k] : 'transparent'}`, background: a ? FUNDO[k] : 'transparent', color: a ? C[k] : C.txt, opacity: foco && !a ? 0.45 : 1 }}>{l || ' '}</div>; })}</div></div>
-          <div style={{ height: 60, marginTop: 24, fontSize: 46, textAlign: 'center', color: C[k], opacity: foco ? op(foco.t) : 0 }}>{foco?.leg}</div></div>; }
+          {p.focos.length > 0 && <div style={{ height: 60, marginTop: 24, fontSize: 46, textAlign: 'center', color: C[k], opacity: foco ? op(foco.t) : 0 }}>{foco?.leg}</div>}</div>; }
         case 'pausa': return <Pausa pergunta={p.pergunta} entra={seg(p.t)} de={s.fim(c.k)} dura={c.pausa ?? 4} />;
         case 'fecho': return <Fecho linhas={p.linhas} t={ini} />;
       }

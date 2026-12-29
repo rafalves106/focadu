@@ -1,0 +1,295 @@
+{
+ "rotulo": "Endereço de outro servidor no parâmetro",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O catálogo da Vitrine",
+   "falas": [
+    "A Vitrine, a loja do curso, tem uma página que mostra o catálogo.",
+    "No endereço, o valor chamado lista diz qual lista aparece.",
+    "A Marta diz que ele só faz isso: escolher a lista."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/catalogo.php?lista=ofertas",
+     "linhas": [
+      {
+       "txt": "Ofertas da semana",
+       "t": 0.4
+      }
+     ],
+     "larg": 860
+    },
+    {
+     "tipo": "fala",
+     "quem": "Marta",
+     "txt": "Esse valor só escolhe a lista.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "A suspeita do Bruno",
+   "falas": [
+    "O Bruno desconfia: a página pode usar esse valor para carregar um arquivo.",
+    "Se for assim, quem muda o valor muda o arquivo."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Navegador",
+       "icone": "navegador"
+      },
+      {
+       "txt": "Página do catálogo",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Arquivo ofertas",
+       "icone": "documento"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "lista=ofertas"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 0.5,
+       "txt": "lista=ofertas"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "mudou o valor, mudou o arquivo",
+     "t": 1,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Ele não tem o código da página.",
+    "Pare e pense: que valor mostraria que a página carrega arquivos?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "endereço (ilustração)",
+     "linhas": [
+      {
+       "txt": "catalogo.php?lista=???",
+       "t": 0,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 760,
+     "tam": 42
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que valor mostraria que a página carrega arquivos?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O teste",
+   "falas": [
+    "Ele põe ali o endereço de um arquivo que está em outro servidor.",
+    "A Vitrine recebe esse valor.",
+    "Se ela usar o valor como arquivo, vai buscar lá fora."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Bruno",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Página do catálogo",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Outro servidor",
+       "icone": "servidor",
+       "sub": "fora da loja"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0.5,
+       "txt": "lista=http://..."
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 2,
+       "txt": "me dê o arquivo"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "sempre com autorização do dono",
+     "t": 1,
+     "cor": "sec"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Ler a resposta",
+   "falas": [
+    "Agora ele olha o que a página devolve.",
+    "Se ela recusa o valor, o arquivo de fora não entrou.",
+    "Se aparece o conteúdo do outro servidor, a página carregou o arquivo de fora."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "o que a página devolveu?",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 50
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "a página recusou o valor: nada entrou",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "apareceu o conteúdo do outro servidor: carregou",
+       "t": 2,
+       "marca": "x"
+      }
+     ],
+     "larg": 1020,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Por que é grave",
+   "falas": [
+    "E esse arquivo pode não ser só texto.",
+    "Se tiver código, o servidor da Vitrine processa.",
+    "Era isso que a Marta não via: a entrada do Bruno virou código."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Outro servidor",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Página do catálogo",
+       "icone": "servidor",
+       "sub": "processa"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0.5,
+       "txt": "arquivo com código",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "entrada de fora virou código",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Os dois papéis no endereço",
+   "falas": [
+    "O exemplo do guia é o mesmo da sessão passada. Agora repare nos dois papéis.",
+    "O pin recebe o endereço do outro servidor.",
+    "O outro valor leva o comando.",
+    "E o por cento vinte é só um espaço: é a codificação de URL."
+   ],
+   "pecas": [
+    {
+     "tipo": "partes",
+     "partes": [
+      {
+       "txt": "http://www.example.com/uptime.php?"
+      },
+      {
+       "txt": "pin=http://www.example2.com/packx1/cs.jpg?",
+       "t": 1,
+       "leg": "de onde vem o arquivo",
+       "cor": "verm"
+      },
+      {
+       "txt": "&"
+      },
+      {
+       "txt": "cmd=uname",
+       "t": 2,
+       "leg": "o comando",
+       "cor": "ambar"
+      },
+      {
+       "txt": "%20",
+       "t": 3,
+       "leg": "codificação de URL: um espaço"
+      },
+      {
+       "txt": "-a"
+      }
+     ],
+     "t": 0
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "O que levar",
+   "falas": [
+    "Um valor que parece só escolher pode carregar um arquivo de fora.",
+    "O teste é mandar um endereço de outro servidor, e olhar a resposta.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Um valor que parece só escolher pode carregar arquivo de fora.",
+      "O teste: outro servidor no valor, e olhar a resposta.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}
