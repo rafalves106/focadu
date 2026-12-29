@@ -11,6 +11,9 @@ COPY . .
 # precisa de subdominio de API separado nem de CORS em producao.
 ARG VITE_API_BASE_URL=""
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+# Fase 126: host que entrega os videos das sessoes (bucket R2). O valor vem do docker-compose.yml.
+ARG VITE_VIDEOS_BASE_URL=""
+ENV VITE_VIDEOS_BASE_URL=${VITE_VIDEOS_BASE_URL}
 RUN npm run build
 
 # --- Runtime Stage ---

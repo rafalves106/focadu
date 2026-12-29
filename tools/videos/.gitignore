@@ -1,0 +1,6 @@
+node_modules/
+# gerados: voz (npm run narrar), quadros e mp4
+public/wstg-*/
+saida/
+modelos/
+.venv/

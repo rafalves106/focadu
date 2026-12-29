@@ -1,0 +1,10 @@
+{
+  "c1": ["A Vitrine é uma loja virtual, com clientes e uma administradora.", "Os dois usam o mesmo site, mas o menu muda conforme o papel.", "Só a administradora vê o botão de excluir produto."],
+  "c2": ["Veja o que acontece quando ela clica.", "O navegador envia um pedido para o servidor.", "O pedido leva o endereço, o número do produto, e a sessão dela.", "O servidor recebe, e exclui o produto."],
+  "c3": ["O cliente não tem esse botão.", "Por isso, o Davi diz que o cliente não consegue excluir nada.", "Mas o botão é só uma forma de enviar o pedido. O endereço continua lá, no servidor."],
+  "c4": ["O Bruno testa a loja, com autorização.", "Ele entra com uma conta de cliente, e repete o mesmo pedido.", "Só a sessão muda. Agora ela é de um cliente.", "Pedir direto ao endereço, sem passar pela tela, se chama acesso direto."],
+  "s1": ["Pare e pense: o que o servidor vai responder ao cliente?"],
+  "s2": ["O servidor exclui o produto.", "Ele não olhou quem estava pedindo.", "Essa é uma rota sem proteção. A loja escondeu o botão, mas esqueceu de conferir o pedido."],
+  "s3": ["O que faltou foi a checagem de acesso.", "Antes de agir, o servidor olha a sessão, e confere o papel de quem pede.", "A administradora passa. O cliente recebe acesso negado."],
+  "s4": ["Esconder o botão muda a tela. Não protege o servidor.", "Para testar, repita o pedido com a sessão de outro papel, e compare as respostas.", "Na leitura, você vai ver como o guia organiza esse teste."]
+}

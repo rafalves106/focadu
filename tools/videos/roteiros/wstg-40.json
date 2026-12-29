@@ -1,0 +1,10 @@
+{"c1":["A Vitrine é uma loja virtual.","Algumas páginas dela são arquivos guardados no servidor.","O endereço diz qual arquivo o servidor deve abrir."],
+"c2":["O servidor procura esse arquivo numa pasta do site.","Fora da pasta do site ficam arquivos que o visitante não deveria ver, como os do próprio Windows."],
+"c3":["Só que qualquer pessoa pode mudar o endereço.","E ponto, ponto, barra, significa: volte uma pasta.","Com dois deles, o pedido sai da pasta do site, e chega num arquivo do sistema."],
+"c4":["Esse ataque se chama traversal de diretório.","O Bruno testa a segurança da loja, com autorização.","Ele quer saber se esse ataque funciona aqui."],
+"c5":["Para se defender, a Vitrine usa um filtro.","Ele apaga o trecho que volta uma pasta, antes de abrir o arquivo.","O Davi diz que isso basta. O Bruno vai testar."],
+"s2":["Primeiro, o ataque simples.","O filtro troca cada barra pela barra do Windows.","Acha os trechos que voltam uma pasta.","E apaga.","Sobra só o nome do arquivo. O pedido não sai da pasta. Aqui, o filtro funcionou."],
+"s3":["Agora, o Bruno dobra os pontos e as barras.","Pare e pense: o que vai sobrar depois do filtro?"],
+"s4":["O filtro troca as barras.","Acha os mesmos trechos, agora no meio do texto.","E apaga.","Mas olhe o que ficou: as pontas se juntaram, e formaram o ataque de novo."],
+"s5":["Esse valor volta uma pasta.","Volta mais uma.","E chega no arquivo do Windows, fora da pasta do site."],
+"s6":["O filtro apagou um ataque, e montou outro.","Por isso, uma recusa não encerra o teste. Confira o que sai do filtro.","Na leitura, você vai ver o que mais o guia manda testar."]}

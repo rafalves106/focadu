@@ -4,12 +4,12 @@ import { useApiResource } from '../api/useApiResource';
 import type { DailyActivityDto, DailyStateDto } from '../api/types';
 import { SessionFooter, SessionLayout } from './SessionShell';
 
-import { extractYouTubeId } from '../lib/youtube';
+import { fonteDoVideo } from '../lib/video';
 import { Button } from './ui/Button';
 
 /**
- * Etapa de video (ActivityType.Video, ContentId obrigatorio). Embed real do YouTube
- * (youtube-nocookie.com, `rel=0` + `modestbranding=1` - o minimo de sugestoes que a API permite).
+ * Etapa de video (ActivityType.Video, ContentId obrigatorio). Toca o mp4 proprio (Fase 126, `/videos/<nome>.mp4`) no player
+ * do navegador, ou o embed do YouTube (youtube-nocookie.com, `rel=0` + `modestbranding=1` - o minimo de sugestoes que a API permite).
  *
  * Fase 68 (Figma "Daily — 05"): o player ocupa o cartao da casca e o "Assisti" fica no rodape fixo.
  */
@@ -26,6 +26,7 @@ export function VideoActivity({
 }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [falhouSrc, setFalhouSrc] = useState<string | null>(null);
   const { data: content, error: contentError, loading, retry } = useApiResource(
     () => api.getCuratedContent(activity.contentId!),
     [activity.contentId],
@@ -70,7 +71,7 @@ export function VideoActivity({
     );
   }
 
-  const videoId = extractYouTubeId(content.externalUrl);
+  const fonte = fonteDoVideo(content.externalUrl);
 
   return (
     <SessionLayout assistantContext={`Vídeo: "${content.title}"${content.bodyText ? `\n\n${content.bodyText}` : ''}`}>
@@ -80,10 +81,28 @@ export function VideoActivity({
       </div>
 
       <div className="aspect-video w-full overflow-hidden border-2 border-stroke bg-surface-alt">
-        {videoId ? (
+        {fonte?.tipo === 'arquivo' && falhouSrc === fonte.src ? (
+          <div className="flex size-full flex-col items-center justify-center gap-3 px-6 text-center font-pixel text-lg text-muted">
+            O vídeo não carregou.
+            <Button kind="secundario" onClick={() => setFalhouSrc(null)}>
+              Tentar de novo
+            </Button>
+          </div>
+        ) : fonte?.tipo === 'arquivo' ? (
+          <video
+            key={fonte.src}
+            className="size-full"
+            src={fonte.src}
+            title={content.title}
+            controls
+            playsInline
+            preload="metadata"
+            onError={() => setFalhouSrc(fonte.src)}
+          />
+        ) : fonte ? (
           <iframe
             className="size-full"
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?modestbranding=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${fonte.id}?modestbranding=1&rel=0`}
             title={content.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

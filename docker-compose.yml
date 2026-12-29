@@ -83,6 +83,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_VIDEOS_BASE_URL: ${VITE_VIDEOS_BASE_URL:-https://videos.falveshub.com}
     container_name: focadu-frontend
     restart: unless-stopped
     ports:
