@@ -1,0 +1,281 @@
+{
+ "rotulo": "A cópia que ficou no servidor",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Uma cópia por garantia",
+   "falas": [
+    "Alguém da Vitrine, a loja do curso, precisava mudar a página de login, direto no servidor.",
+    "Por garantia, fez uma cópia do arquivo, e trocou o final do nome para old.",
+    "A mudança deu certo. E a cópia ficou lá."
+   ],
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "login.php",
+     "t": 0,
+     "icone": "codigo",
+     "cor": "verde"
+    },
+    {
+     "tipo": "seta",
+     "t": 1,
+     "txt": "cópia"
+    },
+    {
+     "tipo": "caixa",
+     "txt": "login.php.old",
+     "t": 1,
+     "icone": "documento",
+     "cor": "ambar",
+     "sub": "nenhum link leva até ela"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O arquivo normal",
+   "falas": [
+    "Quando alguém pede o login ponto p h p, o servidor olha o final do nome.",
+    "Esse final é a extensão de arquivo. Ela diz o que fazer.",
+    "Com p h p, ele executa o código, e devolve a página pronta."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "login.php",
+       "t": 0
+      },
+      {
+       "tipo": "seta",
+       "t": 1,
+       "txt": "executa"
+      },
+      {
+       "tipo": "janela",
+       "url": "página pronta",
+       "linhas": [
+        {
+         "txt": "E-mail"
+        },
+        {
+         "txt": "Senha"
+        },
+        {
+         "txt": "Entrar",
+         "botao": true
+        }
+       ],
+       "larg": 380,
+       "t": 2
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "extensão: o final do nome diz o que fazer",
+     "t": 1,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora, alguém pede a cópia, que termina em old.",
+    "Pare e pense: o que o servidor devolve?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "login.php.old",
+     "t": 0,
+     "icone": "documento",
+     "cor": "ambar"
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que o servidor devolve ao pedir login.php.old?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O código inteiro",
+   "falas": [
+    "O texto do arquivo. O servidor não sabe executar old, então entrega como está.",
+    "Quem pediu lê o código do login, e às vezes uma senha escrita nele.",
+    "Isso é código exposto."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "login.php.old (exemplo do curso)",
+     "linhas": [
+      {
+       "txt": "<?php",
+       "t": 0.4
+      },
+      {
+       "txt": "$usuario = \"loja\";",
+       "t": 1,
+       "cor": "ambar"
+      },
+      {
+       "txt": "$senha = \"********\";",
+       "t": 1.2,
+       "cor": "verm"
+      },
+      {
+       "txt": "...",
+       "t": 1.3,
+       "cor": "sec"
+      }
+     ],
+     "larg": 660,
+     "tam": 40
+    },
+    {
+     "tipo": "nome",
+     "txt": "código exposto",
+     "def": "o servidor entrega o código, em vez de executar",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Como se acha",
+   "falas": [
+    "Mas nenhum link leva até a cópia. Como alguém acharia?",
+    "Tentando nomes comuns. Pega um arquivo que existe, e troca o final.",
+    "Se a resposta for o código 200, o arquivo costuma existir."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "tentativa",
+      "resposta"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "login.php.bak",
+        "404"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "sec"
+       ]
+      },
+      {
+       "cel": [
+        "login.php~",
+        "404"
+       ],
+       "t": 1.4,
+       "cores": [
+        "txt",
+        "sec"
+       ]
+      },
+      {
+       "cel": [
+        "login.php.old",
+        "200"
+       ],
+       "t": 2,
+       "cores": [
+        "ambar",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      460,
+      300
+     ],
+     "t": 0.8
+    },
+    {
+     "tipo": "texto",
+     "txt": "ilustração",
+     "t": 1,
+     "cor": "sec",
+     "tam": 28
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Dois nomes",
+   "falas": [
+    "A cópia velha é um arquivo de backup.",
+    "E todo arquivo antigo, ou de teste, que ninguém removeu, é um arquivo esquecido.",
+    "Para evitar, não edite direto no servidor, e guarde cópias fora das pastas do site."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "arquivo de backup: a cópia velha",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 46
+    },
+    {
+     "tipo": "texto",
+     "txt": "arquivo esquecido: ninguém removeu",
+     "t": 1,
+     "cor": "ambar",
+     "tam": 46
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "não editar direto no servidor",
+       "t": 2,
+       "marca": "ok"
+      },
+      {
+       "txt": "guardar cópias fora das pastas do site",
+       "t": 2.5,
+       "marca": "ok"
+      }
+     ],
+     "larg": 860,
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Uma cópia sem link não está escondida.",
+    "Procure as cópias esquecidas, e tire todas do servidor.",
+    "Na leitura, você vê quais finais o servidor nunca deveria entregar."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Uma cópia sem link não está escondida.",
+      "O final do nome decide: executar ou entregar o código.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

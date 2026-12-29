@@ -1,0 +1,268 @@
+{
+ "rotulo": "Recuperar a senha, e os outros caminhos",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Esqueci a senha",
+   "falas": [
+    "O Bruno clica em esqueci a senha, na Vitrine, a loja do curso.",
+    "E a tela mostra a senha antiga, na hora.",
+    "O Davi acha isso muito prático."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/esqueci",
+     "linhas": [
+      {
+       "txt": "Usuário: ana",
+       "t": 0.5
+      },
+      {
+       "txt": "Sua senha é: ********",
+       "t": 1,
+       "cor": "verm"
+      }
+     ],
+     "larg": 600
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Muito prático!",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O Bruno só digitou o usuário. Ninguém perguntou mais nada.",
+    "Pare e pense: como a loja sabe quem está na frente da tela?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "Usuário: ana",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 56
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Quem está na frente da tela?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Não sabe",
+   "falas": [
+    "Ela não sabe. Qualquer pessoa que digitar o usuário recebe a senha.",
+    "O melhor jeito é mandar um link de redefinição para o e-mail do cadastro.",
+    "Só o dono do e-mail abre, e cria uma senha nova."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "esqueci a senha",
+       "t": 0.6
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "e-mail do cadastro",
+       "t": 1,
+       "icone": "carta"
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "senha nova",
+       "t": 2,
+       "icone": "chave",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "link de redefinição",
+     "def": "endereço com um token, para criar uma senha nova",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O link também tem regras",
+   "falas": [
+    "O link precisa vencer. Esse prazo é a expiração do token.",
+    "E a senha atual continua valendo até o dono abrir o link.",
+    "Já na troca comum, dentro da conta, o sistema deve pedir a senha atual."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "o link vence: expiração do token",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "a senha atual vale até o dono abrir o link",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "a troca comum pede a senha atual",
+       "t": 2,
+       "marca": "ok"
+      }
+     ],
+     "larg": 1000,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Outro caminho",
+   "falas": [
+    "Digamos que o site ficou firme. Mas a Vitrine também tem um site para celular.",
+    "As contas são as mesmas. Esse é um canal alternativo.",
+    "Se ele tiver regras mais frouxas, quem ataca entra por ali."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "site principal",
+       "t": 0,
+       "sub": "regras firmes",
+       "icone": "cadeado",
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "site para celular",
+       "t": 0.6,
+       "sub": "regras frouxas",
+       "icone": "aberto",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "canal alternativo",
+     "def": "outro caminho de acesso ao mesmo sistema",
+     "t": 1,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Comparar os canais",
+   "falas": [
+    "O Bruno monta uma grade: as funções nas linhas, e os canais nas colunas.",
+    "Ele só testa o canal que estiver autorizado. Se não estiver, anota que ele existe.",
+    "Para repetir os testes, pode usar um script: um arquivo com comandos em sequência."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "função",
+      "site",
+      "celular"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "login",
+        "https",
+        "http"
+       ],
+       "t": 0.4,
+       "cores": [
+        "txt",
+        "verde",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "recuperar senha",
+        "link por e-mail",
+        "mostra na tela"
+       ],
+       "t": 0.8,
+       "cores": [
+        "txt",
+        "verde",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      340,
+      340,
+      340
+     ],
+     "t": 0.2
+    },
+    {
+     "tipo": "texto",
+     "txt": "exemplo do curso",
+     "t": 0.8,
+     "cor": "sec",
+     "tam": 28
+    },
+    {
+     "tipo": "texto",
+     "txt": "script: comandos em sequência",
+     "t": 2,
+     "cor": "txt",
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Recuperação fraca, em qualquer canal, entrega a conta.",
+    "Veja como a senha chega ao dono, e compare os outros caminhos.",
+    "Na leitura, você vê os três pontos que o guia manda conferir."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Recuperação fraca, em qualquer canal, entrega a conta.",
+      "Link por e-mail, com prazo, e a mesma regra em todos os canais.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -273,7 +273,7 @@ RankingScope ParseRankingScope(string? scope)
     return parsed;
 }
 
-// `dotnet run --project src/Focadu.Api -- importar <curso> [--dia N] [--dry-run] [--confirmar] [--sem-linter] [--legado] [--projeto]`:
+// `dotnet run --project src/Focadu.Api -- importar <curso> [--dia N] [--dry-run] [--confirmar | --manter-respostas] [--sem-linter] [--legado] [--projeto]`:
 // importa (ou atualiza) os dias de conteudo/<curso>/ no banco, com linter, hash por dia e dry-run (plano de
 // curadoria, secao 7). Corrigir um dia e editar o JSON e importar de novo - nunca SQL a mao.
 if (args.Contains("importar"))
@@ -282,7 +282,7 @@ if (args.Contains("importar"))
     var courseSlug = slugIndex < args.Length && !args[slugIndex].StartsWith("--") ? args[slugIndex] : null;
     if (courseSlug is null)
     {
-        Console.Error.WriteLine("uso: importar <curso> [--dia N] [--dry-run] [--confirmar] [--sem-linter] [--legado] [--projeto]");
+        Console.Error.WriteLine("uso: importar <curso> [--dia N] [--dry-run] [--confirmar | --manter-respostas] [--sem-linter] [--legado] [--projeto]");
         Environment.ExitCode = 2;
         return;
     }
@@ -300,7 +300,14 @@ if (args.Contains("importar"))
         onlyDay = parsedDay;
     }
 
-    var options = new ImportOptions(onlyDay, args.Contains("--dry-run"), args.Contains("--confirmar"), args.Contains("--sem-linter"), args.Contains("--legado"), args.Contains("--projeto"));
+    if (args.Contains("--manter-respostas") && args.Contains("--confirmar"))
+    {
+        Console.Error.WriteLine("use --manter-respostas ou --confirmar, nao os dois (--confirmar descarta as respostas).");
+        Environment.ExitCode = 2;
+        return;
+    }
+
+    var options = new ImportOptions(onlyDay, args.Contains("--dry-run"), args.Contains("--confirmar"), args.Contains("--sem-linter"), args.Contains("--legado"), args.Contains("--projeto"), args.Contains("--manter-respostas"));
     using var importScope = app.Services.CreateScope();
     var report = await importScope.ServiceProvider.GetRequiredService<ImportCuratedDaysUseCase>().ExecuteAsync(courseSlug, options);
 
@@ -321,7 +328,7 @@ if (args.Contains("importar"))
     }
     Console.WriteLine($"  Resumo: {report.Days.Count(d => d.Status == ImportStatus.Created)} novo(s), {report.Days.Count(d => d.Status == ImportStatus.Updated)} atualizado(s), " +
         $"{report.Days.Count(d => d.Status == ImportStatus.Unchanged)} sem mudanca, {report.Days.Count(d => d.Status is ImportStatus.Rejected or ImportStatus.NeedsConfirmation)} recusado(s); " +
-        $"{report.DailiesAdded} Dailies adicionadas, {report.DailiesReset} recomecadas.");
+        $"{report.DailiesAdded} Dailies adicionadas, {report.DailiesReset} recomecadas, {report.AnswersKept} respostas mantidas.");
     foreach (var skipped in report.Skipped)
         Console.WriteLine($"  Daily NAO adicionada - {skipped}");
     if (report.Days.Any(d => d.Status is ImportStatus.Rejected or ImportStatus.NeedsConfirmation)

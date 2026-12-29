@@ -7,6 +7,7 @@ name: Publicar conteudo curado
 # Padrao seguro: sem `aplicar`, so confere (atualiza o secret/, roda o linter e faz o dry-run).
 # Com `aplicar`, faz backup do banco, importa dia a dia e confere que um novo dry-run nao muda nada.
 # `confirmar` repassa --confirmar ao importador (dia que mudou e ja tem respostas de alunos).
+# `manter_respostas` (Fase 127) repassa --manter-respostas: troca o dia e passa as respostas para as atividades novas.
 # `projeto` (Fase 104): `nao` (padrao), `junto` (dias e projeto.json de cada semana) ou `so` (so o projeto semanal, sem tocar nos dias).
 # O projeto passa pelo mesmo caminho dos dias: linter (projeto-cli.js), dry-run, backup, importar e conferencia.
 on:
@@ -33,7 +34,12 @@ on:
         default: false
         type: boolean
       confirmar:
-        description: "Passar --confirmar (so se o dry-run pediu)"
+        description: "Passar --confirmar (so se o dry-run pediu; DESCARTA as respostas dos dias trocados)"
+        required: true
+        default: false
+        type: boolean
+      manter_respostas:
+        description: "Trocar os dias mantendo as respostas dos alunos (as perguntas precisam ser as mesmas)"
         required: true
         default: false
         type: boolean
@@ -51,12 +57,14 @@ jobs:
       DIAS: ${{ inputs.dias }}
       APLICAR: ${{ inputs.aplicar }}
       CONFIRMAR: ${{ inputs.confirmar }}
+      MANTER: ${{ inputs.manter_respostas }}
       PROJETO: ${{ inputs.projeto }}
     steps:
       - name: Validar entradas
         run: |
           [[ "$CURSO" =~ ^[a-z0-9-]+$ ]] || { echo "curso invalido: $CURSO" >&2; exit 1; }
           [[ "$DIAS" =~ ^[0-9,\ ]*$ ]] || { echo "dias invalidos: $DIAS" >&2; exit 1; }
+          [ "$CONFIRMAR$MANTER" != "truetrue" ] || { echo "use confirmar ou manter_respostas, nao os dois" >&2; exit 1; }
 
       - name: Atualizar conteudo curado (rafalves106/focadu-secret)
         working-directory: ${{ env.APP_DIR }}/secret
@@ -114,10 +122,12 @@ jobs:
         env:
           LISTA: ${{ steps.dias.outputs.lista }}
         run: |
+          extra=""
+          [ "$MANTER" = "true" ] && extra="--manter-respostas"
           {
             echo "### Dry-run: $CURSO (dias:$LISTA)"
             for d in $LISTA; do
-              docker compose exec -T backend dotnet Focadu.Api.dll importar "$CURSO" --dia "$d" --dry-run --sem-linter 2>&1 \
+              docker compose exec -T backend dotnet Focadu.Api.dll importar "$CURSO" --dia "$d" --dry-run --sem-linter $extra 2>&1 \
                 | grep -E "^\s+(Dia|Resumo)|recus|confirmar" || true
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
@@ -141,6 +151,7 @@ jobs:
         run: |
           extra=""
           [ "$CONFIRMAR" = "true" ] && extra="--confirmar"
+          [ "$MANTER" = "true" ] && extra="--manter-respostas"
           {
             echo "### Importado: $CURSO (dias:$LISTA)"
             for d in $LISTA; do

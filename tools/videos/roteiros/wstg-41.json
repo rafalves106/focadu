@@ -1,0 +1,253 @@
+{
+ "rotulo": "Quando o arquivo vem de fora",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "A página de status",
+   "falas": [
+    "A Vitrine, a loja do curso, tem uma página que mostra se tudo está funcionando.",
+    "No endereço dela, há um valor chamado pin.",
+    "Ele é o nome do arquivo que a página vai usar. É um parâmetro de arquivo."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/uptime.php?pin=status",
+     "linhas": [
+      {
+       "txt": "Tudo funcionando",
+       "t": 0.4,
+       "cor": "verde"
+      }
+     ],
+     "larg": 760
+    },
+    {
+     "tipo": "nome",
+     "txt": "parâmetro de arquivo",
+     "def": "o valor é o nome do arquivo que a página vai usar",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Por dentro",
+   "falas": [
+    "Por dentro, a página pega esse valor, abre o arquivo, e junta o conteúdo a ela mesma.",
+    "Se houver código no arquivo, o servidor executa.",
+    "Com um arquivo da própria loja, tudo bem."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "pin=status",
+       "t": 0,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.4
+      },
+      {
+       "tipo": "caixa",
+       "txt": "abre o arquivo",
+       "t": 0.4,
+       "icone": "pasta"
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "caixa",
+       "txt": "executa",
+       "t": 1,
+       "icone": "servidor"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "arquivo da loja: tudo bem",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O Bruno pode escrever o que quiser nesse valor.",
+    "Pare e pense: e se ele puser o endereço de um arquivo de outro servidor?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "endereço (ilustração)",
+     "linhas": [
+      {
+       "txt": "uptime.php?pin=http://outro-servidor/arquivo",
+       "t": 0.6,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 960,
+     "tam": 38
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "E se o valor for o endereço de outro servidor?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Código de fora, servidor de dentro",
+   "falas": [
+    "Se a página aceitar, ela busca o arquivo lá fora, e executa aqui dentro.",
+    "Quem controla o outro servidor passa a mandar na loja.",
+    "Isso é a inclusão de arquivo remota."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "outro servidor",
+       "t": 0,
+       "icone": "servidor",
+       "cor": "verm"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5,
+       "txt": "arquivo",
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "Vitrine",
+       "t": 0.5,
+       "icone": "navegador",
+       "sub": "executa",
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "inclusão de arquivo remota",
+     "def": "carregar um arquivo de outro servidor por um parâmetro",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Com o código em mãos",
+   "falas": [
+    "Quando a equipe entrega o código, há outro caminho.",
+    "Procure onde a entrada do usuário chega a uma função que executa.",
+    "No exemplo do guia, o texto do formulário vai para um arquivo. E a página executa esse arquivo."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "campo Data",
+       "t": 1,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "data.txt",
+       "t": 2,
+       "icone": "documento"
+      },
+      {
+       "tipo": "seta",
+       "t": 2.4
+      },
+      {
+       "tipo": "caixa",
+       "txt": "Server.Execute",
+       "t": 2.4,
+       "cor": "verm",
+       "icone": "alerta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O conserto",
+   "falas": [
+    "O mais seguro é uma lista de arquivos permitidos: só valem os nomes que estão nela.",
+    "Um endereço de fora não está na lista, então a página recusa."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "pin=status",
+       "t": 0.4,
+       "marca": "ok"
+      },
+      {
+       "txt": "pin=http://outro-servidor/arquivo",
+       "t": 1,
+       "marca": "x"
+      }
+     ],
+     "larg": 900,
+     "tam": 44
+    },
+    {
+     "tipo": "texto",
+     "txt": "lista de arquivos permitidos",
+     "t": 0,
+     "cor": "verde",
+     "tam": 50
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Parâmetro que escolhe arquivo pode trazer código de fora.",
+    "Teste com um endereço de outro servidor, sempre com autorização.",
+    "Na leitura, você vê o endereço que o guia usa, parte por parte."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Parâmetro que escolhe arquivo pode trazer código de fora.",
+      "O conserto: uma lista de arquivos permitidos.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

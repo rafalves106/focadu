@@ -66,7 +66,7 @@ public class GetWeeklyDetailUseCase
             .Select(d => new DailyOverviewDto(
                 d.Id, d.DayNumber, d.Date, d.Status, d.IsReinforcement, d.PenaltyPoints, d.IsWeakDay,
                 d.Id == nextDailyId, ResolveDailyTitle(d),
-                d.Activities.Count,
+                d.ProgressActivities.Count,
                 d.Activities.Count(a => d.Responses.Any(r => r.ActivityId == a.Id)),
                 d.Activities.Count(a => d.Responses.Any(r => r.ActivityId == a.Id && r.Passed)),
                 d.Template.IsBridge))

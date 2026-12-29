@@ -1,0 +1,242 @@
+{
+ "rotulo": "O que ficou fora do endereço",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um arquivo público",
+   "falas": [
+    "O Bruno recebeu só um endereço da Vitrine, a loja do curso.",
+    "A Marta lembra que o site tem um arquivo público, que fala com os robôs dos buscadores.",
+    "Ele se chama rôbots ponto t x t."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo",
+     "linhas": [
+      {
+       "txt": "Bem-vindo à Vitrine"
+      }
+     ],
+     "larg": 480
+    },
+    {
+     "tipo": "caixa",
+     "txt": "robots.txt",
+     "t": 2,
+     "sub": "recado aos robôs dos buscadores",
+     "icone": "robo",
+     "cor": "ambar",
+     "larg": 640
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O recado",
+   "falas": [
+    "O arquivo diz aos robôs o que eles não devem guardar.",
+    "A primeira linha vale para todos os robôs.",
+    "A segunda diz o caminho que eles devem evitar."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "robots.txt (formato do guia)",
+     "linhas": [
+      {
+       "txt": "User-agent: *",
+       "t": 1
+      },
+      {
+       "txt": "Disallow: /search",
+       "t": 2,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 660,
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O arquivo pede para não entrar em search.",
+    "Pare e pense: isso impede você de abrir esse caminho?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "robots.txt",
+     "linhas": [
+      {
+       "txt": "User-agent: *"
+      },
+      {
+       "txt": "Disallow: /search",
+       "t": 0,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 560,
+     "tam": 40
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Isso impede você de abrir esse caminho?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "É só um pedido",
+   "falas": [
+    "Não impede. É um pedido, e só os robôs educados obedecem.",
+    "E ele ainda ajuda o testador: é uma lista de caminhos que a equipe não queria mostrar.",
+    "Arquivos assim, que descrevem o site e revelam caminhos, são os metafáiles."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "robô educado",
+       "t": 0,
+       "sub": "obedece",
+       "cor": "verde",
+       "icone": "robo"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "qualquer pessoa",
+       "t": 0.6,
+       "sub": "abre o caminho",
+       "cor": "verm",
+       "icone": "pessoa"
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "metafile",
+     "def": "arquivo que descreve o site e pode revelar caminhos",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Mais de um site no servidor",
+   "falas": [
+    "Tem mais. No mesmo servidor, podem rodar outras aplicações, que ninguém citou.",
+    "Elas podem estar em outro caminho, em outro número, ou em outro nome.",
+    "Vários nomes no mesmo servidor, cada um com o seu site, se chama host virtual."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "onde se esconde",
+      "exemplo"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "outro caminho",
+        "vitrine.exemplo/url1"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "outro número",
+        "vitrine.exemplo:20000"
+       ],
+       "t": 1.3,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "outro nome (host virtual)",
+        "chamados.vitrine.exemplo"
+       ],
+       "t": 1.6,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      480,
+      560
+     ],
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "A esquecida",
+   "falas": [
+    "Na Vitrine, existe um sistema de chamados.",
+    "A equipe acha que ele é só interno, e nunca atualizou.",
+    "O Bruno achou pelo buscador. Um atacante também acharia."
+   ],
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "sistema de chamados",
+     "t": 0,
+     "sub": "“é só interno”",
+     "icone": "alerta",
+     "cor": "verm",
+     "larg": 560
+    },
+    {
+     "tipo": "texto",
+     "txt": "nunca foi atualizado",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "achado pelo buscador",
+     "t": 2,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "O endereço que deram a você não é a aplicação inteira.",
+    "Leia os arquivos públicos, e procure as aplicações esquecidas no servidor.",
+    "Na leitura, você vê como procurar em cada um desses lugares."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O robots.txt não protege nada: ele conta caminhos.",
+      "Procure também as aplicações que ninguém citou.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

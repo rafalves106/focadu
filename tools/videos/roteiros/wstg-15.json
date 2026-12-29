@@ -1,0 +1,295 @@
+{
+ "rotulo": "O que o pentest mostra",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Alguém de fora",
+   "falas": [
+    "A Carla contratou uma pessoa de fora para tentar entrar na Vitrine, a loja do curso.",
+    "Essa pessoa recebeu só uma conta de cliente. Nada de código.",
+    "E a missão era agir como faria um atacante."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "pessoa de fora",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 150
+      },
+      {
+       "tipo": "icone",
+       "nome": "chave",
+       "leg": "conta de cliente",
+       "t": 1,
+       "cor": "verde",
+       "tam": 110
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo",
+       "linhas": [
+        {
+         "txt": "Entrar"
+        },
+        {
+         "txt": "Carrinho"
+        },
+        {
+         "txt": "Meus pedidos"
+        }
+       ],
+       "larg": 420,
+       "t": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O nome disso",
+   "falas": [
+    "Esse teste se chama penteste.",
+    "A pessoa procura uma falha, e tenta usar essa falha de verdade.",
+    "Isso é explorar: provar que a falha permite dano."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "pentest",
+     "def": "tentar entrar no sistema, como faria um atacante",
+     "t": 0
+    },
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "achar a falha",
+       "t": 1,
+       "icone": "lupa"
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "explorar",
+       "t": 2,
+       "sub": "provar que ela permite dano",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O teste achou duas falhas na Vitrine. A equipe vai corrigir as duas.",
+    "Pare e pense: depois disso, a loja pode ser dada como segura?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "falha 1",
+       "t": 0,
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "falha 2",
+       "t": 0.3,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Corrigidas as duas falhas, a loja está segura?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Só uma amostra",
+   "falas": [
+    "Não pode. O teste só alcança o que se vê de fora.",
+    "O que está dentro do código fica sem checar. É uma cobertura parcial.",
+    "O guia diz que ele identifica só uma pequena amostra dos riscos."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 20,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "falha 1",
+       "t": 0,
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "falha 2",
+       "t": 0,
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "?",
+       "t": 1,
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "?",
+       "t": 1.2,
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "?",
+       "t": 1.4,
+       "cor": "verm"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "?",
+       "t": 1.6,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "cobertura parcial: só uma parte foi testada",
+     "t": 1,
+     "cor": "ambar",
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "E vem tarde",
+   "falas": [
+    "Tem mais um limite: ele vem no fim, com a loja já em uso.",
+    "Consertar nessa hora se chama correção tardia. E custa mais."
+   ],
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "código",
+       "t": 0,
+       "cor": "sec"
+      },
+      {
+       "txt": "teste",
+       "t": 0.2,
+       "cor": "sec"
+      },
+      {
+       "txt": "no ar",
+       "t": 0.4
+      },
+      {
+       "txt": "pentest",
+       "t": 0.6,
+       "cor": "ambar"
+      },
+      {
+       "txt": "conserto",
+       "t": 1,
+       "cor": "verm"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "correção tardia: custo maior",
+     "t": 1,
+     "cor": "verm",
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Então, para que serve?",
+   "falas": [
+    "Ele tem o seu lugar. Pode ser rápido, e por isso barato.",
+    "Ele testa o que está exposto de verdade, como um atacante veria.",
+    "E serve para conferir se uma falha antiga foi mesmo corrigida."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "pode ser rápido e barato",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "testa o que está exposto",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "confere se a correção funcionou",
+       "t": 2,
+       "marca": "ok"
+      },
+      {
+       "txt": "não serve como única técnica",
+       "t": 2.8,
+       "marca": "x"
+      }
+     ],
+     "larg": 820,
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "O penteste mostra uma amostra dos riscos, e vem tarde.",
+    "Use, mas nunca como a única técnica.",
+    "Na leitura, você vê por que testar um site é diferente de testar uma rede."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O pentest mostra só uma amostra dos riscos.",
+      "Use, mas nunca como a única técnica.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

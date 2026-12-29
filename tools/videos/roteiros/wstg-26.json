@@ -1,0 +1,251 @@
+{
+ "rotulo": "Certificado não basta",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Sem a letra s",
+   "falas": [
+    "O Bruno digita o endereço da Vitrine, a loja do curso, sem a letra s no começo.",
+    "E a página abre normalmente, sem cifra. Quem estiver ouvindo a rede consegue ler.",
+    "O Davi diz: basta o site ter certificado."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "http://vitrine.exemplo",
+     "linhas": [
+      {
+       "txt": "Bem-vindo à Vitrine",
+       "t": 1
+      },
+      {
+       "txt": "conexão sem cifra",
+       "t": 1.4,
+       "cor": "verm"
+      }
+     ],
+     "larg": 640
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Basta ter certificado.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "A Vitrine tem mesmo um certificado.",
+    "Pare e pense: então, por que ela abriu sem cifra?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "com certificado",
+       "t": 0,
+       "cor": "verde",
+       "tam": 120
+      },
+      {
+       "tipo": "icone",
+       "nome": "aberto",
+       "leg": "e abriu sem cifra",
+       "t": 0.4,
+       "cor": "verm",
+       "tam": 120
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Se o site tem certificado, por que abriu sem cifra?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Falta uma ordem",
+   "falas": [
+    "Porque o certificado permite a cifra, mas não obriga ninguém a usar.",
+    "Falta uma ordem ao navegador: com este site, use sempre a conexão cifrada.",
+    "Essa ordem é um cabeçalho da resposta, chamado agá, ésse, tê, ésse."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "HSTS",
+     "def": "cabeçalho que manda o navegador usar sempre HTTPS",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Como ele funciona",
+   "falas": [
+    "Este é o exemplo do guia. O número diz por quantos segundos a ordem vale.",
+    "Daí em diante, o navegador troca sozinho o endereço sem cifra pelo cifrado.",
+    "Isso evita o daun greide: forçar a conexão a cair para a versão sem cifra."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "resposta (exemplo do guia)",
+     "linhas": [
+      {
+       "txt": "Strict-Transport-Security:",
+       "t": 0,
+       "cor": "verde"
+      },
+      {
+       "txt": "  max-age=31536000; includeSubDomains",
+       "t": 0.4,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 960,
+     "tam": 38
+    },
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "http://",
+       "t": 1,
+       "cor": "verm"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.4
+      },
+      {
+       "tipo": "caixa",
+       "txt": "https://",
+       "t": 1.4,
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "downgrade: forçar a queda para HTTP",
+     "t": 2,
+     "cor": "verm",
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Um arquivo pequeno",
+   "falas": [
+    "O segundo caso é um arquivo que diz quais outros sites podem usar os dados deste.",
+    "É o arquivo de política entre domínios. O da Vitrine tem um asterisco.",
+    "O asterisco quer dizer qualquer um. Então, todos os sites estão liberados."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "crossdomain.xml (exemplo do curso)",
+     "linhas": [
+      {
+       "txt": "domain=\"*\"",
+       "t": 1.4,
+       "cor": "verm"
+      }
+     ],
+     "larg": 640,
+     "tam": 46
+    },
+    {
+     "tipo": "texto",
+     "txt": "* = qualquer site",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Liberar só o necessário",
+   "falas": [
+    "O certo é uma política restritiva: liberar só os sites que precisam.",
+    "O testador baixa o arquivo, lê, e desconfia de todo asterisco."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "política",
+      "quem entra"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "domain=\"*\"",
+        "qualquer site"
+       ],
+       "t": 0,
+       "cores": [
+        "verm",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "só os domínios necessários",
+        "quem precisa"
+       ],
+       "t": 0.5,
+       "cores": [
+        "verde",
+        "verde"
+       ]
+      }
+     ],
+     "larg": [
+      560,
+      400
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "política restritiva: só o mínimo",
+     "t": 0.5,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Ter certificado não obriga ninguém a usar a cifra.",
+    "Confira o cabeçalho na resposta, e desconfie de política com asterisco.",
+    "Na leitura, você vê como ler esse cabeçalho no terminal."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Certificado não obriga a usar a cifra: o HSTS obriga.",
+      "Desconfie de toda política com asterisco.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

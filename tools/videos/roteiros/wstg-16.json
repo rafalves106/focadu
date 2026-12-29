@@ -1,0 +1,250 @@
+{
+ "rotulo": "Uma técnica só não basta",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Duas opiniões",
+   "falas": [
+    "A Vitrine, a loja do curso, só fez um penteste até hoje.",
+    "A Carla acha que isso basta.",
+    "A Marta quer comprar uma ferramenta automática, e dispensar o resto."
+   ],
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "O pentest já basta.",
+     "t": 1
+    },
+    {
+     "tipo": "fala",
+     "quem": "Marta",
+     "txt": "Compramos a ferramenta e pronto.",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "As duas querem escolher uma técnica só.",
+    "Pare e pense: quem está certa?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "só o pentest",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 120
+      },
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "só a ferramenta",
+       "t": 0.4,
+       "cor": "verde",
+       "tam": 120
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Quem está certa?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "O que cada uma não vê",
+   "falas": [
+    "Nenhuma das duas. Cada técnica enxerga uma parte do problema.",
+    "O penteste vê a loja por fora, e chega tarde. A ferramenta não entende a regra do negócio.",
+    "E a revisão à mão enxerga a regra, mas leva tempo."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "técnica",
+      "enxerga",
+      "deixa passar"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "pentest",
+        "o que está exposto",
+        "o que está no código"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "verde",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "ferramenta",
+        "o que é comum",
+        "a regra do negócio"
+       ],
+       "t": 1.5,
+       "cores": [
+        "txt",
+        "verde",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "revisão à mão",
+        "a regra do negócio",
+        "exige tempo"
+       ],
+       "t": 2,
+       "cores": [
+        "txt",
+        "verde",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      300,
+      400,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Sem avisos",
+   "falas": [
+    "Imagine que a ferramenta rodou, e não avisou nada.",
+    "Pode ser que não haja falha. Mas pode ser que ela não tenha visto.",
+    "Uma falha que existe, e que a ferramenta não aponta, é um falso negativo."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "saída da ferramenta",
+     "linhas": [
+      {
+       "txt": "nenhum aviso",
+       "t": 0,
+       "cor": "verde"
+      }
+     ],
+     "larg": 560,
+     "tam": 44
+    },
+    {
+     "tipo": "nome",
+     "txt": "falso negativo",
+     "def": "a falha existe, e a ferramenta não aponta",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "A abordagem equilibrada",
+   "falas": [
+    "A saída é combinar. O guia chama isso de abordagem equilibrada.",
+    "Cada técnica entra na etapa em que rende mais.",
+    "E o guia pede mais ênfase no começo do ciclo."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "abordagem equilibrada",
+     "def": "combinar várias técnicas, uma para cada etapa",
+     "t": 0
+    },
+    {
+     "tipo": "tempo",
+     "itens": [
+      {
+       "txt": "plano: revisão à mão",
+       "t": 1
+      },
+      {
+       "txt": "código: revisão de código",
+       "t": 1.3
+      },
+      {
+       "txt": "pipeline: ferramenta",
+       "t": 1.5,
+       "cor": "ambar"
+      },
+      {
+       "txt": "no ar: pentest",
+       "t": 1.8,
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "E se só der uma?",
+   "falas": [
+    "Às vezes, o site já está pronto, e ninguém entrega o código.",
+    "Aí, o penteste é melhor que nada.",
+    "Mas questione: será que não dá mesmo para ver o código?"
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "só uma técnica possível?",
+     "t": 0,
+     "cor": "sec"
+    },
+    {
+     "tipo": "caixa",
+     "txt": "pentest é melhor que nada",
+     "t": 1,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "mas questione a falta do código",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Nenhuma técnica sozinha cobre tudo.",
+    "Combine várias, cada uma na etapa em que rende mais.",
+    "Na leitura, você vê o que o guia diz sobre a ferramenta automática."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Nenhuma técnica sozinha cobre tudo.",
+      "Combine várias, cada uma na etapa em que rende mais.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

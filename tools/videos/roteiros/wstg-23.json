@@ -1,0 +1,258 @@
+{
+ "rotulo": "O que veio de fábrica",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Página de boas-vindas",
+   "falas": [
+    "O Bruno abriu o servidor de testes da Vitrine, a loja do curso.",
+    "Em vez da loja, apareceu a página de boas-vindas do programa.",
+    "E, em outro endereço, uma tela de manutenção."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "janela",
+       "url": "servidor de testes",
+       "linhas": [
+        {
+         "txt": "Bem-vindo!",
+         "t": 1,
+         "cor": "verde"
+        },
+        {
+         "txt": "Seu servidor está funcionando.",
+         "t": 1,
+         "cor": "sec"
+        }
+       ],
+       "larg": 500
+      },
+      {
+       "tipo": "janela",
+       "url": "tela de manutenção",
+       "linhas": [
+        {
+         "txt": "Usuário",
+         "t": 2
+        },
+        {
+         "txt": "Senha",
+         "t": 2
+        },
+        {
+         "txt": "Entrar",
+         "botao": true,
+         "t": 2
+        }
+       ],
+       "larg": 420,
+       "t": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Ninguém contou a senha ao Bruno.",
+    "Pare e pense: que usuário, e que senha, você tentaria primeiro?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "tela de manutenção",
+     "linhas": [
+      {
+       "txt": "Usuário: ?"
+      },
+      {
+       "txt": "Senha: ?"
+      },
+      {
+       "txt": "Entrar",
+       "botao": true
+      }
+     ],
+     "larg": 460
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que usuário e senha você tentaria primeiro?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Do manual",
+   "falas": [
+    "O usuário admin, com a senha que veio no manual do programa. E ele entrou.",
+    "É a credencial padrão: o usuário e a senha que vieram com o programa, e ficaram valendo.",
+    "Qualquer pessoa pode achar essa senha no manual."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "tela de manutenção",
+     "linhas": [
+      {
+       "txt": "Usuário: admin",
+       "t": 0,
+       "cor": "ambar"
+      },
+      {
+       "txt": "Senha: a do manual",
+       "t": 0.4,
+       "cor": "ambar"
+      },
+      {
+       "txt": "✓ acesso liberado",
+       "t": 0.8,
+       "cor": "verm"
+      }
+     ],
+     "larg": 560
+    },
+    {
+     "tipo": "nome",
+     "txt": "credencial padrão",
+     "def": "usuário e senha do fabricante que ficaram valendo",
+     "t": 1,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Tudo vem com ajuste de fábrica",
+   "falas": [
+    "A senha é só um exemplo. Todo programa chega com uma configuração padrão.",
+    "Ela é genérica, e quase sempre precisa ser trocada.",
+    "E aquela página de boas-vindas é uma página de exemplo, esquecida no ar."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "configuração padrão",
+     "def": "o ajuste de fábrica de um programa",
+     "t": 0,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "caixa",
+     "txt": "página de exemplo",
+     "t": 2,
+     "sub": "veio de brinde, e ninguém removeu",
+     "icone": "documento",
+     "cor": "verm",
+     "larg": 640
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Deixar só o necessário",
+   "falas": [
+    "O conserto tem nome: endurecimento. É deixar só o necessário ligado.",
+    "Trocar a senha que veio pronta, e remover os exemplos.",
+    "Desligar o que não se usa, e mostrar páginas de erro próprias."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "endurecimento",
+     "def": "deixar só o necessário ligado",
+     "t": 0
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "trocar usuário e senha que vieram prontos",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "remover páginas de exemplo",
+       "t": 1.5,
+       "marca": "ok"
+      },
+      {
+       "txt": "desligar o que não se usa",
+       "t": 2,
+       "marca": "ok"
+      },
+      {
+       "txt": "usar páginas de erro próprias",
+       "t": 2.5,
+       "marca": "ok"
+      }
+     ],
+     "larg": 800,
+     "tam": 40
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Cada peça",
+   "falas": [
+    "E isso vale para cada peça: o servidor, o banco de dados, a tela de manutenção.",
+    "Basta uma falha para abalar a segurança de todas."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 24,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "servidor",
+       "t": 0,
+       "icone": "servidor"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "banco de dados",
+       "t": 0.4,
+       "icone": "pasta"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "manutenção",
+       "t": 0.7,
+       "icone": "chave",
+       "acende": 1,
+       "corAcesa": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "O que vem de fábrica não vem seguro.",
+    "Confira cada peça, troque a senha, e remova o que sobra.",
+    "Na leitura, você vê o que o guia manda conferir antes de ir ao ar."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O que vem de fábrica não vem seguro.",
+      "Confira cada peça e deixe só o necessário.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

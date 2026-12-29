@@ -1,0 +1,260 @@
+{
+ "rotulo": "Senha fraca, pergunta fraca",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um, dois, três",
+   "falas": [
+    "O Bruno cria uma conta na Vitrine, a loja do curso.",
+    "A senha que ele escolhe é um, dois, três, quatro, cinco, seis. E o cadastro aceita.",
+    "O Davi diz que a senha é problema de quem escolhe."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/cadastro",
+     "linhas": [
+      {
+       "txt": "Senha: 123456",
+       "t": 1,
+       "cor": "ambar"
+      },
+      {
+       "txt": "✓ conta criada",
+       "t": 1.6,
+       "cor": "verde"
+      }
+     ],
+     "larg": 540
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Problema de quem escolhe.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "A primeira tentativa",
+   "falas": [
+    "Só que essa é uma das senhas mais comuns nos vazamentos.",
+    "Uma senha que já apareceu num vazamento público é uma senha vazada.",
+    "Quem ataca começa por elas. Então, o problema também é do sistema."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "123456",
+       "t": 0,
+       "marca": "x"
+      },
+      {
+       "txt": "password",
+       "t": 0.4,
+       "marca": "x"
+      },
+      {
+       "txt": "qwerty",
+       "t": 0.7,
+       "marca": "x"
+      }
+     ],
+     "larg": 380,
+     "tam": 52
+    },
+    {
+     "tipo": "texto",
+     "txt": "senha vazada: já apareceu num vazamento",
+     "t": 1,
+     "cor": "verm",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "A regra",
+   "falas": [
+    "As regras que o sistema impõe são a política de senha.",
+    "Ela cuida do tamanho, e da complexidade, que é o quanto a senha é difícil de adivinhar.",
+    "Para testar, tente criar uma senha comum. O sistema deveria recusar."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "política de senha",
+     "def": "as regras que o sistema impõe sobre senhas",
+     "t": 0
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "tem tamanho mínimo?",
+       "t": 1,
+       "marca": "?"
+      },
+      {
+       "txt": "exige complexidade?",
+       "t": 1.4,
+       "marca": "?"
+      },
+      {
+       "txt": "recusa senha comum?",
+       "t": 2,
+       "marca": "?"
+      }
+     ],
+     "larg": 620,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora, o esqueci minha senha. A Vitrine pergunta: qual é o seu filme favorito?",
+    "Pare e pense: quem mais sabe a resposta?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "esqueci minha senha",
+     "linhas": [
+      {
+       "txt": "Qual é o seu filme favorito?",
+       "t": 0.5,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 620
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Quem mais sabe a resposta dessa pergunta?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "A pergunta secreta",
+   "falas": [
+    "Os amigos. E quem abrir o perfil da pessoa na rede social.",
+    "Essa é a pergunta secreta: ela só protege se só o dono souber a resposta.",
+    "E basta uma pergunta fraca. O conjunto vale o que vale a mais fácil."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "pergunta secreta",
+     "def": "pergunta pessoal usada para recuperar a conta",
+     "t": 1
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "pergunta",
+      "quem mais sabe"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "nome da mãe",
+        "família e amigos"
+       ],
+       "t": 1.5,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "filme favorito",
+        "a rede social"
+       ],
+       "t": 1.7,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "quanto é 1+1?",
+        "todo mundo"
+       ],
+       "t": 2,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      440,
+      440
+     ],
+     "t": 1.4
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O conserto",
+   "falas": [
+    "No cadastro, recuse as senhas comuns, e exija tamanho e complexidade.",
+    "Na recuperação, troque a pergunta por um segundo fator, uma prova a mais de que é você."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "recusar senhas comuns e vazadas",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "exigir tamanho e complexidade",
+       "t": 0.5,
+       "marca": "ok"
+      },
+      {
+       "txt": "segundo fator no lugar da pergunta",
+       "t": 1,
+       "marca": "ok"
+      }
+     ],
+     "larg": 860,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Senha comum e pergunta fácil entregam a conta.",
+    "Tente cadastrar uma senha comum, e responda à pergunta com uma busca.",
+    "Na leitura, você vê o que o guia manda conferir em cada regra."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Senha comum e pergunta fácil entregam a conta.",
+      "O conjunto de perguntas vale o que vale a mais fraca.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

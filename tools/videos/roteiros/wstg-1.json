@@ -1,0 +1,351 @@
+{
+ "rotulo": "O guia e a ferramenta automática",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "A loja Vitrine",
+   "falas": [
+    "Esta é a Vitrine, uma loja online de teste.",
+    "A loja quer saber se é segura, e contratou a sua equipe para testar.",
+    "Por onde começar? Uma aplicação pode falhar de infinitas formas, e o seu tempo é limitado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 80,
+     "itens": [
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo",
+       "larg": 520,
+       "linhas": [
+        {
+         "txt": "Produtos"
+        },
+        {
+         "txt": "Carrinho"
+        },
+        {
+         "txt": "Entrar",
+         "botao": true
+        }
+       ]
+      },
+      {
+       "tipo": "icone",
+       "nome": "equipe",
+       "leg": "sua equipe",
+       "t": 1,
+       "tam": 160
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "Infinitas formas de falhar. Tempo limitado.",
+     "t": 2,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O guia",
+   "falas": [
+    "Existe um guia aberto para isso.",
+    "Ele é mantido pela Ouásp, uma organização de segurança que reúne especialistas do mundo todo.",
+    "O nome dele é Uéb Sekiúriti Tésting Gáid. A sigla é W S T G."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "tam": 190
+      },
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "caixa",
+         "txt": "OWASP",
+         "sub": "a organização",
+         "t": 1,
+         "cor": "ambar",
+         "larg": 560
+        },
+        {
+         "tipo": "caixa",
+         "txt": "WSTG",
+         "sub": "o guia de testes de segurança web",
+         "t": 2,
+         "cor": "verde",
+         "larg": 560
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Como usar o guia",
+   "falas": [
+    "Muita gente pega o guia e marca item por item, na ordem.",
+    "Mas ele não é um tchéklist. É um modelo, para cada equipe adaptar.",
+    "O que decide a ordem é o risco do negócio. Numa loja, desconto e pagamento vêm primeiro."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 70,
+     "itens": [
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "texto",
+         "txt": "na ordem do guia",
+         "cor": "sec"
+        },
+        {
+         "tipo": "lista",
+         "larg": 420,
+         "itens": [
+          {
+           "txt": "item 1",
+           "marca": "x",
+           "tmarca": 1
+          },
+          {
+           "txt": "item 2",
+           "marca": "x",
+           "tmarca": 1
+          },
+          {
+           "txt": "item 3",
+           "marca": "x",
+           "tmarca": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "coluna",
+       "itens": [
+        {
+         "tipo": "texto",
+         "txt": "pelo risco da loja",
+         "cor": "verde",
+         "t": 2
+        },
+        {
+         "tipo": "lista",
+         "larg": 420,
+         "itens": [
+          {
+           "txt": "pagamento",
+           "marca": "ok",
+           "t": 2.4
+          },
+          {
+           "txt": "desconto",
+           "marca": "ok",
+           "t": 2.6
+          },
+          {
+           "txt": "o resto, depois",
+           "t": 2.8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "A ideia do gestor",
+   "falas": [
+    "O gestor da loja tem outra ideia. Ele comprou uma ferramenta automática.",
+    "É um programa que roda testes sozinho, e devolve uma lista do que encontrou.",
+    "Em minutos, sai uma lista de avisos, um para cada rota. Rota é um caminho do site, como o do login."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 50,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "robo",
+       "leg": "ferramenta automática",
+       "tam": 170,
+       "cor": "ambar"
+      },
+      {
+       "tipo": "term",
+       "titulo": "saída da ferramenta",
+       "t": 1.5,
+       "larg": 620,
+       "linhas": [
+        {
+         "txt": "aviso  /login",
+         "t": 2
+        },
+        {
+         "txt": "aviso  /carrinho",
+         "t": 2.25
+        },
+        {
+         "txt": "aviso  /produtos",
+         "t": 2.5
+        },
+        {
+         "txt": "...",
+         "t": 2.7,
+         "cor": "sec"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "s1",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O gestor quer entregar essa lista, e encerrar o teste.",
+    "Pare e pense: ela basta para dizer que a loja é segura?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "gestor",
+     "txt": "Rodou tudo. Pode entregar."
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "A lista basta para dizer que a loja é segura?"
+    }
+   ]
+  },
+  {
+   "k": "s2",
+   "titulo": "O que a ferramenta não vê",
+   "falas": [
+    "Não basta. Primeiro, cada aviso ainda precisa ser conferido por alguém.",
+    "Segundo, a ferramenta é genérica. Ela não sabe o que é um desconto da Vitrine.",
+    "E os problemas mais graves costumam ficar aí, no jeito de a loja funcionar."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "larg": [
+      560,
+      540
+     ],
+     "cab": [
+      "A ferramenta",
+      "Falta alguém para"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "lista avisos rápido",
+        "conferir cada aviso"
+       ],
+       "t": 0,
+       "cores": [
+        "verde",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "testa o que é comum a todo site",
+        "entender a regra do desconto"
+       ],
+       "t": 1,
+       "cores": [
+        "verde",
+        "ambar"
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "O risco maior mora na regra do negócio.",
+     "t": 2,
+     "cor": "verm"
+    }
+   ]
+  },
+  {
+   "k": "s3",
+   "titulo": "Regra 1 do curso",
+   "falas": [
+    "Antes de seguir, a regra número um do curso.",
+    "Testar o sistema de outra pessoa, sem permissão por escrito, é crime.",
+    "A Vitrine deu essa permissão. Aqui, você testa só nela."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "cadeado",
+       "leg": "outros sites",
+       "cor": "verm",
+       "t": 1,
+       "tam": 150
+      },
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "Vitrine: permissão por escrito",
+       "cor": "verde",
+       "t": 2,
+       "tam": 150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "s4",
+   "titulo": "O que levar",
+   "falas": [
+    "O guia se adapta ao risco. Ele não é uma lista para seguir na ordem.",
+    "A ferramenta acelera o teste, mas não garante segurança.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O guia se adapta ao risco do negócio.",
+      "A ferramenta acelera, mas não garante segurança.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -15,6 +15,8 @@ namespace Focadu.Application.Seed;
 /// 2. compara o hash do arquivo com <c>DailyTemplate.ContentHash</c>: sem mudanca, pula;
 /// 3. dia novo e criado (e levado as matriculas); dia mudado e substituido por completo (texto, atividades, opcoes);
 /// 4. se o dia mudado ja tem respostas de alunos, para e pede <c>--confirmar</c> (ver <see cref="ImportPlanner"/>);
+/// 4b. com <c>--manter-respostas</c> (Fase 127), o dia mudado e trocado e as respostas passam para as atividades novas, se as
+///    perguntas sao as mesmas (ver <see cref="AnswerKeeper"/>); se nao sao, o dia e recusado;
 /// 5. <c>--dry-run</c> mostra o que mudaria e nao grava nada.
 /// Corrigir um dia e editar o JSON e importar de novo, nunca escrever SQL a mao.
 ///
@@ -65,15 +67,16 @@ public class ImportCuratedDaysUseCase
         // Fase 119: perfil do tutor do curso.json, reaplicado a cada importacao (nao mexe em dia nem em resposta de aluno).
         var tutorChanged = !courseCreated && !options.DryRun && CuratedCourseImporter.ApplyTutor(course, manifest);
 
-        var responsesByTemplate = courseCreated
-            ? new Dictionary<Guid, int>()
-            : await CountResponsesByTemplateAsync(course.Id, cancellationToken);
+        var (responsesByTemplate, reinforcementContentIds) = courseCreated
+            ? (new Dictionary<Guid, int>(), new HashSet<Guid>())
+            : await ReadStudentUseAsync(course.Id, cancellationToken);
 
         var outcomes = new List<DayOutcome>();
         var created = new List<CreatedDay>();
         var unchanged = new List<CreatedDay>();
         var titleChanged = false;
         var replaced = new List<(WeeklyTemplate Week, DailyTemplate Day)>();
+        var newIdByOldId = new Dictionary<Guid, Guid>();
 
         foreach (var module in manifest.Modules.OrderBy(m => m.Number))
         {
@@ -165,7 +168,20 @@ public class ImportCuratedDaysUseCase
                     var newHash = CuratedDayImporter.ComputeHash(json);
                     var template = weeklyTemplate?.DailyTemplates.FirstOrDefault(d => d.DayNumber == dayNumber && d.Language is null);
                     var responses = template is not null && responsesByTemplate.TryGetValue(template.Id, out var n) ? n : 0;
-                    var decision = ImportPlanner.Decide(template?.ContentHash, newHash, template is not null, responses, options.Confirm);
+                    var decision = ImportPlanner.Decide(template?.ContentHash, newHash, template is not null, responses, options.Confirm || options.KeepAnswers);
+
+                    AnswerKeeperPlan? keep = null;
+                    if (options.KeepAnswers && decision == ImportDecision.Replace && responses > 0)
+                    {
+                        keep = AnswerKeeper.Plan(
+                            template!.Activities.OrderBy(a => a.OrderIndex).Select(a => (a.Type, a.Prompt)).ToList(),
+                            CuratedDayImporter.PeekActivities(json));
+                        if (keep.Refusal is not null)
+                        {
+                            outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Rejected, $"--manter-respostas: {keep.Refusal}"));
+                            continue;
+                        }
+                    }
 
                     switch (decision)
                     {
@@ -198,14 +214,21 @@ public class ImportCuratedDaysUseCase
                             }
                             break;
                         case ImportDecision.Replace:
-                            outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Updated, responses > 0 ? $"atualizado por completo ({responses} resposta(s) de alunos)" : "atualizado por completo"));
+                            outcomes.Add(new DayOutcome(dayNumber, ImportStatus.Updated, keep is not null ? $"atualizado, {responses} resposta(s) mantida(s), {keep.ChangedPrompts} pergunta(s) com enunciado novo" : responses > 0 ? $"atualizado por completo ({responses} resposta(s) de alunos)" : "atualizado por completo"));
                             if (!options.DryRun)
                             {
+                                var oldIds = template!.Activities.OrderBy(a => a.OrderIndex).Select(a => a.Id).ToList();
                                 var previous = CuratedDayImporter.ReplaceDay(weeklyTemplate!, template!, json);
                                 var stillUsed = weeklyTemplate!.DailyTemplates.SelectMany(d => d.Activities)
                                     .Where(a => a.ContentId is not null).Select(a => a.ContentId!.Value).ToHashSet();
-                                foreach (var contentId in previous.Where(id => !stillUsed.Contains(id)))
+                                // O reforco de um aluno mostra o texto do dia de origem: esse conteudo fica.
+                                foreach (var contentId in previous.Where(id => !stillUsed.Contains(id) && !reinforcementContentIds.Contains(id)))
                                     weeklyTemplate.RemoveCuratedContent(contentId);
+                                if (keep is not null)
+                                {
+                                    var newIds = template!.Activities.OrderBy(a => a.OrderIndex).Select(a => a.Id).ToList();
+                                    foreach (var (from, to) in keep.Pairs) newIdByOldId[oldIds[from]] = newIds[to];
+                                }
                                 replaced.Add((weeklyTemplate, template!));
                             }
                             break;
@@ -232,6 +255,7 @@ public class ImportCuratedDaysUseCase
 
         var dailiesAdded = 0;
         var dailiesReset = 0;
+        var answersKept = 0;
         var skipped = new List<string>();
         if (!options.DryRun && (created.Count > 0 || replaced.Count > 0 || courseCreated || projectChanged || studyFormatChanged || tutorChanged || titleChanged))
         {
@@ -241,7 +265,8 @@ public class ImportCuratedDaysUseCase
                 await _courseRepository.AddAsync(course, cancellationToken);
 
             if (replaced.Count > 0)
-                dailiesReset = await ResetUnfinishedDailiesAsync(course.Id, replaced.Select(r => r.Day.Id).ToHashSet(), cancellationToken);
+                (dailiesReset, answersKept) = await RefreshDailiesAsync(
+                    course.Id, replaced.Select(r => r.Day.Id).ToHashSet(), options.KeepAnswers ? newIdByOldId : null, cancellationToken);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             if (created.Count > 0 && !courseCreated)
@@ -265,7 +290,7 @@ public class ImportCuratedDaysUseCase
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new ImportReport(manifest.Name, courseCreated, options.DryRun, outcomes, dailiesAdded, dailiesReset, skipped, projectOutcomes,
-            studyFormatChanged ? $"formato de estudo: {CuratedCourseImporter.ParseStudyFormat(manifest.Formato)}{(manifest.SessoesPorDia is { } perDay ? $", {perDay} sessoes por dia" : "")}" : null);
+            studyFormatChanged ? $"formato de estudo: {CuratedCourseImporter.ParseStudyFormat(manifest.Formato)}{(manifest.SessoesPorDia is { } perDay ? $", {perDay} sessoes por dia" : "")}" : null, answersKept);
     }
 
     private async Task<(ProjectOutcome Outcome, bool Changed)> ImportProjectAsync(
@@ -316,29 +341,46 @@ public class ImportCuratedDaysUseCase
         return started;
     }
 
-    /// <summary>Respostas de alunos por DailyTemplate do curso (todas as matriculas).</summary>
-    private async Task<Dictionary<Guid, int>> CountResponsesByTemplateAsync(Guid courseId, CancellationToken cancellationToken)
+    /// <summary>Respostas de alunos por DailyTemplate do curso (todas as matriculas) e os conteudos que os reforcos deles usam.</summary>
+    private async Task<(Dictionary<Guid, int> Responses, HashSet<Guid> ReinforcementContentIds)> ReadStudentUseAsync(Guid courseId, CancellationToken cancellationToken)
     {
         var counts = new Dictionary<Guid, int>();
+        var contentIds = new HashSet<Guid>();
         foreach (var enrollment in await _enrollmentRepository.GetByCourseIdAsync(courseId, cancellationToken))
             foreach (var weekly in await _weeklyRepository.GetByEnrollmentIdAsync(enrollment.Id, cancellationToken))
-                foreach (var daily in weekly.Dailies.Where(d => d.Responses.Count > 0))
-                    counts[daily.DailyTemplateId] = counts.GetValueOrDefault(daily.DailyTemplateId) + daily.Responses.Count;
-        return counts;
+                foreach (var daily in weekly.Dailies)
+                {
+                    if (daily.Responses.Count > 0)
+                        counts[daily.DailyTemplateId] = counts.GetValueOrDefault(daily.DailyTemplateId) + daily.Responses.Count;
+                    if (daily.IsReinforcement)
+                        contentIds.UnionWith(daily.Activities.Where(a => a.ContentId is not null).Select(a => a.ContentId!.Value));
+                }
+        return (counts, contentIds);
     }
 
-    /// <summary>Dailies nao concluidas dos dias trocados recomecam; as concluidas mantem o historico (mesma regra da Fase 79).</summary>
-    private async Task<int> ResetUnfinishedDailiesAsync(Guid courseId, HashSet<Guid> templateIds, CancellationToken cancellationToken)
+    /// <summary>
+    /// Dailies nao concluidas dos dias trocados recomecam; as concluidas mantem o historico (mesma regra da Fase 79). Com
+    /// <paramref name="newIdByOldId"/> (Fase 127, --manter-respostas) nenhuma recomeca: as respostas passam para as atividades novas.
+    /// </summary>
+    private async Task<(int Reset, int Kept)> RefreshDailiesAsync(
+        Guid courseId, HashSet<Guid> templateIds, IReadOnlyDictionary<Guid, Guid>? newIdByOldId, CancellationToken cancellationToken)
     {
         var reset = 0;
+        var kept = 0;
         foreach (var enrollment in await _enrollmentRepository.GetByCourseIdAsync(courseId, cancellationToken))
             foreach (var weekly in await _weeklyRepository.GetByEnrollmentIdAsync(enrollment.Id, cancellationToken))
-                foreach (var daily in weekly.Dailies.Where(d => templateIds.Contains(d.DailyTemplateId) && !d.HasEverCompleted))
+                foreach (var daily in weekly.Dailies.Where(d => templateIds.Contains(d.DailyTemplateId)))
                 {
+                    if (newIdByOldId is not null)
+                    {
+                        kept += daily.KeepAnswersAfterTemplateRefresh(newIdByOldId);
+                        continue;
+                    }
+                    if (daily.HasEverCompleted) continue;
                     daily.ResetAfterTemplateRefresh();
                     reset++;
                 }
-        return reset;
+        return (reset, kept);
     }
 }
 
@@ -360,8 +402,9 @@ public enum ImportStatus { Created, Updated, Unchanged, NeedsConfirmation, Rejec
 
 /// <param name="AllowLegacy">Importa tambem dia fora do molde v1 (so para a transicao).</param>
 /// <param name="OnlyProject">Importa so o projeto.json das semanas, sem tocar nos dias (<c>--projeto</c>).</param>
+/// <param name="KeepAnswers">Fase 127: troca o dia e passa as respostas dos alunos para as atividades novas (<c>--manter-respostas</c>).</param>
 /// <param name="SkipLinter">Dispensa o linter de forma explicita (ex.: container sem Node).</param>
-public record ImportOptions(int? Day = null, bool DryRun = false, bool Confirm = false, bool SkipLinter = false, bool AllowLegacy = false, bool OnlyProject = false);
+public record ImportOptions(int? Day = null, bool DryRun = false, bool Confirm = false, bool SkipLinter = false, bool AllowLegacy = false, bool OnlyProject = false, bool KeepAnswers = false);
 
 public record DayOutcome(int DayNumber, ImportStatus Status, string Detail, IReadOnlyList<string>? Errors = null);
 
@@ -369,4 +412,4 @@ public record ProjectOutcome(int WeekNumber, ImportStatus Status, string Detail,
 
 public record ImportReport(
     string CourseName, bool CourseCreated, bool DryRun, IReadOnlyList<DayOutcome> Days, int DailiesAdded, int DailiesReset,
-    IReadOnlyList<string> Skipped, IReadOnlyList<ProjectOutcome>? Projects = null, string? StudyFormatChange = null);
+    IReadOnlyList<string> Skipped, IReadOnlyList<ProjectOutcome>? Projects = null, string? StudyFormatChange = null, int AnswersKept = 0);

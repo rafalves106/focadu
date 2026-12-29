@@ -98,6 +98,10 @@ public static class CuratedDayImporter
         return (day.SalaEtapa.Sala.Trim().ToLowerInvariant(), day.SalaEtapa.Etapa);
     }
 
+    /// <summary>Fase 127: tipo e enunciado de cada atividade do arquivo, na ordem (para o <see cref="AnswerKeeper"/>).</summary>
+    public static IReadOnlyList<(ActivityType Type, string? Prompt)> PeekActivities(string json) =>
+        Parse(json).Activities.Select(a => (a.Type, a.Prompt)).ToList();
+
     public static (int DayNumber, string? MoldeVersion) Peek(string json)
     {
         var day = Parse(json);

@@ -1,0 +1,243 @@
+{
+ "rotulo": "Pensar como quem quer quebrar",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Tudo funcionou",
+   "falas": [
+    "O Bruno abriu a Vitrine, a loja do curso, para testar a segurança.",
+    "Ele escolheu um produto, pagou, e viu o pedido.",
+    "Tudo funcionou. Então, ele escreveu: testado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 20,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "escolher",
+       "t": 1,
+       "icone": "lupa"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.3
+      },
+      {
+       "tipo": "caixa",
+       "txt": "pagar",
+       "t": 1.3,
+       "icone": "moeda"
+      },
+      {
+       "tipo": "seta",
+       "t": 1.7
+      },
+      {
+       "tipo": "caixa",
+       "txt": "ver o pedido",
+       "t": 1.7,
+       "icone": "documento"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "✓ testado",
+     "t": 2.4,
+     "cor": "verde",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "A pergunta da Carla",
+   "falas": [
+    "Aí, a Carla fez uma pergunta.",
+    "E se alguém usar o site de um jeito que a gente não pensou?",
+    "O uso normal só mostra o que acontece quando a pessoa se comporta como o esperado."
+   ],
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "E se alguém usar de um jeito que a gente não pensou?",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Olhe este campo do carrinho. Ele espera um número, como dois.",
+    "Pare e pense: o que você digitaria, para tentar quebrar a loja?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/carrinho",
+     "linhas": [
+      {
+       "txt": "Camiseta"
+      },
+      {
+       "txt": "Quantidade: 2",
+       "botao": true
+      }
+     ],
+     "larg": 560
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que você digitaria aqui para tentar quebrar a loja?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Dados inesperados",
+   "falas": [
+    "Uma quantidade negativa. Ou um texto, no lugar do número.",
+    "A equipe supôs que ninguém faria isso.",
+    "E uma suposição errada pode ser virada contra a loja."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "Quantidade: -3",
+       "t": 0,
+       "marca": "?"
+      },
+      {
+       "txt": "Quantidade: muitas",
+       "t": 0.5,
+       "marca": "?"
+      }
+     ],
+     "larg": 560,
+     "tam": 50
+    },
+    {
+     "tipo": "caixa",
+     "txt": "“ninguém vai digitar isso”",
+     "t": 1,
+     "sub": "suposição da equipe",
+     "cor": "verm",
+     "icone": "alerta"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Por onde se entra",
+   "falas": [
+    "Agora, o Bruno muda o jeito de olhar.",
+    "Antes de testar, ele estuda a loja. Isso é o reconhecimento.",
+    "Depois, lista cada ponto de entrada: os lugares onde chegam dados de fora."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "reconhecimento: olhar antes de testar",
+     "t": 1,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "linha",
+     "gap": 24,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "busca",
+       "t": 2,
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "cadastro",
+       "t": 2.2,
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "desconto",
+       "t": 2.4,
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "carrinho",
+       "t": 2.6,
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "ponto de entrada: onde chegam dados de fora",
+     "t": 2.7,
+     "cor": "sec"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "A superfície de ataque",
+   "falas": [
+    "Todos esses pontos juntos formam a superfície de ataque.",
+    "Em cada um, ele faz duas perguntas.",
+    "Que dado inesperado cabe aqui? E o que a equipe supôs?"
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "superfície de ataque",
+     "def": "todos os pontos por onde dá para interagir com o alvo",
+     "t": 0,
+     "cor": "verm"
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "Que dado inesperado cabe aqui?",
+       "t": 2,
+       "marca": "?"
+      },
+      {
+       "txt": "O que a equipe supôs?",
+       "t": 2.5,
+       "marca": "?"
+      }
+     ],
+     "larg": 700
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Testar só o uso normal não basta.",
+    "Liste os pontos de entrada, e pense em como quebrar cada um.",
+    "Na leitura, você vê por que a ferramenta automática não faz isso por você."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Testar só o uso normal não basta.",
+      "Liste os pontos de entrada e pense em como quebrar cada um.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

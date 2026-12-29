@@ -1,0 +1,287 @@
+{
+ "rotulo": "O relatório fecha o teste",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "As anotações do Bruno",
+   "falas": [
+    "A equipe terminou os testes da Vitrine, a loja do curso.",
+    "O Bruno entregou à Carla as anotações dele.",
+    "Para ele, está tudo ali."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "anotações",
+     "linhas": [
+      {
+       "txt": "desconto com problema",
+       "t": 1,
+       "cor": "txt"
+      },
+      {
+       "txt": "ver a área interna",
+       "t": 1.4,
+       "cor": "txt"
+      },
+      {
+       "txt": "busca ok??",
+       "t": 1.7,
+       "cor": "txt"
+      }
+     ],
+     "larg": 640,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Três pessoas vão ler isso: o dono, quem desenvolve, e outro testador.",
+    "Pare e pense: o que falta para cada uma delas?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 70,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "moeda",
+       "leg": "o dono",
+       "t": 0.3,
+       "cor": "ambar",
+       "tam": 110
+      },
+      {
+       "tipo": "icone",
+       "nome": "codigo",
+       "leg": "quem desenvolve",
+       "t": 0.6,
+       "cor": "verde",
+       "tam": 110
+      },
+      {
+       "tipo": "icone",
+       "nome": "lupa",
+       "leg": "outro testador",
+       "t": 0.8,
+       "cor": "txt",
+       "tam": 110
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que está faltando nessas anotações?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Cada um precisa de algo",
+   "falas": [
+    "O dono quer saber se o risco é sério.",
+    "Quem desenvolve quer saber qual função corrigir, e como.",
+    "O outro testador quer conseguir repetir o teste. E nada disso está escrito."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "quem lê",
+      "o que procura"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "dono",
+        "o risco é sério?"
+       ],
+       "t": 0,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "quem desenvolve",
+        "o que corrigir, e como?"
+       ],
+       "t": 1,
+       "cores": [
+        "verde",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "outro testador",
+        "como repetir?"
+       ],
+       "t": 2,
+       "cores": [
+        "txt",
+        "txt"
+       ]
+      }
+     ],
+     "larg": [
+      420,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O relatório",
+   "falas": [
+    "Por isso, o teste só termina com um relatório.",
+    "Ele diz o que foi feito, por quem, quando, e o que se confirmou.",
+    "Cada falha confirmada, com prova, é um achado."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "relatório",
+     "def": "o que foi testado, o que se confirmou e como corrigir",
+     "t": 0
+    },
+    {
+     "tipo": "texto",
+     "txt": "achado: falha confirmada, com prova",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Um achado completo",
+   "falas": [
+    "Veja o mesmo problema do desconto, agora como um achado.",
+    "A severidade diz ao dono o quanto é grave. A correção fala com quem desenvolve.",
+    "E a evidência é a prova, que permite repetir o teste."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "achado",
+      "desconto maior que o pedido"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "severidade",
+        "alta"
+       ],
+       "t": 1,
+       "cores": [
+        "sec",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "correção",
+        "recusar desconto acima do valor"
+       ],
+       "t": 1.5,
+       "cores": [
+        "sec",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "evidência",
+        "o pedido enviado e a resposta"
+       ],
+       "t": 2,
+       "cores": [
+        "sec",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      300,
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Sem pesar",
+   "falas": [
+    "Isso não precisa virar um texto enorme.",
+    "Um modelo pronto poupa tempo, e deixa todos os relatórios no mesmo formato."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "relatório 1",
+       "t": 1,
+       "cor": "verde",
+       "tam": 130
+      },
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "relatório 2",
+       "t": 1.3,
+       "cor": "verde",
+       "tam": 130
+      },
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "relatório 3",
+       "t": 1.6,
+       "cor": "verde",
+       "tam": 130
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "o mesmo modelo para todos",
+     "t": 1.6,
+     "cor": "sec"
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Sem relatório, o teste não terminou.",
+    "Escreva para quem vai ler, e leve a prova de cada achado.",
+    "Na leitura, você vê o que o guia pede para cada leitor."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Sem relatório, o teste não terminou.",
+      "Escreva para quem vai ler, com a prova de cada achado.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

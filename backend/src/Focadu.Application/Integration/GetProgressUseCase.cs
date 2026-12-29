@@ -91,7 +91,7 @@ public class GetProgressUseCase
         return new ProgressDailyDto(
             daily.Id, daily.DayNumber, title, daily.IsReinforcement, daily.Status, daily.Date,
             completed ? daily.CompletedAt : null, completed ? daily.CalculateScore() : null, daily.PenaltyPoints,
-            daily.Activities.Count, daily.Activities.Count(a => daily.Responses.Any(r => r.ActivityId == a.Id)),
+            daily.ProgressActivities.Count, daily.Activities.Count(a => daily.Responses.Any(r => r.ActivityId == a.Id)),
             showTargets ? targets : []);
     }
 

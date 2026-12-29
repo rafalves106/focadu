@@ -1,0 +1,298 @@
+{
+ "rotulo": "Antes de testar",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um pedido com pressa",
+   "falas": [
+    "A Carla cuida da Vitrine, a loja do curso. E ela fez um pedido ao Bruno.",
+    "Teste a loja inteira, amanhã.",
+    "O Bruno já ia abrir o site. Mas parou."
+   ],
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Teste a loja inteira, amanhã.",
+     "t": 1
+    },
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "Bruno",
+       "t": 1.8,
+       "cor": "verde",
+       "tam": 130
+      },
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo",
+       "linhas": [
+        {
+         "txt": "...",
+         "t": 2,
+         "cor": "sec"
+        }
+       ],
+       "larg": 360,
+       "t": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Ele ainda não abriu nenhuma página.",
+    "Pare e pense: o que ele precisa saber, antes de começar?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "antes do primeiro teste",
+     "t": 0,
+     "cor": "sec"
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que ele precisa saber antes de começar?"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "O que proteger",
+   "falas": [
+    "Primeiro: o que precisa de mais cuidado?",
+    "O e-mail e o endereço do cliente são confidenciais. A lista de produtos é pública.",
+    "Dar esse rótulo é fazer a classificação do dado."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "dado da loja",
+      "rótulo"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "e-mail do cliente",
+        "confidencial"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "endereço do cliente",
+        "confidencial"
+       ],
+       "t": 1.3,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "lista de produtos",
+        "público"
+       ],
+       "t": 1.7,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      }
+     ],
+     "larg": [
+      560,
+      420
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "classificação do dado",
+     "t": 2,
+     "cor": "verde",
+     "tam": 52
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O que a lei pede",
+   "falas": [
+    "Segundo: há leis sobre dados pessoais, e elas valem para a loja.",
+    "Por isso, o Bruno conversa com a área jurídica.",
+    "Com isso, ele fecha o escopo: a lista do que pode, e do que não pode ser testado."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "leis",
+       "t": 0,
+       "cor": "ambar",
+       "tam": 140
+      },
+      {
+       "tipo": "icone",
+       "nome": "equipe",
+       "leg": "área jurídica",
+       "t": 1,
+       "tam": 140
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "escopo",
+     "def": "o que pode e o que não pode ser testado",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Conhecer o alvo",
+   "falas": [
+    "Terceiro: conhecer o alvo, que é o sistema testado.",
+    "O Bruno pede a documentação. Nela estão os casos de uso.",
+    "Um caso de uso é um jeito previsto de usar o sistema. Há os desejados, e os proibidos."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "alvo: o sistema testado",
+     "t": 0,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "caso de uso",
+      ""
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "cliente compra com desconto",
+        "desejado"
+       ],
+       "t": 2.3,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "cliente vê o pedido de outro",
+        "proibido"
+       ],
+       "t": 2.7,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      680,
+      300
+     ],
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Agora, sim",
+   "falas": [
+    "Agora ele sabe o que proteger, o que a lei exige, e o que o sistema não deve permitir.",
+    "Cada caso proibido já é uma ideia de teste.",
+    "Só então o Bruno abre a loja."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 20,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "dados",
+       "t": 0,
+       "cor": "verde"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.3
+      },
+      {
+       "tipo": "caixa",
+       "txt": "leis",
+       "t": 0.3,
+       "cor": "verde"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.6
+      },
+      {
+       "tipo": "caixa",
+       "txt": "documentação",
+       "t": 0.6,
+       "cor": "verde"
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "testar",
+       "t": 2,
+       "icone": "lupa",
+       "cor": "ambar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Sair testando sem isso é testar às cegas.",
+    "Antes: classifique os dados, confira as leis, e peça a documentação do alvo.",
+    "Na leitura, você vê o que o guia manda pedir."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Sem preparo, o teste é às cegas.",
+      "Dados, leis e documentação do alvo, antes de testar.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

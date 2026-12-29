@@ -36,6 +36,8 @@ o dono pedir, simule antes de `--apply` e nunca imprima o `FORGEJO_ADMIN_TOKEN` 
    ```
    gh workflow run publicar-conteudo.yml -f curso=<slug> -f dias=<N,N> -f projeto=<...> -f aplicar=true -f confirmar=<false|true>
    ```
+   Dia no ar que mudou sem trocar as perguntas (vídeo novo, texto corrigido): use `-f manter_respostas=true` no dry-run e no aplicar;
+   as respostas passam para as atividades novas e nenhuma Daily recomeça (Fase 127).
    `confirmar=true` apaga respostas das atividades trocadas e recomeça Dailies não concluídas: só com autorização explícita.
 5. **Conferir**: o workflow já repete o dry-run e falha se algo não ficou igual ao arquivo. Atualize o `estado.md` do curso se for a etapa D8/P6 (`no ar`; `pronto` só quando o dono aprovar no app). Não há banco nem app local: a produção é o único ambiente de teste do dono.
 

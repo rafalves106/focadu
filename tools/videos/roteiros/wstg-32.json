@@ -1,0 +1,294 @@
+{
+ "rotulo": "A senha que veio no manual",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um painel novo",
+   "falas": [
+    "A Vitrine, a loja do curso, instalou um painel para cuidar do banco de dados.",
+    "O Bruno abre o painel, e ele pede usuário e senha.",
+    "O Davi diz que ninguém vai achar um painel tão escondido."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "painel do banco de dados",
+     "linhas": [
+      {
+       "txt": "Usuário",
+       "t": 1
+      },
+      {
+       "txt": "Senha",
+       "t": 1
+      },
+      {
+       "txt": "Entrar",
+       "botao": true,
+       "t": 1
+      }
+     ],
+     "larg": 500
+    },
+    {
+     "tipo": "fala",
+     "quem": "Davi",
+     "txt": "Ninguém vai achar.",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Está no manual",
+   "falas": [
+    "O Bruno abre o manual do produto.",
+    "Lá está escrito: usuário admin, senha admin.",
+    "Ele tenta. E entra."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "manual do produto",
+       "t": 0,
+       "icone": "documento",
+       "sub": "admin / admin"
+      },
+      {
+       "tipo": "janela",
+       "url": "painel",
+       "linhas": [
+        {
+         "txt": "Usuário: admin",
+         "t": 1.4
+        },
+        {
+         "txt": "Senha: admin",
+         "t": 1.4
+        },
+        {
+         "txt": "✓ entrou",
+         "t": 2,
+         "cor": "verm"
+        }
+       ],
+       "larg": 420
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Senha de fábrica",
+   "falas": [
+    "Essa é a senha de fábrica: ela vem com o produto, e o dono devia ter trocado.",
+    "Todo mundo que tem o manual conhece essa senha.",
+    "E se não houver manual? O testador tenta as mais comuns, com um dicionário de senhas."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "senha de fábrica",
+     "def": "vem com o produto, e devia ter sido trocada",
+     "t": 0,
+     "cor": "verm"
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "usuários comuns",
+      "senhas comuns"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "admin",
+        "password"
+       ],
+       "t": 2,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "root",
+        "pass123"
+       ],
+       "t": 2.2,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      },
+      {
+       "cel": [
+        "test",
+        "(vazia)"
+       ],
+       "t": 2.4,
+       "cores": [
+        "txt",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      380,
+      380
+     ],
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora, outro caso. A Vitrine cria a senha das contas novas sozinha. O Bruno criou três seguidas.",
+    "Pare e pense: qual será a senha da próxima?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "conta",
+      "senha gerada"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "1ª",
+        "loja-101"
+       ],
+       "t": 0.4,
+       "cores": [
+        "txt",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "2ª",
+        "loja-102"
+       ],
+       "t": 0.6,
+       "cores": [
+        "txt",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "3ª",
+        "loja-103"
+       ],
+       "t": 0.8,
+       "cores": [
+        "txt",
+        "txt"
+       ]
+      }
+     ],
+     "larg": [
+      260,
+      420
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Qual será a senha da próxima conta?"
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Previsível",
+   "falas": [
+    "Loja, cento e quatro. Você acertou sem ver.",
+    "Um atacante faz a mesma conta. E entra antes de o funcionário trocar a senha.",
+    "Para testar, crie contas seguidas, e compare as senhas."
+   ],
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "loja-104",
+     "t": 0,
+     "cor": "verm",
+     "icone": "chave",
+     "sub": "exemplo do curso"
+    },
+    {
+     "tipo": "texto",
+     "txt": "senha previsível",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "criar contas seguidas e comparar",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "O conserto",
+   "falas": [
+    "Troque a senha de fábrica já na instalação.",
+    "Nas contas novas, gere senhas sem padrão, e obrigue a troca no primeiro acesso."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "trocar a senha de fábrica na instalação",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "senhas novas sem padrão",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "troca obrigatória no primeiro acesso",
+       "t": 1.5,
+       "marca": "ok"
+      }
+     ],
+     "larg": 900,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Uma senha que está no manual, ou que segue um padrão, não protege.",
+    "Teste a senha de fábrica, e compare as senhas das contas novas.",
+    "Na leitura, você vê por que tentar senhas demais pode travar uma conta."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Senha do manual, ou com padrão, não protege.",
+      "Teste a de fábrica e compare as das contas novas.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

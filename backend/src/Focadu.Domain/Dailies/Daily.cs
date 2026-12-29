@@ -344,6 +344,34 @@ public class Daily : Entity
     }
 
     /// <summary>
+    /// Fase 127: o template desta Daily foi reimportado sem mudar as perguntas (entrou um video, um texto foi corrigido).
+    /// Cada tentativa e dica passa para a atividade nova que ocupa o lugar da antiga: nota, historico, penalidade e conclusao
+    /// ficam como estavam. Devolve quantas respostas mudaram de atividade.
+    /// </summary>
+    public int KeepAnswersAfterTemplateRefresh(IReadOnlyDictionary<Guid, Guid> newIdByOldId)
+    {
+        foreach (var hint in _hints)
+            if (newIdByOldId.TryGetValue(hint.ActivityId, out var hintTarget)) hint.MoveTo(hintTarget);
+
+        var moved = 0;
+        foreach (var response in _responses)
+        {
+            if (!newIdByOldId.TryGetValue(response.ActivityId, out var target)) continue;
+            response.MoveTo(target);
+            moved++;
+        }
+        return moved;
+    }
+
+    /// <summary>
+    /// Fase 127: as atividades que contam em "X de Y etapas". Um video que entrou depois de o dia ser concluido (e que o
+    /// aluno nao viu) nao faz o dia pronto parecer incompleto.
+    /// </summary>
+    public IReadOnlyCollection<DailyActivity> ProgressActivities => HasEverCompleted
+        ? Activities.Where(a => a.Type != ActivityType.Video || _responses.Any(r => r.ActivityId == a.Id)).ToList()
+        : Activities;
+
+    /// <summary>
     /// Fase 79: liga (ou desliga, com nulo/vazio) o repositorio do script da ponte. So em Daily com
     /// passo de codigo e ja concluida; aceita qualquer endereco http(s) absoluto - o aluno pode usar o
     /// GitHub dele ou o Forgejo da Focadu.

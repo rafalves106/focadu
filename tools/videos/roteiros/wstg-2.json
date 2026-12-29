@@ -1,0 +1,297 @@
+{
+ "rotulo": "O que é testar, e quanto custa",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um teste na Vitrine",
+   "falas": [
+    "Uma pessoa da equipe olhou a Vitrine, a loja do nosso curso.",
+    "No fim, ela escreveu no documento: aprovado, parece seguro.",
+    "Parece um bom resultado. Mas o que ela testou, exatamente?"
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 60,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "cor": "ambar",
+       "tam": 150
+      },
+      {
+       "tipo": "icone",
+       "nome": "lupa",
+       "tam": 100
+      },
+      {
+       "tipo": "janela",
+       "url": "vitrine.exemplo",
+       "larg": 440,
+       "linhas": [
+        {
+         "txt": "Produtos"
+        },
+        {
+         "txt": "Carrinho"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "term",
+     "titulo": "relato do teste",
+     "t": 1,
+     "larg": 700,
+     "linhas": [
+      {
+       "txt": "aprovado, parece seguro",
+       "t": 1.4,
+       "digita": true,
+       "cor": "verde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O problema da frase",
+   "falas": [
+    "Essa frase não diz com o que ela comparou a loja.",
+    "Outra pessoa não consegue repetir o teste, nem conferir o que foi visto.",
+    "O critério ficou só na cabeça de quem olhou."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "“aprovado, parece seguro”",
+     "tam": 56
+    },
+    {
+     "tipo": "lista",
+     "larg": 820,
+     "itens": [
+      {
+       "txt": "comparou com o quê?",
+       "marca": "x",
+       "t": 0
+      },
+      {
+       "txt": "dá para repetir?",
+       "marca": "x",
+       "t": 1
+      },
+      {
+       "txt": "dá para conferir?",
+       "marca": "x",
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "O que é testar",
+   "falas": [
+    "Para o guia, testar é comparar o sistema com um conjunto de critérios.",
+    "E um teste de segurança checa, de propósito, se a aplicação resiste a ataques.",
+    "O critério precisa estar escrito, e bem definido."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "o sistema",
+       "icone": "navegador"
+      },
+      {
+       "tipo": "texto",
+       "txt": "comparado com",
+       "cor": "sec"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "os critérios",
+       "icone": "documento",
+       "acende": 2
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "teste de segurança",
+     "def": "checar, de propósito, se a aplicação resiste a ataques",
+     "t": 1
+    }
+   ]
+  },
+  {
+   "k": "s1",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Veja duas frases escritas de outro jeito.",
+    "O carrinho recusa desconto maior que o valor do pedido. A área interna não abre sem login.",
+    "Pare e pense: o que elas têm, que a primeira não tinha?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "lista",
+     "larg": 1080,
+     "tam": 40,
+     "itens": [
+      {
+       "txt": "O carrinho recusa desconto maior que o valor do pedido.",
+       "t": 1
+      },
+      {
+       "txt": "A área interna não abre sem login.",
+       "t": 1.6
+      }
+     ]
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que as duas frases têm que “parece seguro” não tem?"
+    }
+   ]
+  },
+  {
+   "k": "s2",
+   "titulo": "Cumpre ou não cumpre",
+   "falas": [
+    "Elas dizem o que deve acontecer. Qualquer pessoa pede a página, e compara.",
+    "Ou cumpre, ou não cumpre. Aqui, a área interna abriu sem login.",
+    "Isso é uma falha: um ponto que um atacante pode usar para causar dano."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "larg": [
+      820,
+      280
+     ],
+     "cab": [
+      "critério",
+      "resultado"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "desconto maior que o pedido é recusado",
+        "cumpre"
+       ],
+       "t": 0,
+       "cores": [
+        "txt",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "área interna não abre sem login",
+        "não cumpre"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "verm"
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "nome",
+     "txt": "falha",
+     "cor": "verm",
+     "def": "ponto que um atacante pode usar para causar dano",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "s3",
+   "titulo": "Da falha ao custo",
+   "falas": [
+    "Agora, o dono da loja recebe essa lista técnica. E não sabe quanto investir.",
+    "Ele só decide quando a falha vira custo.",
+    "Desconto indevido é dinheiro perdido. Página interna aberta pode ser cliente perdido."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 44,
+     "itens": [
+      {
+       "tipo": "icone",
+       "nome": "documento",
+       "leg": "lista técnica",
+       "cor": "sec",
+       "tam": 140
+      },
+      {
+       "tipo": "seta",
+       "t": 1
+      },
+      {
+       "tipo": "icone",
+       "nome": "moeda",
+       "leg": "custo em dinheiro",
+       "cor": "ambar",
+       "t": 1,
+       "tam": 140
+      },
+      {
+       "tipo": "seta",
+       "t": 1.6
+      },
+      {
+       "tipo": "icone",
+       "nome": "pessoa",
+       "leg": "o dono decide",
+       "t": 1.6,
+       "tam": 140
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "desconto indevido → dinheiro perdido",
+     "t": 2,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "página interna aberta → cliente perdido",
+     "t": 2.5,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "s4",
+   "titulo": "O que levar",
+   "falas": [
+    "Sem critério escrito, não há teste.",
+    "Sem custo em dinheiro, o dono não sabe quanto investir.",
+    "Na leitura, você vê de onde o guia tira essas duas ideias."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Sem critério escrito, não há teste.",
+      "Sem custo, o dono não sabe quanto investir.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

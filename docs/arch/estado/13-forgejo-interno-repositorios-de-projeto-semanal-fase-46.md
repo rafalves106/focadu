@@ -338,6 +338,7 @@ Refacao dos cursos (`secret/produto/PLANO-CURADORIA.md`, 02/10/2026). Detalhe do
 - **`importar <curso>`** (`ImportCuratedDaysUseCase`): linter (`NodeDayLinter`, precisa de Node; `--sem-linter` no
   container), recusa `moldeVersion` != `v1` (`--legado` aceita), `ContentHash` decide pular/criar/substituir o dia inteiro,
   dia com respostas pede `--confirmar` (respostas das atividades trocadas somem, Dailies nao concluidas recomecam),
+  ou `--manter-respostas` (Fase 127: mesmas perguntas na mesma ordem, video a mais ou a menos; as respostas seguem para as atividades novas),
   `--dry-run`. `CuratedEnrollmentSync` leva dias novos as matriculas (tambem usado pelo seed generico). O seed do deploy
   continua so criando/completando; corrigir dia e sempre `importar`, nunca SQL.
 - **`importar` e o Projeto Semanal (Fase 104):** sem `--dia`, tambem importa `semana-N/projeto.json` (linter `projeto-cli.js`,

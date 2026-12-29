@@ -1,0 +1,267 @@
+{
+ "rotulo": "O mapa antes do teste",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Direto ao login?",
+   "falas": [
+    "A Carla quer que o Bruno comece já, pelo login da Vitrine, a loja do curso.",
+    "A Marta segura: antes, ande pela loja, e anote tudo o que recebe dados.",
+    "Isso é o mapeamento."
+   ],
+   "pecas": [
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Comece já pelo login.",
+     "t": 0
+    },
+    {
+     "tipo": "fala",
+     "quem": "Marta",
+     "txt": "Antes, ande pela loja e anote.",
+     "t": 1,
+     "cor": "verde"
+    },
+    {
+     "tipo": "nome",
+     "txt": "mapeamento",
+     "def": "levantar páginas e entradas antes do teste",
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "O que o Bruno vê",
+   "falas": [
+    "Ele abre um produto, escolhe a quantidade, e põe no carrinho.",
+    "Na tela, há um campo só para preencher: a quantidade."
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/produto?id=3",
+     "linhas": [
+      {
+       "txt": "Camiseta"
+      },
+      {
+       "txt": "Quantidade: 1",
+       "t": 0.4
+      },
+      {
+       "txt": "Pôr no carrinho",
+       "botao": true,
+       "t": 0.7
+      }
+     ],
+     "larg": 660
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O Bruno preencheu um campo só.",
+    "Pare e pense: quantos dados a página manda para o servidor?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "caixa",
+     "txt": "Quantidade: 1",
+     "t": 0,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Quantos dados a página manda?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O campo escondido",
+   "falas": [
+    "Dois. Olhe o pedido que saiu do navegador.",
+    "A quantidade foi o Bruno que escreveu. O número do produto estava num campo escondido.",
+    "Quem fez a loja nunca pensou que alguém mudaria esse valor."
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "pedido enviado (exemplo do curso)",
+     "linhas": [
+      {
+       "txt": "POST /carrinho HTTP/1.1",
+       "t": 0
+      },
+      {
+       "txt": "Host: vitrine.exemplo",
+       "t": 0
+      },
+      {
+       "txt": "produto=3&qtd=1",
+       "t": 0.6,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 720,
+     "tam": 42
+    },
+    {
+     "tipo": "linha",
+     "gap": 40,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "qtd=1",
+       "t": 1,
+       "sub": "o Bruno escreveu",
+       "cor": "verde"
+      },
+      {
+       "tipo": "caixa",
+       "txt": "produto=3",
+       "t": 1.5,
+       "sub": "campo escondido",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Anotar tudo",
+   "falas": [
+    "Cada valor que vai no pedido é um parâmetro. O Bruno anota todos numa planilha.",
+    "Ele anota também os caminhos. Comprar com desconto é um, e sem desconto é outro.",
+    "Cada caminho desses é um fluxo de execução."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "página",
+      "parâmetros",
+      "testado?"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "/produto",
+        "id",
+        "não"
+       ],
+       "t": 0.4,
+       "cores": [
+        "txt",
+        "ambar",
+        "sec"
+       ]
+      },
+      {
+       "cel": [
+        "/carrinho",
+        "produto, qtd",
+        "não"
+       ],
+       "t": 0.7,
+       "cores": [
+        "txt",
+        "ambar",
+        "sec"
+       ]
+      }
+     ],
+     "larg": [
+      320,
+      420,
+      260
+     ],
+     "t": 0
+    },
+    {
+     "tipo": "texto",
+     "txt": "fluxo de execução: o caminho de um pedido",
+     "t": 2,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "As peças por trás",
+   "falas": [
+    "Falta o que está por trás. A equipe entregou um desenho, com a loja e o banco de dados.",
+    "O jeito como as peças se organizam é a arquitetura.",
+    "Mas uma página de erro diferente sugere uma peça no meio, que não está no desenho."
+   ],
+   "pecas": [
+    {
+     "tipo": "linha",
+     "gap": 16,
+     "itens": [
+      {
+       "tipo": "caixa",
+       "txt": "loja",
+       "t": 0,
+       "icone": "servidor"
+      },
+      {
+       "tipo": "seta",
+       "t": 2
+      },
+      {
+       "tipo": "caixa",
+       "txt": "?",
+       "t": 2,
+       "sub": "fora do desenho",
+       "cor": "verm"
+      },
+      {
+       "tipo": "seta",
+       "t": 0.5
+      },
+      {
+       "tipo": "caixa",
+       "txt": "banco de dados",
+       "t": 0.5,
+       "icone": "pasta"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "arquitetura: como as peças se organizam",
+     "t": 1,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "O que levar",
+   "falas": [
+    "Quem corre para a página importante esquece o campo que ninguém vê.",
+    "Ande pela loja, anote cada parâmetro, e complete o desenho das peças.",
+    "Na leitura, você vê o que anotar em cada pedido e em cada resposta."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O campo que ninguém vê também recebe dados.",
+      "Primeiro o mapa, depois o teste.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}
