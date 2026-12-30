@@ -1,0 +1,363 @@
+{
+ "rotulo": "Trocar o número",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O número no endereço",
+   "falas": [
+    "Na Vitrine, a loja do curso, a cliente abre a própria compra.",
+    "O endereço termina em pedido igual a dezessete.",
+    "A Carla quer saber: o que acontece se alguém escrever dezesseis no lugar?"
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo/compra?pedido=17",
+     "linhas": [
+      {
+       "txt": "Sua compra",
+       "t": 0.4
+      }
+     ],
+     "larg": 860
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "E se escreverem 16?",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Como funciona",
+   "falas": [
+    "Normalmente, a cliente clica na compra dela, e o navegador envia o número.",
+    "O servidor usa esse número para buscar o registro no banco.",
+    "Depois, devolve a compra na tela."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Cliente",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Banco",
+       "icone": "pasta",
+       "sub": "as compras"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "pedido=17"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1,
+       "txt": "busca a 17"
+      },
+      {
+       "de": 2,
+       "ate": 0,
+       "t": 2,
+       "txt": "compra 17",
+       "cor": "verde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Um valor que aponta",
+   "falas": [
+    "Esse número da requisição aponta para um dado.",
+    "Um valor assim se chama referência direta.",
+    "O dado apontado é o objeto. Pode ser um registro do banco, ou um arquivo."
+   ],
+   "pecas": [
+    {
+     "tipo": "partes",
+     "partes": [
+      {
+       "txt": "vitrine.exemplo/compra?"
+      },
+      {
+       "txt": "pedido=17",
+       "t": 0,
+       "leg": "referência direta: o valor que aponta",
+       "cor": "ambar"
+      }
+     ],
+     "t": 0
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "objeto: um registro do banco",
+       "t": 2,
+       "marca": "-"
+      },
+      {
+       "txt": "objeto: um arquivo",
+       "t": 2.6,
+       "marca": "-"
+      }
+     ],
+     "larg": 700,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "O que dá errado",
+   "falas": [
+    "O problema aparece quando o servidor busca o que o número diz, e não confere quem pede.",
+    "Aí, trocar um valor pode entregar o dado de outra pessoa."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Cliente",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor",
+       "sub": "não confere"
+      },
+      {
+       "txt": "Banco",
+       "icone": "pasta"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "pedido=16",
+       "cor": "verm"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 0.5,
+       "txt": "busca a 16"
+      },
+      {
+       "de": 2,
+       "ate": 0,
+       "t": 1,
+       "txt": "compra de outro",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "O nome",
+   "falas": [
+    "A falha se chama referência direta insegura a objeto.",
+    "Pela sigla em inglês, ái dór.",
+    "Ela acontece quando falta uma checagem de autorização suficiente."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "IDOR",
+     "def": "referência direta insegura a objeto",
+     "t": 0,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "falta checar: essa conta pode ver esse objeto?",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Duas contas de teste",
+   "falas": [
+    "O testador só age com autorização do dono, e dentro do escopo combinado.",
+    "Ele mapeia onde a entrada do usuário aponta para um objeto.",
+    "O melhor é ter duas contas de teste, cada uma com as suas compras."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "só com autorização e no escopo",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 46
+    },
+    {
+     "tipo": "texto",
+     "txt": "1º: mapear onde o valor aponta para um objeto",
+     "t": 1,
+     "cor": "txt",
+     "tam": 40
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "conta de teste",
+      "compra dela"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "conta A",
+        "pedido 17"
+       ],
+       "t": 2,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "conta B",
+        "pedido 16"
+       ],
+       "t": 2.5,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      }
+     ],
+     "larg": [
+      440,
+      440
+     ],
+     "t": 2
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Com a conta A, o testador troca dezessete por dezesseis, a compra da conta B.",
+    "Pare e pense: que resposta mostraria uma falha?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "conta A logada (ilustração)",
+     "linhas": [
+      {
+       "txt": "compra?pedido=16",
+       "t": 0,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 760,
+     "tam": 44
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que resposta mostraria uma falha?"
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "A resposta",
+   "falas": [
+    "Se o servidor negar, ele conferiu quem pediu.",
+    "Se abrir a compra da conta B, há achado: a conta A viu o que não devia.",
+    "A compra dezesseis só conta porque é de outra pessoa."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "o servidor responde",
+      "o que significa"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "403 · Acesso negado",
+        "conferiu"
+       ],
+       "t": 0,
+       "cores": [
+        "ambar",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "200 · compra da conta B",
+        "achado"
+       ],
+       "t": 1,
+       "cores": [
+        "ambar",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      620,
+      420
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "respostas de ilustração",
+     "t": 0,
+     "cor": "sec",
+     "tam": 30
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "O que levar",
+   "falas": [
+    "Um valor que aponta para um dado precisa ser testado.",
+    "Troque pelo de outra conta de teste, e veja se abre.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Um valor que aponta para um dado precisa ser testado.",
+      "Troque pelo de outra conta de teste e veja se abre.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

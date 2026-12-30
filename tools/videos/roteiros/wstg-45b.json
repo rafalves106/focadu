@@ -1,0 +1,378 @@
+{
+ "rotulo": "Não é só leitura",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Outro tipo de valor",
+   "falas": [
+    "Na sessão da compra, trocar um número mostrava o dado de outra conta.",
+    "Essa falha é o ái dór: o servidor não confere se a conta pode usar aquele objeto.",
+    "A Carla pergunta: isso só serve para ler?"
+   ],
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "a compra (ilustração)",
+     "linhas": [
+      {
+       "txt": "compra?pedido=16",
+       "t": 0,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 700,
+     "tam": 44
+    },
+    {
+     "tipo": "nome",
+     "txt": "IDOR",
+     "def": "usar o objeto de outro trocando um valor",
+     "t": 1,
+     "cor": "verm"
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "Só serve para ler?",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Uma troca de senha",
+   "falas": [
+    "No exemplo do guia, um pedido muda a senha, e um valor diz de quem é a senha.",
+    "Normalmente, a conta manda o próprio nome, e muda a própria senha."
+   ],
+   "pecas": [
+    {
+     "tipo": "partes",
+     "partes": [
+      {
+       "txt": "changepassword?"
+      },
+      {
+       "txt": "user=someuser",
+       "t": 0.5,
+       "leg": "de quem é a senha que muda",
+       "cor": "ambar"
+      }
+     ],
+     "t": 0
+    },
+    {
+     "tipo": "texto",
+     "txt": "normal: o seu nome, a sua senha",
+     "t": 1,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O testador tem uma segunda conta de teste, e autorização do dono.",
+    "Pare e pense: o que ele tentaria nesse valor?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "exemplo do guia",
+     "linhas": [
+      {
+       "txt": "changepassword?user=someuser",
+       "t": 0,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 900,
+     "tam": 42
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que o testador tentaria aqui?"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Mudar o que é de outro",
+   "falas": [
+    "Ele põe ali o nome da outra conta de teste.",
+    "Se a senha dela mudar, há achado. Aqui o valor não só lê: ele altera."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Conta A",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor",
+       "sub": "não confere"
+      },
+      {
+       "txt": "Conta B",
+       "icone": "cadeado"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "user=conta B",
+       "cor": "verm"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 1,
+       "txt": "muda a senha",
+       "cor": "verm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Baixar um arquivo",
+   "falas": [
+    "O valor também pode apontar para um arquivo, como o nome de uma imagem.",
+    "O testador pede outro nome, de um arquivo que não devia acessar.",
+    "Se o arquivo vier, há achado."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "partes",
+       "partes": [
+        {
+         "txt": "showImage?"
+        },
+        {
+         "txt": "img=img00011",
+         "t": 0,
+         "leg": "qual arquivo",
+         "cor": "ambar"
+        }
+       ],
+       "t": 0
+      },
+      {
+       "tipo": "partes",
+       "partes": [
+        {
+         "txt": "showImage?"
+        },
+        {
+         "txt": "img=outro-nome",
+         "t": 1,
+         "leg": "um arquivo que não é da conta",
+         "cor": "verm"
+        }
+       ],
+       "t": 1
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "o arquivo veio? achado",
+     "t": 2,
+     "cor": "verm",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Abrir uma função",
+   "falas": [
+    "E pode apontar para uma função. Aqui, um número escolhe o item do menu.",
+    "A conta só tem links para um, dois e três.",
+    "O testador tenta outros números, para ver se abre uma função proibida."
+   ],
+   "pecas": [
+    {
+     "tipo": "partes",
+     "partes": [
+      {
+       "txt": "accessPage?"
+      },
+      {
+       "txt": "menuitem=12",
+       "t": 0.5,
+       "leg": "qual item do menu",
+       "cor": "ambar"
+      }
+     ],
+     "t": 0
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "links na tela: 1, 2 e 3",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "outros valores: abre uma função proibida?",
+       "t": 2,
+       "marca": "?"
+      }
+     ],
+     "larg": 940,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Mais de um valor",
+   "falas": [
+    "Às vezes, a referência fica dividida em mais de um parâmetro.",
+    "Num endereço com turma e aluno, trocar só o aluno pode falhar.",
+    "Então o testador troca o conjunto, com os valores da outra conta de teste."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "term",
+       "titulo": "ligação do curso, não do guia",
+       "linhas": [
+        {
+         "txt": "turma=A & aluno=1",
+         "t": 0,
+         "cor": "txt"
+        }
+       ],
+       "larg": 800,
+       "tam": 44,
+       "t": 0
+      },
+      {
+       "tipo": "term",
+       "titulo": "ligação do curso, não do guia",
+       "linhas": [
+        {
+         "txt": "turma=A & aluno=2",
+         "t": 1,
+         "cor": "ambar"
+        }
+       ],
+       "larg": 800,
+       "tam": 44,
+       "t": 1
+      },
+      {
+       "tipo": "term",
+       "titulo": "ligação do curso, não do guia",
+       "linhas": [
+        {
+         "txt": "turma=B & aluno=2",
+         "t": 2,
+         "cor": "verm"
+        }
+       ],
+       "larg": 800,
+       "tam": 44,
+       "t": 2
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "só o aluno: pode falhar",
+       "t": 1,
+       "marca": "?"
+      },
+      {
+       "txt": "turma e aluno da outra conta",
+       "t": 2,
+       "marca": "ok"
+      }
+     ],
+     "larg": 800,
+     "tam": 44
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "Login não basta",
+   "falas": [
+    "A cliente só clica nos links das próprias compras. Então o login basta?",
+    "Não. O login diz quem ela é, mas não o que ela pode abrir.",
+    "Por isso, o servidor confere, em cada requisição, se quem pede pode usar aquele objeto."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "login: quem é você",
+       "t": 1,
+       "marca": "ok"
+      },
+      {
+       "txt": "autorização: pode usar este objeto?",
+       "t": 2,
+       "marca": "?"
+      }
+     ],
+     "larg": 860,
+     "tam": 46
+    },
+    {
+     "tipo": "texto",
+     "txt": "em cada requisição",
+     "t": 2,
+     "cor": "verde",
+     "tam": 50
+    },
+    {
+     "tipo": "texto",
+     "txt": "ligação do curso, não do guia",
+     "t": 1,
+     "cor": "sec",
+     "tam": 30
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "O que levar",
+   "falas": [
+    "Um valor que aponta pode ler, mudar, baixar ou abrir.",
+    "Teste com duas contas, e diga no relatório se uma leu ou mudou o que era da outra.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O valor pode ler, mudar, baixar ou abrir um objeto.",
+      "No relatório: uma conta leu ou mudou o objeto de outra?",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}
