@@ -10,7 +10,13 @@ Vídeo curto (1min30 a 2 min) que abre o assunto da sessão, antes da leitura. D
 3. Em `modelos/` (não versionado, ~350 MB), baixar `kokoro-v1.0.onnx` e `voices-v1.0.bin` de
    https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 
-## Fazer vídeos (em lote)
+## Sessão nova: pelo orquestrador
+
+`bash secret/processo/scripts/curar.sh sessoes <curso> <N>` faz os passos abaixo depois da revisão do dia (lote próprio em
+`lotes/<curso>-<N>.mjs`), renderiza e para. Assista aos mp4 em `saida/` e rode de novo com `--videos-aprovados`: ele envia e publica.
+Para ajustar, edite o lote e rode sem a flag. Lotes, roteiros e demos novos são commitados à mão, neste repo.
+
+## Fazer vídeos à mão (em lote)
 
 1. `lotes/NN.mjs`: o roteiro de várias sessões, escrito com os atalhos de `lotes/_pecas.mjs` (cena -> frases + peças).
    `t` é a frase em que a peça entra. Peças prontas em `src/pecas.tsx`, ícones em `src/icones.tsx`. Só termos já ensinados ou

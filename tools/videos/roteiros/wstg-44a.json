@@ -1,0 +1,383 @@
+{
+ "rotulo": "Para cima e para o lado",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "O campo escondido",
+   "falas": [
+    "Na Vitrine, a loja do curso, a resposta do login traz um campo escondido.",
+    "Ele diz o perfil da conta, e não aparece na tela.",
+    "A Carla quer saber: um cliente vira administrador mudando esse valor?"
+   ],
+   "pecas": [
+    {
+     "tipo": "janela",
+     "url": "vitrine.exemplo  ·  depois do login",
+     "linhas": [
+      {
+       "txt": "Olá! Você entrou.",
+       "t": 0
+      },
+      {
+       "txt": "campo escondido: perfil = cliente",
+       "t": 0.6,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 860
+    },
+    {
+     "tipo": "fala",
+     "quem": "Carla",
+     "txt": "O cliente vira admin?",
+     "t": 2,
+     "cor": "verde"
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Cada conta, um poder",
+   "falas": [
+    "Numa loja, cada conta pode fazer certas coisas.",
+    "Esse poder que a conta tem no sistema se chama privilégio.",
+    "O cliente tem um, e a administradora tem um maior."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "privilégio",
+     "def": "o poder que uma conta tem no sistema",
+     "t": 1
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "cliente: vê os próprios pedidos",
+       "t": 2
+      },
+      {
+       "txt": "administradora: cuida da loja",
+       "t": 2.5
+      }
+     ],
+     "larg": 760,
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "Quando dá errado",
+   "falas": [
+    "Quando alguém consegue mais do que devia poder, há uma escalada.",
+    "Em geral, é por falha da aplicação."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "escalada",
+     "def": "ganhar mais poder do que a conta devia ter",
+     "t": 0,
+     "cor": "verm"
+    },
+    {
+     "tipo": "texto",
+     "txt": "em geral, por falha da aplicação",
+     "t": 1,
+     "cor": "sec"
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "Para cima ou para o lado",
+   "falas": [
+    "Há duas direções. Vertical é ganhar o poder de uma conta acima da sua.",
+    "Horizontal é acessar os dados de outra conta do mesmo nível.",
+    "Num banco, é ver os dados de outro cliente."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "vertical: poder de um nível acima (virar admin)",
+       "t": 0.4,
+       "marca": "-"
+      },
+      {
+       "txt": "horizontal: dados de outra conta do mesmo nível",
+       "t": 1,
+       "marca": "-"
+      }
+     ],
+     "larg": 1080,
+     "tam": 44
+    },
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Cliente A",
+       "icone": "pessoa"
+      },
+      {
+       "txt": "Banco",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Dados do cliente B",
+       "icone": "documento"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 2,
+       "txt": "pede os de B",
+       "cor": "verm"
+      },
+      {
+       "de": 1,
+       "ate": 2,
+       "t": 2.5,
+       "txt": "busca",
+       "cor": "verm"
+      }
+     ],
+     "t": 1.8
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Qual é o salto maior?",
+   "falas": [
+    "O tamanho da escalada depende do que a pessoa já podia, e do que passa a poder.",
+    "Virar administrador sem nem entrar na conta é um salto maior do que ganhar um pouco mais já logado."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "de onde partiu",
+      "onde chegou",
+      "salto"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "sem login",
+        "administrador",
+        "maior"
+       ],
+       "t": 1,
+       "cores": [
+        "txt",
+        "ambar",
+        "verm"
+       ]
+      },
+      {
+       "cel": [
+        "já logado",
+        "um pouco mais",
+        "menor"
+       ],
+       "t": 1.6,
+       "cores": [
+        "txt",
+        "ambar",
+        "ambar"
+       ]
+      }
+     ],
+     "larg": [
+      380,
+      380,
+      260
+     ],
+     "t": 0
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Como o testador procura",
+   "falas": [
+    "O testador só age com autorização do dono, e dentro do escopo combinado.",
+    "Ele anota cada função que cria, recebe ou apaga informação.",
+    "Depois, tenta usar cada uma como outro usuário."
+   ],
+   "pecas": [
+    {
+     "tipo": "texto",
+     "txt": "só com autorização e no escopo",
+     "t": 0,
+     "cor": "ambar",
+     "tam": 46
+    },
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "fazer um pagamento",
+       "t": 1
+      },
+      {
+       "txt": "ver um pedido",
+       "t": 1.3
+      },
+      {
+       "txt": "apagar uma mensagem",
+       "t": 1.6
+      }
+     ],
+     "larg": 620,
+     "tam": 46
+    },
+    {
+     "tipo": "texto",
+     "txt": "agora, como outro usuário",
+     "t": 2,
+     "cor": "verde",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Um pedido do guia",
+   "falas": [
+    "No exemplo do guia, quem é do grupo um vê o pedido um.",
+    "A requisição leva o número do grupo, e o número do pedido."
+   ],
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "exemplo do guia",
+     "linhas": [
+      "POST /user/viewOrder.jsp HTTP/1.1",
+      "Host: www.example.com",
+      "...",
+      "groupID=grp001&orderID=0001"
+     ],
+     "focos": [
+      {
+       "t": 1,
+       "linhas": [
+        3
+       ],
+       "leg": "qual grupo e qual pedido",
+       "cor": "ambar"
+      }
+     ],
+     "larg": 900,
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "Pare e pense",
+   "falas": [
+    "Agora, um usuário de fora do grupo envia esses mesmos valores.",
+    "Pare e pense: que resposta mostraria uma falha?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "enviado por quem não é do grupo",
+     "linhas": [
+      "POST /user/viewOrder.jsp HTTP/1.1",
+      "Host: www.example.com",
+      "...",
+      "groupID=grp001&orderID=0001"
+     ],
+     "focos": [],
+     "larg": 760,
+     "tam": 32
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "Que resposta mostraria uma falha?"
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "A resposta",
+   "falas": [
+    "Se o servidor negar o acesso, a proteção funcionou.",
+    "Se ele mostrar o pedido, a aplicação falhou."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "o servidor responde",
+      "o que significa"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "403 · Acesso negado",
+        "protegeu"
+       ],
+       "t": 0,
+       "cores": [
+        "ambar",
+        "verde"
+       ]
+      },
+      {
+       "cel": [
+        "200 · Pedido 0001",
+        "falhou"
+       ],
+       "t": 1,
+       "cores": [
+        "ambar",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      560,
+      440
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "respostas de ilustração",
+     "t": 0,
+     "cor": "sec",
+     "tam": 30
+    }
+   ]
+  },
+  {
+   "k": "c10",
+   "titulo": "O que levar",
+   "falas": [
+    "Vertical sobe de nível. Horizontal alcança outra conta do mesmo nível.",
+    "Para testar, use cada função como outro usuário.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "Vertical sobe de nível. Horizontal vai para outra conta igual.",
+      "Teste cada função como outro usuário.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "rotulo": "Valores em que o servidor confia",
+ "cenas": [
+  {
+   "k": "c1",
+   "titulo": "Um valor que volta",
+   "falas": [
+    "Depois do login, uma página devolve um campo escondido com o perfil da conta.",
+    "O navegador guarda esse valor, e manda de volta nos próximos pedidos."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Navegador",
+       "icone": "navegador"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 1,
+       "ate": 0,
+       "t": 0,
+       "txt": "profile=cliente",
+       "cor": "verde"
+      },
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 1,
+       "txt": "profile=cliente"
+      }
+     ]
+    },
+    {
+     "tipo": "codigo",
+     "titulo": "na página (ilustração)",
+     "linhas": [
+      "<input type=\"hidden\" name=\"profile\" value=\"cliente\">"
+     ],
+     "focos": [],
+     "larg": 1100,
+     "tam": 36
+    }
+   ]
+  },
+  {
+   "k": "c2",
+   "titulo": "Escondido não é travado",
+   "falas": [
+    "Escondido quer dizer só que não aparece na tela.",
+    "Quem usa o navegador ainda pode alterar o valor antes de enviar."
+   ],
+   "pecas": [
+    {
+     "tipo": "lista",
+     "itens": [
+      {
+       "txt": "não aparece na tela",
+       "t": 0,
+       "marca": "ok"
+      },
+      {
+       "txt": "não pode ser alterado",
+       "t": 1,
+       "marca": "x"
+      }
+     ],
+     "larg": 640,
+     "tam": 52
+    }
+   ]
+  },
+  {
+   "k": "c3",
+   "titulo": "O nome disso",
+   "falas": [
+    "Um valor enviado assim, que diz o papel do usuário, é um parâmetro de papel.",
+    "Mudar o próprio papel por uma requisição é a troca de papel."
+   ],
+   "pecas": [
+    {
+     "tipo": "nome",
+     "txt": "parâmetro de papel",
+     "def": "valor enviado que diz o papel do usuário",
+     "t": 0
+    },
+    {
+     "tipo": "nome",
+     "txt": "troca de papel",
+     "def": "mudar o próprio papel por uma requisição",
+     "t": 1,
+     "cor": "ambar"
+    },
+    {
+     "tipo": "texto",
+     "txt": "nomes do curso",
+     "t": 1,
+     "cor": "sec",
+     "tam": 30
+    }
+   ]
+  },
+  {
+   "k": "c4",
+   "titulo": "A troca",
+   "falas": [
+    "O guia faz a pergunta: e se o testador trocar o valor por sis édmin, o administrador do sistema?",
+    "O Bruno, com autorização, faz essa troca e envia o pedido."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "codigo",
+       "titulo": "valor do guia",
+       "linhas": [
+        "<input type=\"hidden\" name=\"profile\" value=\"cliente\">"
+       ],
+       "focos": [],
+       "larg": 1100,
+       "tam": 36,
+       "t": 0
+      },
+      {
+       "tipo": "codigo",
+       "titulo": "valor do guia",
+       "linhas": [
+        "<input type=\"hidden\" name=\"profile\" value=\"SysAdmin\">"
+       ],
+       "focos": [
+        {
+         "t": 0.6,
+         "linhas": [
+          0
+         ],
+         "leg": "valor trocado",
+         "cor": "ambar"
+        }
+       ],
+       "larg": 1100,
+       "tam": 36,
+       "t": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "c5",
+   "titulo": "Pare e pense",
+   "falas": [
+    "O pedido saiu com o perfil trocado.",
+    "Pare e pense: o que o Bruno precisa olhar para provar a falha?"
+   ],
+   "pausa": 4,
+   "pecas": [
+    {
+     "tipo": "term",
+     "titulo": "pedido (ilustração)",
+     "linhas": [
+      {
+       "txt": "profile=SysAdmin",
+       "t": 0,
+       "cor": "ambar"
+      }
+     ],
+     "larg": 620,
+     "tam": 46
+    },
+    {
+     "tipo": "pausa",
+     "pergunta": "O que provaria que há falha?"
+    }
+   ]
+  },
+  {
+   "k": "c6",
+   "titulo": "Antes e depois",
+   "falas": [
+    "Ele compara a resposta antes e depois da troca.",
+    "Se o servidor passa a entregar o que a conta não devia ter, há achado.",
+    "Se nada muda, esse teste não provou a falha."
+   ],
+   "pecas": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "valor enviado",
+      "o que o servidor entrega"
+     ],
+     "linhas": [
+      {
+       "cel": [
+        "profile=cliente",
+        "painel do cliente"
+       ],
+       "t": 0,
+       "cores": [
+        "ambar",
+        "txt"
+       ]
+      },
+      {
+       "cel": [
+        "profile=SysAdmin",
+        "painel de administração"
+       ],
+       "t": 1,
+       "cores": [
+        "ambar",
+        "verm"
+       ]
+      }
+     ],
+     "larg": [
+      440,
+      600
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "exemplo do curso",
+     "t": 0,
+     "cor": "sec",
+     "tam": 30
+    },
+    {
+     "tipo": "texto",
+     "txt": "nada mudou: nada provado",
+     "t": 2,
+     "cor": "ambar",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "k": "c7",
+   "titulo": "Um erro que volta como zero",
+   "falas": [
+    "O guia traz outro caso. O servidor manda um número que avisa de erro, e confia que ele volta igual.",
+    "Menos um quer dizer erro. Zero quer dizer sem erro.",
+    "Trocando por zero, o testador pode entrar como administrador."
+   ],
+   "pecas": [
+    {
+     "tipo": "troca",
+     "estados": [
+      {
+       "tipo": "texto",
+       "txt": "PVValid = -1   (erro)",
+       "t": 0,
+       "cor": "verm",
+       "tam": 60
+      },
+      {
+       "tipo": "texto",
+       "txt": "PVValid = 0   (sem erro)",
+       "t": 2,
+       "cor": "verde",
+       "tam": 60
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "o guia: pode autenticar como admin",
+     "t": 2,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c8",
+   "titulo": "O endereço que o cliente escreve",
+   "falas": [
+    "Há sites que contam as tentativas de login erradas pelo endereço de rede, o i pê.",
+    "Se ele vem de um cabeçalho da requisição, quem envia escolhe o valor.",
+    "Trocando o valor, o testador escapa da contagem."
+   ],
+   "pecas": [
+    {
+     "tipo": "codigo",
+     "titulo": "requisição (ilustração)",
+     "linhas": [
+      "POST /login HTTP/1.1",
+      "X-Forwarded-For: 203.0.113.2"
+     ],
+     "focos": [
+      {
+       "t": 1,
+       "linhas": [
+        1
+       ],
+       "leg": "o IP que o cliente escreveu",
+       "cor": "ambar"
+      },
+      {
+       "t": 2,
+       "linhas": [
+        1
+       ],
+       "leg": "valor novo, outra origem",
+       "cor": "verm"
+      }
+     ],
+     "larg": 900,
+     "tam": 42
+    }
+   ]
+  },
+  {
+   "k": "c9",
+   "titulo": "O conserto e o relatório",
+   "falas": [
+    "O conserto: o servidor decide o papel com o que ele mesmo guarda sobre a sessão.",
+    "E o relatório diz se a conta subiu de nível, ou alcançou outra do mesmo nível."
+   ],
+   "pecas": [
+    {
+     "tipo": "fluxo",
+     "nos": [
+      {
+       "txt": "Cliente",
+       "icone": "pessoa",
+       "sub": "diz: SysAdmin"
+      },
+      {
+       "txt": "Servidor",
+       "icone": "servidor"
+      },
+      {
+       "txt": "Sessão guardada",
+       "icone": "cadeado",
+       "sub": "diz: cliente"
+      }
+     ],
+     "viagens": [
+      {
+       "de": 0,
+       "ate": 1,
+       "t": 0,
+       "txt": "profile=SysAdmin",
+       "cor": "verm"
+      },
+      {
+       "de": 2,
+       "ate": 1,
+       "t": 0.6,
+       "txt": "papel: cliente",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "txt": "no relatório: vertical ou horizontal?",
+     "t": 1,
+     "cor": "ambar"
+    }
+   ]
+  },
+  {
+   "k": "c10",
+   "titulo": "O que levar",
+   "falas": [
+    "Se o cliente pode mudar um valor, o servidor não deve confiar nele.",
+    "Para provar, troque o valor e compare as respostas.",
+    "Agora, a leitura."
+   ],
+   "pecas": [
+    {
+     "tipo": "fecho",
+     "linhas": [
+      "O servidor não deve confiar em valor que o cliente muda.",
+      "Troque o valor e compare as respostas.",
+      "Agora, a leitura."
+     ]
+    }
+   ]
+  }
+ ]
+}
