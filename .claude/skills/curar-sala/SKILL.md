@@ -35,6 +35,8 @@ prático** (grupos novos do plano de 123 sessões) a sala é dividida em **3 eta
 escalar, encadear e relatar), uma por sessão, e a sala **nunca trava** a sessão seguinte (o dia não leva `salaDaSessao`). As salas 1 e 2 (4.1 e 4.2) são
 entre sessões, sem etapas. Regras completas em `secret/processo/molde/sala.md`; checklist em `molde/checklist-autoverificacao-sala.md`.
 
+- **Contexto próprio (decisão do dono, 31/12/2026)**: toda sala nova tem empresa, sistema e alvo novos, sem a Vitrine, sem os personagens das sessões e sem nada de outra sala.
+  Regra em `molde/sala.md`, "Contexto próprio em cada sala"; vale acima de qualquer trecho deste arquivo que mande usar a Vitrine ou o alvo do curso.
 - **Slug**: nome do capítulo em minúsculas com hífen (`identidade-e-autenticacao`), nunca `sessao-N`. `ordem` pela ordem do curso.
 - **Ficha (S1)**: no lugar das seções "Áudios" e "Fechamento" da ficha antiga, escreva: **Cadeia** (por tarefa, `elo: o que entrega → onde a próxima usa`),
   **Escada de dicas** (por tarefa, o que cada degrau diz), **Solução de referência** (por tarefa; só no `secret/`, vira `solucoes.json` e o `teste.sh`),
